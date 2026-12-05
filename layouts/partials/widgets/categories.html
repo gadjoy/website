@@ -4,11 +4,15 @@
 {{ if .Site.Params.widgets.categories }}
 {{ if isset .Site.Taxonomies "categories" }}
 {{ if not (eq (len .Site.Taxonomies.categories) 0) }}
+{{/* A disclosure (spec 021, FR-A4-1): on a phone about twenty links sat
+     between the end of a repair story and the footer. Closed in the markup, so
+     without scripts every width gets the short page and one tap opens it; the
+     inline script below opens it at desktop width before it is painted. */}}
 <div class="panel panel-default sidebar-menu">
-
-    <div class="panel-heading">
-        <h3 class="panel-title">{{ i18n "categoriesTitle" }}</h3>
-    </div>
+<details class="gj-cats">
+    <summary class="panel-heading">
+        <h3 class="panel-title">{{ i18n "categoriesTitle" }} <span class="gj-cats-n">({{ len .Site.Taxonomies.categories }})</span></h3>
+    </summary>
 
     <div class="panel-body">
         <ul class="nav nav-pills nav-stacked">
@@ -23,7 +27,8 @@
             {{ end }}
         </ul>
     </div>
-
+</details>
+<script>(function (d) { if (window.matchMedia && matchMedia('(min-width: 768px)').matches) d.open = true; })(document.currentScript.previousElementSibling);</script>
 </div>
 {{ end }}
 {{ end }}
