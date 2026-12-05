@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-43.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-43.webp)
-
-iPhone 6S – Display Combo Replacement
-
-![](/img/uploads/2022/08/image-44.webp)
-
-iPhone 6S – Display Combo Replacement
+{{< before-after before="/img/uploads/2022/08/image-43.webp" after="/img/uploads/2022/08/image-44.webp" before_caption="iPhone 6S – Display Combo Replacement" after_caption="iPhone 6S – Display Combo Replacement" >}}

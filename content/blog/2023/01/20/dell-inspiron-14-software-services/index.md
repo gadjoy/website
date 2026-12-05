@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-174.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-174.webp)
-
-The device was given to us in sow condition
-
-![](/img/uploads/2023/01/image-175.webp)
-
-We had done the software services and made the device active
+{{< before-after before="/img/uploads/2023/01/image-174.webp" after="/img/uploads/2023/01/image-175.webp" before_caption="The device was given to us in sow condition" after_caption="We had done the software services and made the device active" >}}

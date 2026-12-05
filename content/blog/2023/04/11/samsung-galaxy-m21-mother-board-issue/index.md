@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/04/image-26.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/04/image-26.webp)
-
-**The device was given to us with a Motherboard issue**
-
-![](/img/uploads/2023/04/image-27.webp)
-
-**We did the Chip level services and made the device work.**
+{{< before-after before="/img/uploads/2023/04/image-26.webp" after="/img/uploads/2023/04/image-27.webp" before_caption="The device was given to us with a Motherboard issue" after_caption="We did the Chip level services and made the device work." >}}

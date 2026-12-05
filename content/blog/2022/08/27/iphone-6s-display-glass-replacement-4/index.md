@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/iPhone-6s-Before.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/iPhone-6s-Before.webp)
-
-iPhone 6s – Display Glass Replacement
-
-![](/img/uploads/2022/08/iPhone-6s-after.webp)
-
-iPhone 6s – Display Glass Replacement
+{{< before-after before="/img/uploads/2022/08/iPhone-6s-Before.webp" after="/img/uploads/2022/08/iPhone-6s-after.webp" before_caption="iPhone 6s – Display Glass Replacement" after_caption="iPhone 6s – Display Glass Replacement" >}}

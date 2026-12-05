@@ -13,14 +13,4 @@ summary: Before After
 banner: /img/uploads/2022/08/before-Vivo-Y12-Display-Flickering.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/before-Vivo-Y12-Display-Flickering.webp)
-
-Vivo Y12 – Display Flickering
-
-![](/img/uploads/2022/08/after-Vivo-Y12-Display-Flickering.webp)
-
-Vivo Y12 – Display Flickering
+{{< before-after before="/img/uploads/2022/08/before-Vivo-Y12-Display-Flickering.webp" after="/img/uploads/2022/08/after-Vivo-Y12-Display-Flickering.webp" before_caption="Vivo Y12 – Display Flickering" after_caption="Vivo Y12 – Display Flickering" >}}

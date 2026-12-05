@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-2.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-2.webp)
-
-**iPad Pro A1673 – 2016 model – Display Combo Replacement**
-
-![](/img/uploads/2022/08/image-3.webp)
-
-****iPad Pro A1673 – 2016 model – Display Combo Replacement** n**
+{{< before-after before="/img/uploads/2022/08/image-2.webp" after="/img/uploads/2022/08/image-3.webp" before_caption="iPad Pro A1673 – 2016 model – Display Combo Replacement" after_caption="iPad Pro A1673 – 2016 model – Display Combo Replacement n" >}}

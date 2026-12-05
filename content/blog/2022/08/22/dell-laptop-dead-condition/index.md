@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/before-Dell-Laptop-–-Dead-condition.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/before-Dell-Laptop-–-Dead-condition.webp)
-
-Dell Laptop – Dead condition
-
-![](/img/uploads/2022/08/after-Dell-Laptop-–-Dead-condition.webp)
-
-Dell Laptop – Dead condition
+{{< before-after before="/img/uploads/2022/08/before-Dell-Laptop-–-Dead-condition.webp" after="/img/uploads/2022/08/after-Dell-Laptop-–-Dead-condition.webp" before_caption="Dell Laptop – Dead condition" after_caption="Dell Laptop – Dead condition" >}}

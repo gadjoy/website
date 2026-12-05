@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/before-ASUS-zen-5x-Dead-Condition.webp
 ---
 
-## Before
-
-## After
-
-![This image has an empty alt attribute; its file name is before-ASUS-zen-5x-Dead-Condition.png](/img/uploads/2022/08/before-ASUS-zen-5x-Dead-Condition.webp)
-
-ASUS Zen 5x – Dead Condition
-
-![](/img/uploads/2022/08/after-ASUS-zen-5x-Dead-Condition-1.webp)
-
-ASUS Zen 5x – Dead Condition
+{{< before-after before="/img/uploads/2022/08/before-ASUS-zen-5x-Dead-Condition.webp" after="/img/uploads/2022/08/after-ASUS-zen-5x-Dead-Condition-1.webp" before_caption="ASUS Zen 5x – Dead Condition" after_caption="ASUS Zen 5x – Dead Condition" >}}

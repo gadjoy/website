@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/11/image-14.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/11/image-14.webp)
-
-**The device was received in dead condition**
-
-![](/img/uploads/2024/11/image-15.webp)
-
-**After testing the device, we got that the issue on the board level service.**
+{{< before-after before="/img/uploads/2024/11/image-14.webp" after="/img/uploads/2024/11/image-15.webp" before_caption="The device was received in dead condition" after_caption="After testing the device, we got that the issue on the board level service." >}}

@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/08/image-42.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/08/image-42.webp)
-
-**The device had a broken SIM tray that was stuck inside the mobile.**
-
-![](/img/uploads/2023/08/image-43.webp)
-
-**We installed a new SIM tray and restored the device functionality.**
+{{< before-after before="/img/uploads/2023/08/image-42.webp" after="/img/uploads/2023/08/image-43.webp" before_caption="The device had a broken SIM tray that was stuck inside the mobile." after_caption="We installed a new SIM tray and restored the device functionality." >}}

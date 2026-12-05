@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-148.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-148.webp)
-
-The device was given to us in a bootable device not found condition
-
-![](/img/uploads/2023/01/image-149.webp)
-
-We had done the software services and made it workable
+{{< before-after before="/img/uploads/2023/01/image-148.webp" after="/img/uploads/2023/01/image-149.webp" before_caption="The device was given to us in a bootable device not found condition" after_caption="We had done the software services and made it workable" >}}

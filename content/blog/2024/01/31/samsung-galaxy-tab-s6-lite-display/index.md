@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/01/image-69.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/01/image-69.webp)
-
-**The tab was received in the display glass broken condition**
-
-![](/img/uploads/2024/01/image-70.webp)
-
-**We replaced only the display glass of the device with glass finish**
+{{< before-after before="/img/uploads/2024/01/image-69.webp" after="/img/uploads/2024/01/image-70.webp" before_caption="The tab was received in the display glass broken condition" after_caption="We replaced only the display glass of the device with glass finish" >}}

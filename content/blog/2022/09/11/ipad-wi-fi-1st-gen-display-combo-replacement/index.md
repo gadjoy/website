@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/09/image-11.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/09/image-11.webp)
-
-The device was given to us in display Blank condition
-
-![](/img/uploads/2022/09/image-12.webp)
-
-We had replaced the display and made it working
+{{< before-after before="/img/uploads/2022/09/image-11.webp" after="/img/uploads/2022/09/image-12.webp" before_caption="The device was given to us in display Blank condition" after_caption="We had replaced the display and made it working" >}}

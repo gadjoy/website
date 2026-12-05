@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/before-OnePlus-17-Pro-Chip-Level-Check.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/before-OnePlus-17-Pro-Chip-Level-Check.webp)
-
-OnePlus 1+7 Pro – Chip Level Check
-
-![](/img/uploads/2022/08/after-OnePlus-17-Pro-Chip-Level-Check.webp)
-
-OnePlus 1+7 Pro – Chip Level Check
+{{< before-after before="/img/uploads/2022/08/before-OnePlus-17-Pro-Chip-Level-Check.webp" after="/img/uploads/2022/08/after-OnePlus-17-Pro-Chip-Level-Check.webp" before_caption="OnePlus 1+7 Pro – Chip Level Check" after_caption="OnePlus 1+7 Pro – Chip Level Check" >}}

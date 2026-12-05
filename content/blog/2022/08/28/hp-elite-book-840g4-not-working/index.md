@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-86.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-86.webp)
-
-HP Elite Book 840G4 – Not Working
-
-![](/img/uploads/2022/08/image-87.webp)
-
-HP Elite Book 840G4 – Not Working
+{{< before-after before="/img/uploads/2022/08/image-86.webp" after="/img/uploads/2022/08/image-87.webp" before_caption="HP Elite Book 840G4 – Not Working" after_caption="HP Elite Book 840G4 – Not Working" >}}

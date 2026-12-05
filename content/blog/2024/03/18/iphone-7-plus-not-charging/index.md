@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/03/image-35.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/03/image-35.webp)
-
-**The device was given to us in not charging condition**
-
-![](/img/uploads/2024/03/image-37.webp)
-
-**The issue was identified as stemming from the charging strip of the device. Upon replacing the strip, the device regained functionality.**
+{{< before-after before="/img/uploads/2024/03/image-35.webp" after="/img/uploads/2024/03/image-37.webp" before_caption="The device was given to us in not charging condition" after_caption="The issue was identified as stemming from the charging strip of the device. Upon replacing the strip, the device regained functionality." >}}

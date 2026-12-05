@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/03/image-8.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/03/image-8.webp)
-
-**The device was received in, windows not working condition**
-
-![](/img/uploads/2024/03/image-9.webp)
-
-**We have done the software service on the device and checked if it’s working properly on the device**
+{{< before-after before="/img/uploads/2024/03/image-8.webp" after="/img/uploads/2024/03/image-9.webp" before_caption="The device was received in, windows not working condition" after_caption="We have done the software service on the device and checked if it’s working properly on the device" >}}

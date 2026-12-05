@@ -16,14 +16,4 @@ summary: Before After
 banner: /img/uploads/2022/08/before-Redmi-Note-M10-Display-Glass-Replacement.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/before-Redmi-Note-M10-Display-Glass-Replacement.webp)
-
-Redmi Note M10 – Display Glass Replacement
-
-![](/img/uploads/2022/08/after-Redmi-Note-M10-Display-Glass-Replacement.webp)
-
-Redmi Note M10 – Display Glass Replacement
+{{< before-after before="/img/uploads/2022/08/before-Redmi-Note-M10-Display-Glass-Replacement.webp" after="/img/uploads/2022/08/after-Redmi-Note-M10-Display-Glass-Replacement.webp" before_caption="Redmi Note M10 – Display Glass Replacement" after_caption="Redmi Note M10 – Display Glass Replacement" >}}

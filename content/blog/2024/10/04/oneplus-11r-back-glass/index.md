@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/10/image-6.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/10/image-6.webp)
-
-**The device was received in a condition where the back panel was broken and cracked**
-
-![](/img/uploads/2024/10/image-7.webp)
-
-**After replacing the  back panel of the device, and checked the network also.**
+{{< before-after before="/img/uploads/2024/10/image-6.webp" after="/img/uploads/2024/10/image-7.webp" before_caption="The device was received in a condition where the back panel was broken and cracked" after_caption="After replacing the back panel of the device, and checked the network also." >}}

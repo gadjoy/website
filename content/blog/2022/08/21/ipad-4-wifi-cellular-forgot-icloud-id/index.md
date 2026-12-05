@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/before-iPad-4-WIFI-Cellular-Forgot-iCloud-ID.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/before-iPad-4-WIFI-Cellular-Forgot-iCloud-ID.webp)
-
-iPad 4 WIFI + Cellular – Forgot iCloud ID
-
-![](/img/uploads/2022/08/after-iPad-4-WIFI-Cellular-Forgot-iCloud-ID.webp)
-
-iPad 4 WIFI + Cellular – Forgot iCloud ID
+{{< before-after before="/img/uploads/2022/08/before-iPad-4-WIFI-Cellular-Forgot-iCloud-ID.webp" after="/img/uploads/2022/08/after-iPad-4-WIFI-Cellular-Forgot-iCloud-ID.webp" before_caption="iPad 4 WIFI + Cellular – Forgot iCloud ID" after_caption="iPad 4 WIFI + Cellular – Forgot iCloud ID" >}}

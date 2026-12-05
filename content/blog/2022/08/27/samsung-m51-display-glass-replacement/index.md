@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-57.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-57.webp)
-
-Samsung M51 – Display glass replacement
-
-![](/img/uploads/2022/08/image-56.webp)
-
-Samsung M51 – Display glass replacement
+{{< before-after before="/img/uploads/2022/08/image-57.webp" after="/img/uploads/2022/08/image-56.webp" before_caption="Samsung M51 – Display glass replacement" after_caption="Samsung M51 – Display glass replacement" >}}

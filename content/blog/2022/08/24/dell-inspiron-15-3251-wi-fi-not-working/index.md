@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-12.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-12.webp)
-
-Dell Inspiron 15-3251 – Wi-Fi Not working
-
-![](/img/uploads/2022/08/image-13.webp)
-
-Dell Inspiron 15-3251 – Wi-Fi Not working
+{{< before-after before="/img/uploads/2022/08/image-12.webp" after="/img/uploads/2022/08/image-13.webp" before_caption="Dell Inspiron 15-3251 – Wi-Fi Not working" after_caption="Dell Inspiron 15-3251 – Wi-Fi Not working" >}}

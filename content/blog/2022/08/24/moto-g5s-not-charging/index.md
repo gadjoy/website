@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-34.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-34.webp)
-
-Moto G5S+ – Not Charging
-
-![](/img/uploads/2022/08/image-35.webp)
-
-Moto G5S+ – Not Charging
+{{< before-after before="/img/uploads/2022/08/image-34.webp" after="/img/uploads/2022/08/image-35.webp" before_caption="Moto G5S+ – Not Charging" after_caption="Moto G5S+ – Not Charging" >}}

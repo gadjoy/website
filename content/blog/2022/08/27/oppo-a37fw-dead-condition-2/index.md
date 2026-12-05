@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/oppo-A33f-2.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/oppo-A33f-2.webp)
-
-OPPO A37fw – Dead Condition
-
-![](/img/uploads/2022/08/OPPO-A37fw.webp)
-
-OPPO A37fw – Dead Condition
+{{< before-after before="/img/uploads/2022/08/oppo-A33f-2.webp" after="/img/uploads/2022/08/OPPO-A37fw.webp" before_caption="OPPO A37fw – Dead Condition" after_caption="OPPO A37fw – Dead Condition" >}}

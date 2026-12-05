@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-285.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-285.webp)
-
-The device was given to us with dim display Issue
-
-![](/img/uploads/2023/01/image-286.webp)
-
-We had done the Chip level services and made the device functioning
+{{< before-after before="/img/uploads/2023/01/image-285.webp" after="/img/uploads/2023/01/image-286.webp" before_caption="The device was given to us with dim display Issue" after_caption="We had done the Chip level services and made the device functioning" >}}

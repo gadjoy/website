@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/09/image-17.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/09/image-17.webp)
-
-**The device was received in display was cracked and coloured lines was displacing**
-
-![](/img/uploads/2024/09/image-18.webp)
-
-**After the replacement of the device we got the device working without any issue**
+{{< before-after before="/img/uploads/2024/09/image-17.webp" after="/img/uploads/2024/09/image-18.webp" before_caption="The device was received in display was cracked and coloured lines was displacing" after_caption="After the replacement of the device we got the device working without any issue" >}}

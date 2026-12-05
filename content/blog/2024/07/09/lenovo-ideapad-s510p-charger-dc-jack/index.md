@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/07/image-6.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/07/image-6.webp)
-
-**The device was received in not charging condition**
-
-![](/img/uploads/2024/07/image-7.webp)
-
-**After checking the device got to know that issue was with both the charger and charger port also**
+{{< before-after before="/img/uploads/2024/07/image-6.webp" after="/img/uploads/2024/07/image-7.webp" before_caption="The device was received in not charging condition" after_caption="After checking the device got to know that issue was with both the charger and charger port also" >}}

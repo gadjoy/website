@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/03/image-2.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/03/image-2.webp)
-
-**The device was given to us with the requirement of SSD & RAM**
-
-![](/img/uploads/2023/03/image-3.webp)
-
-**We upgraded SSD + RAM and made the device work faster**
+{{< before-after before="/img/uploads/2023/03/image-2.webp" after="/img/uploads/2023/03/image-3.webp" before_caption="The device was given to us with the requirement of SSD & RAM" after_caption="We upgraded SSD + RAM and made the device work faster" >}}

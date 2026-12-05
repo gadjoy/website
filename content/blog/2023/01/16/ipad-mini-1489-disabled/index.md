@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-101.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-101.webp)
-
-The device was given to us in disabled condition
-
-![](/img/uploads/2023/01/image-102.webp)
-
-We had unlocked the device by software services
+{{< before-after before="/img/uploads/2023/01/image-101.webp" after="/img/uploads/2023/01/image-102.webp" before_caption="The device was given to us in disabled condition" after_caption="We had unlocked the device by software services" >}}

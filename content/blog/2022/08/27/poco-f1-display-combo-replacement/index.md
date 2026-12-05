@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/Poco-F1-before.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/Poco-F1-before.webp)
-
-POCO F1 – Display Combo Replacement
-
-![](/img/uploads/2022/08/Poco-F1-after.webp)
-
-POCO F1 – Display Combo Replacement
+{{< before-after before="/img/uploads/2022/08/Poco-F1-before.webp" after="/img/uploads/2022/08/Poco-F1-after.webp" before_caption="POCO F1 – Display Combo Replacement" after_caption="POCO F1 – Display Combo Replacement" >}}

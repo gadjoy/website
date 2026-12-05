@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/07/image-57.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/07/image-57.webp)
-
-**The device was given to us in very slow**
-
-![](/img/uploads/2023/07/image-58.webp)
-
-**We upgraded the SSD, RAM and Software Service and made the device work well**
+{{< before-after before="/img/uploads/2023/07/image-57.webp" after="/img/uploads/2023/07/image-58.webp" before_caption="The device was given to us in very slow" after_caption="We upgraded the SSD, RAM and Software Service and made the device work well" >}}

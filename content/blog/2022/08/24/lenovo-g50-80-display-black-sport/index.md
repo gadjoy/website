@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-20.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-20.webp)
-
-Lenovo G50-80 – Display black sport
-
-![](/img/uploads/2022/08/image-21.webp)
-
-Lenovo G50-80 – Display black sport
+{{< before-after before="/img/uploads/2022/08/image-20.webp" after="/img/uploads/2022/08/image-21.webp" before_caption="Lenovo G50-80 – Display black sport" after_caption="Lenovo G50-80 – Display black sport" >}}

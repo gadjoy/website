@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-226.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-226.webp)
-
-The device was given to us in not charging condition
-
-![](/img/uploads/2023/01/image-227.webp)
-
-We had replaced the charging connector of the device and made it charging
+{{< before-after before="/img/uploads/2023/01/image-226.webp" after="/img/uploads/2023/01/image-227.webp" before_caption="The device was given to us in not charging condition" after_caption="We had replaced the charging connector of the device and made it charging" >}}

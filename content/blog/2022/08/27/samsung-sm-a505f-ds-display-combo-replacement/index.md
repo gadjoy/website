@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-41.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-41.webp)
-
-Samsung – SM-A505F/DS – Display Combo Replacement
-
-![](/img/uploads/2022/08/image-42.webp)
-
-Samsung – SM-A505F/DS – Display Combo Replacement
+{{< before-after before="/img/uploads/2022/08/image-41.webp" after="/img/uploads/2022/08/image-42.webp" before_caption="Samsung – SM-A505F/DS – Display Combo Replacement" after_caption="Samsung – SM-A505F/DS – Display Combo Replacement" >}}

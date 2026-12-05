@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-72.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-72.webp)
-
-The device given to us by windows was inactivated and slow
-
-![](/img/uploads/2023/01/image-73.webp)
-
-We had done the software services and made the device functioning
+{{< before-after before="/img/uploads/2023/01/image-72.webp" after="/img/uploads/2023/01/image-73.webp" before_caption="The device given to us by windows was inactivated and slow" after_caption="We had done the software services and made the device functioning" >}}

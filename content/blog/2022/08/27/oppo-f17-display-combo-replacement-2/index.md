@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-58.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-58.webp)
-
-OPPO F17 – Display Combo Replacement
-
-![](/img/uploads/2022/08/image-60.webp)
-
-OPPO F17 – Display Combo Replacement
+{{< before-after before="/img/uploads/2022/08/image-58.webp" after="/img/uploads/2022/08/image-60.webp" before_caption="OPPO F17 – Display Combo Replacement" after_caption="OPPO F17 – Display Combo Replacement" >}}

@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-84.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-84.webp)
-
-Dell Inspiron 153521 – Showing Logo not working
-
-![](/img/uploads/2022/08/image-85.webp)
-
-Dell Inspiron 153521 – Showing Logo not working
+{{< before-after before="/img/uploads/2022/08/image-84.webp" after="/img/uploads/2022/08/image-85.webp" before_caption="Dell Inspiron 153521 – Showing Logo not working" after_caption="Dell Inspiron 153521 – Showing Logo not working" >}}

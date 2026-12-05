@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/before-iPhone-SE-Display-Combo-Replacement.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/before-iPhone-SE-Display-Combo-Replacement.webp)
-
-iPhone SE – Display Combo Replacement
-
-![](/img/uploads/2022/08/after-iPhone-SE-Display-Combo-Replacement.webp)
-
-iPhone SE – Display Combo Replacement
+{{< before-after before="/img/uploads/2022/08/before-iPhone-SE-Display-Combo-Replacement.webp" after="/img/uploads/2022/08/after-iPhone-SE-Display-Combo-Replacement.webp" before_caption="iPhone SE – Display Combo Replacement" after_caption="iPhone SE – Display Combo Replacement" >}}

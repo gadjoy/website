@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-18.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-18.webp)
-
-HP 14-ce1020TX – Battery
-
-![](/img/uploads/2022/08/after-HP-14-ce1020TX-Battery.webp)
-
-HP 14-ce1020TX – Battery
+{{< before-after before="/img/uploads/2022/08/image-18.webp" after="/img/uploads/2022/08/after-HP-14-ce1020TX-Battery.webp" before_caption="HP 14-ce1020TX – Battery" after_caption="HP 14-ce1020TX – Battery" >}}

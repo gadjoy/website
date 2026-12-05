@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/12/image-2.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/12/image-2.webp)
-
-**The device was received in no display condition**
-
-![](/img/uploads/2024/12/image-3.webp)
-
-**After checking the device, got that the issue was with the display, so we had to replace the display of the device to get it working**
+{{< before-after before="/img/uploads/2024/12/image-2.webp" after="/img/uploads/2024/12/image-3.webp" before_caption="The device was received in no display condition" after_caption="After checking the device, got that the issue was with the display, so we had to replace the display of the device to get it working" >}}

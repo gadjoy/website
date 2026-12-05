@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/07/image-27.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/07/image-27.webp)
-
-**The device was received in windows not loading condition**
-
-![](/img/uploads/2024/07/image-28.webp)
-
-**After checking it HDD was good, so the replacement OS resolved the issue**
+{{< before-after before="/img/uploads/2024/07/image-27.webp" after="/img/uploads/2024/07/image-28.webp" before_caption="The device was received in windows not loading condition" after_caption="After checking it HDD was good, so the replacement OS resolved the issue" >}}

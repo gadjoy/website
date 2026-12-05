@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-16.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-16.webp)
-
-The device was given to us with the system slow condition
-
-![](/img/uploads/2023/01/image-17.webp)
-
-We had upgraded the RAM of the device and made it fast
+{{< before-after before="/img/uploads/2023/01/image-16.webp" after="/img/uploads/2023/01/image-17.webp" before_caption="The device was given to us with the system slow condition" after_caption="We had upgraded the RAM of the device and made it fast" >}}

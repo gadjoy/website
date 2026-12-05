@@ -15,10 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/10/image-23.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/10/image-23.webp)
-
-![](/img/uploads/2024/10/image-24.webp)
+{{< before-after before="/img/uploads/2024/10/image-23.webp" after="/img/uploads/2024/10/image-24.webp" before_caption="" after_caption="" >}}

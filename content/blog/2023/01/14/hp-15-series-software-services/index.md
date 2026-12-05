@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-48.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-48.webp)
-
-The device was given to us in “Automatic Repair” screen
-
-![](/img/uploads/2023/01/image-49.webp)
-
-We had done the software services on the device and made it usable
+{{< before-after before="/img/uploads/2023/01/image-48.webp" after="/img/uploads/2023/01/image-49.webp" before_caption="The device was given to us in “Automatic Repair” screen" after_caption="We had done the software services on the device and made it usable" >}}

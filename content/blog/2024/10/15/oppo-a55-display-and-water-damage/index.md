@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/10/image-10.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/10/image-10.webp)
-
-**The device was received in broken display and water damage condition**
-
-![](/img/uploads/2024/10/image-11.webp)
-
-**After a chip level service on the device, and a replacement of the display combo made the device work again**
+{{< before-after before="/img/uploads/2024/10/image-10.webp" after="/img/uploads/2024/10/image-11.webp" before_caption="The device was received in broken display and water damage condition" after_caption="After a chip level service on the device, and a replacement of the display combo made the device work again" >}}

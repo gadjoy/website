@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/07/image-23.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/07/image-23.webp)
-
-**The device was received in dead condition**
-
-![](/img/uploads/2024/07/image-24.webp)
-
-**The issue was with the HDD so the replacement of the HDD and also did the software services**
+{{< before-after before="/img/uploads/2024/07/image-23.webp" after="/img/uploads/2024/07/image-24.webp" before_caption="The device was received in dead condition" after_caption="The issue was with the HDD so the replacement of the HDD and also did the software services" >}}

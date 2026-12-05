@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/07/image-12.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/07/image-12.webp)
-
-**The device display was showing colored lines, when we received it**
-
-![](/img/uploads/2024/07/image-13.webp)
-
-**After the replacement of the display we fixed the issue**
+{{< before-after before="/img/uploads/2024/07/image-12.webp" after="/img/uploads/2024/07/image-13.webp" before_caption="The device display was showing colored lines, when we received it" after_caption="After the replacement of the display we fixed the issue" >}}

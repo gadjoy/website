@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/01/image-10.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/01/image-10.webp)
-
-**The device was given to us in the condition I which the bootable device not loading and low battery backup**
-
-![](/img/uploads/2024/01/image-11.webp)
-
-**We had installed the New windows software and got it working and also due to low battery backup had to change the battery**
+{{< before-after before="/img/uploads/2024/01/image-10.webp" after="/img/uploads/2024/01/image-11.webp" before_caption="The device was given to us in the condition I which the bootable device not loading and low battery backup" after_caption="We had installed the New windows software and got it working and also due to low battery backup had to change the battery" >}}

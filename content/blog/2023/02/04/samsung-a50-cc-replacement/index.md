@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/02/image-15.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/02/image-15.webp)
-
-The device was given to us with charging port broken condition
-
-![](/img/uploads/2023/02/image-14.webp)
-
-we had replaced the charging port and checked the charging is working or not
+{{< before-after before="/img/uploads/2023/02/image-15.webp" after="/img/uploads/2023/02/image-14.webp" before_caption="The device was given to us with charging port broken condition" after_caption="we had replaced the charging port and checked the charging is working or not" >}}

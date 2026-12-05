@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/01/image-18.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/01/image-18.webp)
-
-**The device was given to us in HDD caution condition**
-
-![](/img/uploads/2024/01/image-19.webp)
-
-**We had done the replacement of the HDD and check the health of it also**
+{{< before-after before="/img/uploads/2024/01/image-18.webp" after="/img/uploads/2024/01/image-19.webp" before_caption="The device was given to us in HDD caution condition" after_caption="We had done the replacement of the HDD and check the health of it also" >}}

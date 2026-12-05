@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-8.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-8.webp)
-
-Samsung A12 – Display Combo Replacement
-
-![](/img/uploads/2022/08/image-9.webp)
-
-Samsung A12 – Display Combo Replacement
+{{< before-after before="/img/uploads/2022/08/image-8.webp" after="/img/uploads/2022/08/image-9.webp" before_caption="Samsung A12 – Display Combo Replacement" after_caption="Samsung A12 – Display Combo Replacement" >}}

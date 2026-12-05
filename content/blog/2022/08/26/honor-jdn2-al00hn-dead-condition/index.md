@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/before-HONOR-JDN2-AL00HN-Dead-Condition.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/before-HONOR-JDN2-AL00HN-Dead-Condition.webp)
-
-HONOR JDN2-AL00HN – Dead Condition
-
-![](/img/uploads/2022/08/after-HONOR-JDN2-AL00HN-Dead-Condition.webp)
-
-HONOR JDN2-AL00HN – Dead Condition
+{{< before-after before="/img/uploads/2022/08/before-HONOR-JDN2-AL00HN-Dead-Condition.webp" after="/img/uploads/2022/08/after-HONOR-JDN2-AL00HN-Dead-Condition.webp" before_caption="HONOR JDN2-AL00HN – Dead Condition" after_caption="HONOR JDN2-AL00HN – Dead Condition" >}}

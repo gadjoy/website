@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/05/image-24.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/05/image-24.webp)
-
-**The device was give to us in dead and CC broken condition**
-
-![](/img/uploads/2024/05/image-25.webp)
-
-**After replacing the charging connector got the device charged and switched**
+{{< before-after before="/img/uploads/2024/05/image-24.webp" after="/img/uploads/2024/05/image-25.webp" before_caption="The device was give to us in dead and CC broken condition" after_caption="After replacing the charging connector got the device charged and switched" >}}

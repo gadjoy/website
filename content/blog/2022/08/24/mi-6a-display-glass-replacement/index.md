@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-28.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-28.webp)
-
-Mi 6A – Display glass Replacement
-
-![](/img/uploads/2022/08/image-29.webp)
-
-Mi 6A – Display glass Replacement
+{{< before-after before="/img/uploads/2022/08/image-28.webp" after="/img/uploads/2022/08/image-29.webp" before_caption="Mi 6A – Display glass Replacement" after_caption="Mi 6A – Display glass Replacement" >}}

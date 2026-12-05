@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/08/image-17.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/08/image-17.webp)
-
-**The device received in locked and water damaged condition**
-
-![](/img/uploads/2024/08/image-19.webp)
-
-**We did the software service along with re-installation if the windows and able to boot it without any issues**
+{{< before-after before="/img/uploads/2024/08/image-17.webp" after="/img/uploads/2024/08/image-19.webp" before_caption="The device received in locked and water damaged condition" after_caption="We did the software service along with re-installation if the windows and able to boot it without any issues" >}}

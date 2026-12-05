@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-54.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-54.webp)
-
-Vivo Y17 – Dead Condition
-
-![](/img/uploads/2022/08/image-55.webp)
-
-Vivo Y17 – Dead Condition
+{{< before-after before="/img/uploads/2022/08/image-54.webp" after="/img/uploads/2022/08/image-55.webp" before_caption="Vivo Y17 – Dead Condition" after_caption="Vivo Y17 – Dead Condition" >}}

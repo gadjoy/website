@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/11/image-34.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/11/image-34.webp)
-
-**The device was received in dead condition**
-
-![](/img/uploads/2024/11/image-35.webp)
-
-**After checking the device we got to know that it has the issue with the charging connector**
+{{< before-after before="/img/uploads/2024/11/image-34.webp" after="/img/uploads/2024/11/image-35.webp" before_caption="The device was received in dead condition" after_caption="After checking the device we got to know that it has the issue with the charging connector" >}}

@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/01/image-60.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/01/image-60.webp)
-
-**The device was received in slow working condition, we check and device and got that it had the HDD issue**
-
-![](/img/uploads/2024/01/image-61.webp)
-
-**We replaced the HDD of the device and reinstalled OS to get it working again**
+{{< before-after before="/img/uploads/2024/01/image-60.webp" after="/img/uploads/2024/01/image-61.webp" before_caption="The device was received in slow working condition, we check and device and got that it had the HDD issue" after_caption="We replaced the HDD of the device and reinstalled OS to get it working again" >}}

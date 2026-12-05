@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/before-iPhone-6s-Dead-Condition-1.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/before-iPhone-6s-Dead-Condition-1.webp)
-
-iPhone 6s – Dead Condition
-
-![](/img/uploads/2022/08/after-iPhone-6s-Dead-Condition-1.webp)
-
-iPhone 6s – Dead Condition
+{{< before-after before="/img/uploads/2022/08/before-iPhone-6s-Dead-Condition-1.webp" after="/img/uploads/2022/08/after-iPhone-6s-Dead-Condition-1.webp" before_caption="iPhone 6s – Dead Condition" after_caption="iPhone 6s – Dead Condition" >}}

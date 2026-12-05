@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-6.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-6.webp)
-
-Samsung M51 –Dead Condition
-
-![](/img/uploads/2022/08/image-7.webp)
-
-Samsung M51 –Dead Condition
+{{< before-after before="/img/uploads/2022/08/image-6.webp" after="/img/uploads/2022/08/image-7.webp" before_caption="Samsung M51 –Dead Condition" after_caption="Samsung M51 –Dead Condition" >}}

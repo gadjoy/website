@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-73.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-73.webp)
-
-Samsung M31s – Dead
-
-![](/img/uploads/2022/08/image-72.webp)
-
-Samsung M31s – Dead
+{{< before-after before="/img/uploads/2022/08/image-73.webp" after="/img/uploads/2022/08/image-72.webp" before_caption="Samsung M31s – Dead" after_caption="Samsung M31s – Dead" >}}

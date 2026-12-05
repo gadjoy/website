@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/03/image-40.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/03/image-40.webp)
-
-**The device was received dead condition**
-
-![](/img/uploads/2024/03/image-41.webp)
-
-**The issue was in the RAM section of the device, after doing the chip level service we got the device working**
+{{< before-after before="/img/uploads/2024/03/image-40.webp" after="/img/uploads/2024/03/image-41.webp" before_caption="The device was received dead condition" after_caption="The issue was in the RAM section of the device, after doing the chip level service we got the device working" >}}

@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/08/image-6.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/08/image-6.webp)
-
-**The device was given to us is the Windows was not booting properly**
-
-![](/img/uploads/2023/08/image-7.webp)
-
-**We set up the OS and ensured the device performed well**
+{{< before-after before="/img/uploads/2023/08/image-6.webp" after="/img/uploads/2023/08/image-7.webp" before_caption="The device was given to us is the Windows was not booting properly" after_caption="We set up the OS and ensured the device performed well" >}}

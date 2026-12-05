@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/12/image-19.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/12/image-19.webp)
-
-**The device was received in a condition in which the device battery back-up was less, and also showing “service”**
-
-![](/img/uploads/2024/12/image-20.webp)
-
-**After the replacement of the device battery we have checked and the charging cycles and discharging cycles and delivered**
+{{< before-after before="/img/uploads/2024/12/image-19.webp" after="/img/uploads/2024/12/image-20.webp" before_caption="The device was received in a condition in which the device battery back-up was less, and also showing “service”" after_caption="After the replacement of the device battery we have checked and the charging cycles and discharging cycles and delivered" >}}

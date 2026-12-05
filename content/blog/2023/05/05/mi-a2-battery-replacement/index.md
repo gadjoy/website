@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/05/image-10.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/05/image-10.webp)
-
-**The device given to us in battery bulged condition**
-
-![](/img/uploads/2023/05/image-11.webp)
-
-**We had replaced the battery of the device made it better**
+{{< before-after before="/img/uploads/2023/05/image-10.webp" after="/img/uploads/2023/05/image-11.webp" before_caption="The device given to us in battery bulged condition" after_caption="We had replaced the battery of the device made it better" >}}

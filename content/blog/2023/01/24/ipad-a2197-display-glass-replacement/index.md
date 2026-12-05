@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-257.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-257.webp)
-
-The device was given to us with broken Display glass
-
-![](/img/uploads/2023/01/image-258.webp)
-
-We had replaced display glass and made the device functioning
+{{< before-after before="/img/uploads/2023/01/image-257.webp" after="/img/uploads/2023/01/image-258.webp" before_caption="The device was given to us with broken Display glass" after_caption="We had replaced display glass and made the device functioning" >}}

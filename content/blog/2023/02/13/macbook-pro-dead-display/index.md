@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/02/image-47.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/02/image-47.webp)
-
-Laptop was given to us in Dead Condition and with display issue
-
-![](/img/uploads/2023/02/image-48.webp)
-
-We replaced the display and did the IC Level Service
+{{< before-after before="/img/uploads/2023/02/image-47.webp" after="/img/uploads/2023/02/image-48.webp" before_caption="Laptop was given to us in Dead Condition and with display issue" after_caption="We replaced the display and did the IC Level Service" >}}

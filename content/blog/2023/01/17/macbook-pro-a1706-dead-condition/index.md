@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-156.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-156.webp)
-
-The device was given to us in a condition in which while booting error was occurring
-
-![](/img/uploads/2023/01/image-157.webp)
-
-We had done the software services and made the device functioning
+{{< before-after before="/img/uploads/2023/01/image-156.webp" after="/img/uploads/2023/01/image-157.webp" before_caption="The device was given to us in a condition in which while booting error was occurring" after_caption="We had done the software services and made the device functioning" >}}

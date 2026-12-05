@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-14.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-14.webp)
-
-**DELL P6IF – Dead Condition**
-
-![](/img/uploads/2022/08/after-DELL-P6IF-–-Dead-Condition.webp)
-
-**DELL P6IF – Dead Condition**
+{{< before-after before="/img/uploads/2022/08/image-14.webp" after="/img/uploads/2022/08/after-DELL-P6IF-–-Dead-Condition.webp" before_caption="DELL P6IF – Dead Condition" after_caption="DELL P6IF – Dead Condition" >}}

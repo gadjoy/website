@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/05/image-32.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/05/image-32.webp)
-
-**The device was received in the dead condition**
-
-![](/img/uploads/2024/05/image-33.webp)
-
-**After diagnosing device and servicing the device board we made the phone work again**
+{{< before-after before="/img/uploads/2024/05/image-32.webp" after="/img/uploads/2024/05/image-33.webp" before_caption="The device was received in the dead condition" after_caption="After diagnosing device and servicing the device board we made the phone work again" >}}

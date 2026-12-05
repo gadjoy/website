@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/05/image-16.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/05/image-16.webp)
-
-****The device was given to us for**The device was given to us in slow and for an SSD upgrade** SSD upgrade****
-
-![](/img/uploads/2023/05/image-17.webp)
-
-**We have upgraded the device HDD -> SSD and made the device fast to work**
+{{< before-after before="/img/uploads/2023/05/image-16.webp" after="/img/uploads/2023/05/image-17.webp" before_caption="The device was given to us forThe device was given to us in slow and for an SSD upgrade SSD upgrade" after_caption="We have upgraded the device HDD -> SSD and made the device fast to work" >}}

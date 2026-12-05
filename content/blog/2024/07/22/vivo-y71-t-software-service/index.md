@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/07/image-50.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/07/image-50.webp)
-
-**The device was received in a condition in which, the customer has forgotten the password**
-
-![](/img/uploads/2024/07/image-51.webp)
-
-**After doing the software service, we made the device work as new**
+{{< before-after before="/img/uploads/2024/07/image-50.webp" after="/img/uploads/2024/07/image-51.webp" before_caption="The device was received in a condition in which, the customer has forgotten the password" after_caption="After doing the software service, we made the device work as new" >}}

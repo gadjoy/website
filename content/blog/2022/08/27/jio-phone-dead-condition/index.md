@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-61.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-61.webp)
-
-Jio Phone – Dead Condition
-
-![](/img/uploads/2022/08/image-62.webp)
-
-Jio Phone – Dead Condition
+{{< before-after before="/img/uploads/2022/08/image-61.webp" after="/img/uploads/2022/08/image-62.webp" before_caption="Jio Phone – Dead Condition" after_caption="Jio Phone – Dead Condition" >}}

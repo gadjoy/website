@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/10/image.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/10/image.webp)
-
-**The device was received in dead not charging condition**
-
-![](/img/uploads/2024/10/image-1.webp)
-
-**After the service in the charging port, we make the device to take the charge**
+{{< before-after before="/img/uploads/2024/10/image.webp" after="/img/uploads/2024/10/image-1.webp" before_caption="The device was received in dead not charging condition" after_caption="After the service in the charging port, we make the device to take the charge" >}}

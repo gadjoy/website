@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/before-Redmi-Note-8.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/before-Redmi-Note-8.webp)
-
-Redmi Note 8 – Display Combo Replacement
-
-![](/img/uploads/2022/08/Redmi-Note-8-after.webp)
-
-Redmi Note 8 – Display Combo Replacement
+{{< before-after before="/img/uploads/2022/08/before-Redmi-Note-8.webp" after="/img/uploads/2022/08/Redmi-Note-8-after.webp" before_caption="Redmi Note 8 – Display Combo Replacement" after_caption="Redmi Note 8 – Display Combo Replacement" >}}

@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/11/image-4.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/11/image-4.webp)
-
-**The device was received in display missing condition**
-
-![](/img/uploads/2024/11/image-5.webp)
-
-**We have checked the device by applying our testing display and then  once all the test are done, we did replaced the display combo of the device with the original**
+{{< before-after before="/img/uploads/2024/11/image-4.webp" after="/img/uploads/2024/11/image-5.webp" before_caption="The device was received in display missing condition" after_caption="We have checked the device by applying our testing display and then once all the test are done, we did replaced the display combo of the device with the original" >}}

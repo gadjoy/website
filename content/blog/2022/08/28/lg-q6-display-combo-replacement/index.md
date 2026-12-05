@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/LG-Q6-Display-Combo-Replacement-before.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/LG-Q6-Display-Combo-Replacement-before.webp)
-
-LG Q6 Display Combo Replacement
-
-![](/img/uploads/2022/08/LG-Q6-Display-Combo-Replacement-after.webp)
-
-LG Q6 Display Combo Replacement
+{{< before-after before="/img/uploads/2022/08/LG-Q6-Display-Combo-Replacement-before.webp" after="/img/uploads/2022/08/LG-Q6-Display-Combo-Replacement-after.webp" before_caption="LG Q6 Display Combo Replacement" after_caption="LG Q6 Display Combo Replacement" >}}

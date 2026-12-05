@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/11/image-26.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/11/image-26.webp)
-
-**The device was given to us in logo stuck condition**
-
-![](/img/uploads/2023/11/image-27.webp)
-
-**We have done the software service on the device and made it boot as earlier**
+{{< before-after before="/img/uploads/2023/11/image-26.webp" after="/img/uploads/2023/11/image-27.webp" before_caption="The device was given to us in logo stuck condition" after_caption="We have done the software service on the device and made it boot as earlier" >}}

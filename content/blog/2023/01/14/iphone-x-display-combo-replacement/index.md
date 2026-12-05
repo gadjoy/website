@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-36.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-36.webp)
-
-The device was given to us with a line on the display
-
-![](/img/uploads/2023/01/image-37.webp)
-
-We had replaced the display combo of the device and made it functioning
+{{< before-after before="/img/uploads/2023/01/image-36.webp" after="/img/uploads/2023/01/image-37.webp" before_caption="The device was given to us with a line on the display" after_caption="We had replaced the display combo of the device and made it functioning" >}}

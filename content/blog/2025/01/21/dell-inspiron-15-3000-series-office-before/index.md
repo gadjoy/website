@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2025/01/image-42.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2025/01/image-42.webp)
-
-**The device was required a OFFICE set up in it**
-
-![](/img/uploads/2025/01/image-43.webp)
-
-**We did the software services and installed the office in the system**
+{{< before-after before="/img/uploads/2025/01/image-42.webp" after="/img/uploads/2025/01/image-43.webp" before_caption="The device was required a OFFICE set up in it" after_caption="We did the software services and installed the office in the system" >}}

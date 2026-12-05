@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-20.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-20.webp)
-
-The device was given to us display glass cracked condition
-
-![](/img/uploads/2023/01/image-21.webp)
-
-Due to the black dot’s on the display we had to replace the display combo of the device
+{{< before-after before="/img/uploads/2023/01/image-20.webp" after="/img/uploads/2023/01/image-21.webp" before_caption="The device was given to us display glass cracked condition" after_caption="Due to the black dot’s on the display we had to replace the display combo of the device" >}}

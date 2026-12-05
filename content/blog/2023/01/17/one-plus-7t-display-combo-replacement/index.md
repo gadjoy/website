@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-162.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-162.webp)
-
-The device was given to us only vibration condition
-
-![](/img/uploads/2023/01/image-163.webp)
-
-We had replaced the display comb of the device and made it active
+{{< before-after before="/img/uploads/2023/01/image-162.webp" after="/img/uploads/2023/01/image-163.webp" before_caption="The device was given to us only vibration condition" after_caption="We had replaced the display comb of the device and made it active" >}}

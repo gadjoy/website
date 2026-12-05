@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-194.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-194.webp)
-
-The device was given to in-display blank condition
-
-![](/img/uploads/2023/01/image-195.webp)
-
-We had replaced the display combo of the device and made it active
+{{< before-after before="/img/uploads/2023/01/image-194.webp" after="/img/uploads/2023/01/image-195.webp" before_caption="The device was given to in-display blank condition" after_caption="We had replaced the display combo of the device and made it active" >}}

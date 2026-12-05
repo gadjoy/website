@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/01/image-62.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/01/image-62.webp)
-
-**The device was received in a condition in which it was automatically switching off**
-
-![](/img/uploads/2024/01/image-63.webp)
-
-**We have done the general service and the issue resolved**
+{{< before-after before="/img/uploads/2024/01/image-62.webp" after="/img/uploads/2024/01/image-63.webp" before_caption="The device was received in a condition in which it was automatically switching off" after_caption="We have done the general service and the issue resolved" >}}

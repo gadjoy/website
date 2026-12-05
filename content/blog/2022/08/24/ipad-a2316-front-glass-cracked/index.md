@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-5.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-5.webp)
-
-iPad A2316 – Front Glass Cracked
-
-![](/img/uploads/2022/08/image-4.webp)
-
-iPad A2316 – Front Glass Cracked
+{{< before-after before="/img/uploads/2022/08/image-5.webp" after="/img/uploads/2022/08/image-4.webp" before_caption="iPad A2316 – Front Glass Cracked" after_caption="iPad A2316 – Front Glass Cracked" >}}

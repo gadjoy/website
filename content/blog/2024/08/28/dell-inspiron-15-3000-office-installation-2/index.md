@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/08/image-20.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/08/image-20.webp)
-
-**The device was received in no issues + no office installed in it**
-
-![](/img/uploads/2024/08/image-21.webp)
-
-**We were able to install the office in this laptop successfully, and activated it**
+{{< before-after before="/img/uploads/2024/08/image-20.webp" after="/img/uploads/2024/08/image-21.webp" before_caption="The device was received in no issues + no office installed in it" after_caption="We were able to install the office in this laptop successfully, and activated it" >}}

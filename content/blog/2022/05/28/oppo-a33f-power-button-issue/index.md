@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/05/image-71.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/05/image-71.webp)
-
-The device was given to us dead and power button issue
-
-![](/img/uploads/2022/05/image-72.webp)
-
-We had **Replaced the Power Button strip** and made it usable
+{{< before-after before="/img/uploads/2022/05/image-71.webp" after="/img/uploads/2022/05/image-72.webp" before_caption="The device was given to us dead and power button issue" after_caption="We had Replaced the Power Button strip and made it usable" >}}

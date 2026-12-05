@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/02/image-98.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/02/image-98.webp)
-
-**The device was given to us software issues**
-
-![](/img/uploads/2023/02/image-99.webp)
-
-**We did the software services and made the device work.**
+{{< before-after before="/img/uploads/2023/02/image-98.webp" after="/img/uploads/2023/02/image-99.webp" before_caption="The device was given to us software issues" after_caption="We did the software services and made the device work." >}}

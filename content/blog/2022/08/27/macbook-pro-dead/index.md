@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-36.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-36.webp)
-
-MacBook Pro – Dead
-
-![](/img/uploads/2022/08/image-37.webp)
-
-MacBook Pro – Dead
+{{< before-after before="/img/uploads/2022/08/image-36.webp" after="/img/uploads/2022/08/image-37.webp" before_caption="MacBook Pro – Dead" after_caption="MacBook Pro – Dead" >}}

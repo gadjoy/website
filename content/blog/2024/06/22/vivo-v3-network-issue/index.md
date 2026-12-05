@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/06/image-23.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/06/image-23.webp)
-
-**The device was received in network not working even we kept the SIM in the Phone, was showing “No SIM”**
-
-![](/img/uploads/2024/06/image-24.webp)
-
-**The device was received in network not working even we kept the SIM in the Phone, was showing “No SIM”**
+{{< before-after before="/img/uploads/2024/06/image-23.webp" after="/img/uploads/2024/06/image-24.webp" before_caption="The device was received in network not working even we kept the SIM in the Phone, was showing “No SIM”" after_caption="The device was received in network not working even we kept the SIM in the Phone, was showing “No SIM”" >}}

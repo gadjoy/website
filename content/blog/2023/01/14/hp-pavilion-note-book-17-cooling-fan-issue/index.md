@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-40.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-40.webp)
-
-The device was given to us with the fan was making sound
-
-![](/img/uploads/2023/01/image-41.webp)
-
-We serviced the fan and also cleaned the cooling fan and made it working
+{{< before-after before="/img/uploads/2023/01/image-40.webp" after="/img/uploads/2023/01/image-41.webp" before_caption="The device was given to us with the fan was making sound" after_caption="We serviced the fan and also cleaned the cooling fan and made it working" >}}

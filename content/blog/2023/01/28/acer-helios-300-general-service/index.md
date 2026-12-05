@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-271.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-271.webp)
-
-The device was given to us for general service
-
-![](/img/uploads/2023/01/image-272.webp)
-
-We had done the  General services and made the device functioning
+{{< before-after before="/img/uploads/2023/01/image-271.webp" after="/img/uploads/2023/01/image-272.webp" before_caption="The device was given to us for general service" after_caption="We had done the General services and made the device functioning" >}}

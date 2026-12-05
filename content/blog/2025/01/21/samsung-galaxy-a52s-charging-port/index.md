@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2025/01/image-32.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2025/01/image-32.webp)
-
-**The device was received not charging condition**
-
-![](/img/uploads/2025/01/image-33.webp)
-
-**The device has been replaced with a charging connector and also checked the charging and discharging cycles**
+{{< before-after before="/img/uploads/2025/01/image-32.webp" after="/img/uploads/2025/01/image-33.webp" before_caption="The device was received not charging condition" after_caption="The device has been replaced with a charging connector and also checked the charging and discharging cycles" >}}

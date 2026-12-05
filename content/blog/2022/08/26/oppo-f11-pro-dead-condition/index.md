@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/before-OPPO-F11-Pro-Dead-Condition.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/before-OPPO-F11-Pro-Dead-Condition.webp)
-
-OPPO F11 Pro – Dead Condition
-
-![](/img/uploads/2022/08/after-OPPO-F11-Pro-Dead-Condition.webp)
-
-OPPO F11 Pro – Dead Condition
+{{< before-after before="/img/uploads/2022/08/before-OPPO-F11-Pro-Dead-Condition.webp" after="/img/uploads/2022/08/after-OPPO-F11-Pro-Dead-Condition.webp" before_caption="OPPO F11 Pro – Dead Condition" after_caption="OPPO F11 Pro – Dead Condition" >}}

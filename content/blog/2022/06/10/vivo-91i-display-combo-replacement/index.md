@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/06/image-6.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/06/image-6.webp)
-
-The device was given to us in display blank condition(Only Vibrating)
-
-![](/img/uploads/2022/06/image-7.webp)
-
-We had replaced the **Display Combo** and made it workable
+{{< before-after before="/img/uploads/2022/06/image-6.webp" after="/img/uploads/2022/06/image-7.webp" before_caption="The device was given to us in display blank condition(Only Vibrating)" after_caption="We had replaced the Display Combo and made it workable" >}}

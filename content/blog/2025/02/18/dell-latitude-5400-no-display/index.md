@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2025/02/image-6.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2025/02/image-6.webp)
-
-**The device was received in dead and no display condition**
-
-![](/img/uploads/2025/02/image-7.webp)
-
-**After we did a diagnostic on the board and a chip level service was required**
+{{< before-after before="/img/uploads/2025/02/image-6.webp" after="/img/uploads/2025/02/image-7.webp" before_caption="The device was received in dead and no display condition" after_caption="After we did a diagnostic on the board and a chip level service was required" >}}

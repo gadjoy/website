@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/05/image-50.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/05/image-50.webp)
-
-**The device was received in battery not working condition**
-
-![](/img/uploads/2024/05/image-51.webp)
-
-**After replacing the device battery we checked the battery charging and discharging cycles to ensure the back-up time**
+{{< before-after before="/img/uploads/2024/05/image-50.webp" after="/img/uploads/2024/05/image-51.webp" before_caption="The device was received in battery not working condition" after_caption="After replacing the device battery we checked the battery charging and discharging cycles to ensure the back-up time" >}}

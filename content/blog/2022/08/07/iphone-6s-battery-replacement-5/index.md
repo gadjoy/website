@@ -15,10 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/iPhone-7-Before-Battery-Replacement-577x1024.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/iPhone-7-Before-Battery-Replacement-577x1024.webp)
-
-![](/img/uploads/2022/08/iPhone-7After-Battery-Replacement-577x1024.webp)
+{{< before-after before="/img/uploads/2022/08/iPhone-7-Before-Battery-Replacement-577x1024.webp" after="/img/uploads/2022/08/iPhone-7After-Battery-Replacement-577x1024.webp" before_caption="" after_caption="" >}}

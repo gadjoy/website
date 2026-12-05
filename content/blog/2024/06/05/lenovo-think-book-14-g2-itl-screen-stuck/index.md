@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/06/image-13.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/06/image-13.webp)
-
-**The device was received in the condition in which the screen was intermediately stuck after a period of time**
-
-![](/img/uploads/2024/06/image-14.webp)
-
-**After checking the device we did the software service and got the issues resolved**
+{{< before-after before="/img/uploads/2024/06/image-13.webp" after="/img/uploads/2024/06/image-14.webp" before_caption="The device was received in the condition in which the screen was intermediately stuck after a period of time" after_caption="After checking the device we did the software service and got the issues resolved" >}}

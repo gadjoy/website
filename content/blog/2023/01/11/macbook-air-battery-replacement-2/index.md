@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-12.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-12.webp)
-
-The device was given to us with the battery percentage was showing ‘service’
-
-![](/img/uploads/2023/01/image-13.webp)
-
-We replaced the battery of the device and checked the charging and discharging cycles of the battery
+{{< before-after before="/img/uploads/2023/01/image-12.webp" after="/img/uploads/2023/01/image-13.webp" before_caption="The device was given to us with the battery percentage was showing ‘service’" after_caption="We replaced the battery of the device and checked the charging and discharging cycles of the battery" >}}

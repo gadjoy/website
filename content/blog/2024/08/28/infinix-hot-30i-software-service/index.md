@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/08/image-24.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/08/image-24.webp)
-
-**The device was received in dead password forgotten state**
-
-![](/img/uploads/2024/08/image-25.webp)
-
-**After doing  software services on the device, we could make device as usable**
+{{< before-after before="/img/uploads/2024/08/image-24.webp" after="/img/uploads/2024/08/image-25.webp" before_caption="The device was received in dead password forgotten state" after_caption="After doing software services on the device, we could make device as usable" >}}

@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/11/image-6.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/11/image-6.webp)
-
-**The device was received in the display issue, as shown in the image the black space was increase**
-
-![](/img/uploads/2024/11/image-7.webp)
-
-**After the replacement of the display combo, made the device working as earlier**
+{{< before-after before="/img/uploads/2024/11/image-6.webp" after="/img/uploads/2024/11/image-7.webp" before_caption="The device was received in the display issue, as shown in the image the black space was increase" after_caption="After the replacement of the display combo, made the device working as earlier" >}}

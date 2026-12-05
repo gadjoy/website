@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/02/image-96.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/02/image-96.webp)
-
-**The device was given to us in Display Broken, Water damage and not charging condition**
-
-![](/img/uploads/2023/02/image-97.webp)
-
-**We  replaced display, did water service, repaired charging port and made the device work.**
+{{< before-after before="/img/uploads/2023/02/image-96.webp" after="/img/uploads/2023/02/image-97.webp" before_caption="The device was given to us in Display Broken, Water damage and not charging condition" after_caption="We replaced display, did water service, repaired charging port and made the device work." >}}

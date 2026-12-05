@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/Samsung-A10S-Display-Combo-Replacement-before.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/Samsung-A10S-Display-Combo-Replacement-before.webp)
-
-Samsung A10S – Touch Not Working
-
-![](/img/uploads/2022/08/Samsung-A10S-Display-Combo-Replacement-after.webp)
-
-Samsung A10S – Touch Not Working
+{{< before-after before="/img/uploads/2022/08/Samsung-A10S-Display-Combo-Replacement-before.webp" after="/img/uploads/2022/08/Samsung-A10S-Display-Combo-Replacement-after.webp" before_caption="Samsung A10S – Touch Not Working" after_caption="Samsung A10S – Touch Not Working" >}}
