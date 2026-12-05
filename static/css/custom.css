@@ -560,3 +560,46 @@ p { margin: 0 0 1.1em; }
 .gj-index-intro { text-align: center; padding-top: 56px; padding-bottom: 8px; }
 .gj-index-intro h2 { font-size: 1.9rem; text-transform: none; letter-spacing: 0; margin-bottom: 14px; }
 .gj-index-intro p { color: var(--fg-muted); font-size: 1.08rem; max-width: 680px; margin: 0 auto; }
+
+/* ---------- Spec 021 · delight foundations ---------- */
+
+/* D1 · a press gives, for as long as it lasts. Placed after the hover rules so
+   a press while hovering moves DOWN, not up. */
+.btn.btn:active { transform: translateY(1px); box-shadow: none; transition-duration: .05s; }
+.btn-template-main.btn:active, .btn-primary.btn:active { background: #333; border-color: #333; }
+.btn-template-transparent-primary.btn:active, .btn-outline.btn:active { background: #e8e8e8; color: #000; }
+
+/* D3 · whatever the keyboard is on, a ring you can see: dark on the light page,
+   white inside the black sections. */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible,
+/* the theme removes it from these two with class selectors that out-rank the above */
+.form-control:focus-visible, .navbar-toggle:focus-visible {
+  outline: 3px solid #000; outline-offset: 2px;
+}
+.gadjoy-dark :focus-visible, #footer :focus-visible, #copyright :focus-visible,
+.gadjoy-fab :focus-visible { outline-color: #fff; }
+
+/* A3 · long reviews clamp only once the script has measured them. */
+.gadjoy-review .g-text { white-space: pre-line; }
+.gadjoy-review .g-text.g-clamp {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden;
+  flex: 0 0 auto;
+}
+.gadjoy-review .g-author { margin-top: auto; padding-top: 14px; }
+.gadjoy-review .g-more {
+  align-self: flex-start; background: none; border: 0; padding: 4px 0; margin-top: 6px;
+  font-weight: 600; color: #000; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.gadjoy-review .g-dim { opacity: .2; }
+
+/* A4 · the categories disclosure. */
+.gj-cats > summary { list-style: none; cursor: pointer; display: block; }
+.gj-cats > summary::-webkit-details-marker { display: none; }
+.gj-cats > summary .panel-title::after { content: "+"; float: right; font-weight: 400; }
+.gj-cats[open] > summary .panel-title::after { content: "\2212"; }
+.gj-cats .gj-cats-n { color: var(--fg-muted); font-weight: 400; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn.btn:active { transform: none !important; }
+}

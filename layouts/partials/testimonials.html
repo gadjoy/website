@@ -56,8 +56,17 @@
           {{ range first 8 (where $all "text" "!=" "") }}
           <div class="gadjoy-scroll-item review">
             <div class="gadjoy-review">
-              <div class="g-stars">{{ range seq .rating }}&#9733;{{ end }}</div>
-              <p class="g-text">{{ .text | truncate 240 }}</p>
+              {{/* Out of five, as /testimonials/ draws them: a one-star
+                   review drawn as one lone star read as a rendering fault.
+                   The text is whole (spec 021, FR-A3-1); it was cut at 240
+                   characters with no way to read the rest on the page. A
+                   script clamps long ones and adds a button; without it the
+                   card simply shows everything. */}}
+              <div class="g-stars" aria-label="{{ .rating }} out of 5">
+                {{- range seq .rating }}&#9733;{{ end -}}
+                {{- range seq (sub 5 .rating) }}<span class="g-dim">&#9733;</span>{{ end -}}
+              </div>
+              <p class="g-text">{{ .text }}</p>
               <div class="g-author">
                 {{ with .profile_photo_url }}<img src="{{ . }}" alt="" loading="lazy">{{ end }}
                 <span><strong>{{ .author_name }}</strong><br><small>{{ .relative_time_description }}</small></span>

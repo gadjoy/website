@@ -1,0 +1,91 @@
+"""Delight that never costs a fact (spec 021, foundations).
+
+These read the BUILT pages, because the question is what a customer is sent.
+The browser half (does the button open, does a press move) is in
+e2e/test_delight.py.
+"""
+import json
+import re
+
+from bs4 import BeautifulSoup
+
+from conftest import REPO_ROOT
+
+REVIEWS = REPO_ROOT / "data" / "reviews.json"
+POST = "2021/12/17/redmi-4-dead-condition/index.html"
+
+
+def _soup(built_site, rel):
+    return BeautifulSoup((built_site / rel).read_text(encoding="utf-8"), "html.parser")
+
+
+def _norm(s):
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _archived_texts():
+    data = json.loads(REVIEWS.read_text(encoding="utf-8"))
+    return [r for r in data["reviews"] if r.get("text")]
+
+
+def test_homepage_review_cards_carry_the_whole_review(built_site):
+    """SC-A3-1 / FR-A3-1. A customer's praise was cut at 240 characters with an
+    ellipsis and no way to read the rest on the page."""
+    cards = _soup(built_site, "index.html").select(".gadjoy-review .g-text")
+    assert cards, "no review cards on the homepage — the selector matches nothing"
+    archived = {_norm(r["text"]) for r in _archived_texts()}
+    for card in cards:
+        text = _norm(card.get_text())
+        assert text in archived, f"review card text is not an archived review whole: {text[:80]!r}…"
+
+
+def test_review_stars_are_out_of_five(built_site):
+    """SC-A3-3 / FR-A3-3. A one-star review drawn as one lone star reads as a
+    rendering fault, not as a rating."""
+    stars = _soup(built_site, "index.html").select(".gadjoy-review .g-stars")
+    assert stars, "no star rows on the homepage"
+    by_order = _archived_texts()
+    for row, review in zip(stars, by_order):
+        glyphs = row.get_text().count("★")
+        assert glyphs == 5, f"{glyphs} star glyphs for a {review['rating']}-star review; expected 5"
+        dim = row.select(".g-dim")
+        assert len(_norm("".join(d.get_text() for d in dim))) == 5 - review["rating"], (
+            f"a {review['rating']}-star review should dim {5 - review['rating']} stars")
+        assert row.get("aria-label") == f"{review['rating']} out of 5", (
+            f"star row needs aria-label '{review['rating']} out of 5', got {row.get('aria-label')!r}")
+
+
+def _categories_widget(built_site):
+    soup = _soup(built_site, POST)
+    heading = [h for h in soup.select(".sidebar-menu .panel-title") if "ategor" in h.get_text()]
+    assert heading, "no categories widget on the post page"
+    return heading[0].find_parent(class_="sidebar-menu")
+
+
+def test_categories_widget_is_a_disclosure(built_site):
+    """SC-A4-1 / FR-A4-1. About twenty category links sat between the end of a
+    repair story and the footer on a phone. Closed in the markup, so a phone
+    without scripts gets the short page; script opens it at desktop width."""
+    widget = _categories_widget(built_site)
+    details = widget.find("details")
+    assert details is not None, "categories widget is not a <details> disclosure"
+    assert not details.has_attr("open"), "the disclosure must start closed in the markup"
+    summary = details.find("summary")
+    n = len(details.select("li"))
+    assert summary is not None and str(n) in summary.get_text(), (
+        f"the summary must name the number of categories ({n})")
+
+
+def test_categories_widget_lists_every_term(built_site):
+    """SC-A4-2 / FR-A4-2. Folding must not filter or merge: the taxonomy as
+    stored, including the duplicate-looking names WordPress kept separate."""
+    widget = _categories_widget(built_site)
+    terms = sorted(p.name for p in (REPO_ROOT / "content" / "categories").iterdir()
+                   if p.is_dir()) if (REPO_ROOT / "content" / "categories").is_dir() else None
+    links = widget.select("li a")
+    assert len(links) >= 20, f"only {len(links)} category links — the list was filtered"
+    hrefs = [a["href"] for a in links]
+    assert len(hrefs) == len(set(hrefs)), "a category is listed twice"
+    if terms:
+        listed = {h.rstrip("/").rsplit("/", 1)[-1] for h in hrefs}
+        assert set(terms) <= listed, f"categories missing from the widget: {sorted(set(terms) - listed)}"

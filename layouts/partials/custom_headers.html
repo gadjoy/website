@@ -53,14 +53,14 @@
       '<a class="call" href="tel:{{ replace .Site.Params.phone " " "" }}" aria-label="Call Gadjoy"><i class="fas fa-phone"></i></a>';
     document.body.appendChild(fab);
 
-    /* Animated count-up for the stats band */
-    var nums = [].slice.call(document.querySelectorAll('.num[data-count]'));
+    /* Animated count-up for the stats band. The markup already carries each
+       final value (spec 021); under reduced motion it is left alone. */
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var nums = reduce ? [] : [].slice.call(document.querySelectorAll('.num[data-count]'));
     function fmt(n){ return n.toLocaleString('en-IN'); }
     function run(el){
       var target = parseInt(el.getAttribute('data-count'), 10) || 0;
       var suffix = el.getAttribute('data-suffix') || '';
-      if (reduce) { el.textContent = fmt(target) + suffix; return; }
       var start = null, dur = 1400;
       function step(ts){
         if (!start) start = ts;
@@ -81,6 +81,25 @@
     } else {
       nums.forEach(run);
     }
+
+    /* Long homepage reviews: clamp, and open in place (spec 021, FR-A3-2).
+       Measured after layout, so only a review that actually overflows gets
+       a button. */
+    [].forEach.call(document.querySelectorAll('.gadjoy-review .g-text'), function (p) {
+      p.classList.add('g-clamp');
+      if (p.scrollHeight <= p.clientHeight + 2) { p.classList.remove('g-clamp'); return; }
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'g-more';
+      b.setAttribute('aria-expanded', 'false');
+      b.textContent = 'Read the whole review';
+      b.addEventListener('click', function () {
+        var open = b.getAttribute('aria-expanded') === 'true';
+        p.classList.toggle('g-clamp', open);
+        b.setAttribute('aria-expanded', open ? 'false' : 'true');
+        b.textContent = open ? 'Read the whole review' : 'Show less';
+      });
+      p.parentNode.insertBefore(b, p.nextSibling);
+    });
 
     /* Contact form → WhatsApp composer + mailto fallback */
     var cform = document.getElementById('gj-contact-form');
