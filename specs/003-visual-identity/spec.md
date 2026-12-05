@@ -75,7 +75,7 @@ dropdown.
 | SC-003 | Recent-repairs scroller shows exactly 15 posts, newest first | **OWED** |
 | SC-004 | All six top-level nav items resolve to real pages | ✅ `test_internal_refs_resolve` |
 | SC-005 | Floating Call/WhatsApp present on every page and legible on dark sections | **OWED** (visual — the #12 bug) |
-| SC-006 | `prefers-reduced-motion` disables count-up and reveal animation | **OWED** |
+| SC-006 | `prefers-reduced-motion` disables count-up and reveal animation | ✅ `e2e/test_delight.py::test_nothing_moves_when_motion_is_reduced` (spec 021, 2026-12-05) |
 | SC-007 | No theme fork: `themes/` unmodified relative to upstream | **OWED** |
 
 ## Out of Scope
