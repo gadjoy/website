@@ -178,23 +178,27 @@ def test_headings_with_no_photo_block_after_them_are_not_a_pair():
 
 def test_three_photo_columns_are_not_a_pair():
     content = ba._unescape_sql(_row())
-    extra = '<!-- wp:column -->\n<div class="wp-block-column"></div>\n<!-- /wp:column -->'
+    # The third column holds its own image, so only the column-count guard can refuse it.
+    extra = ('<!-- wp:column -->\n<div class="wp-block-column"><img src="http://gadjoy.in/wp-content/uploads'
+             '/2024/03/image-54.png" alt=""/></div>\n<!-- /wp:column -->')
     last = content.rindex("</div>\n<!-- /wp:columns -->")
     assert ba.pair_from_content(content[:last] + extra + content[last:]) is None
 
 
 def test_a_photo_with_no_recognisable_path_is_not_a_pair():
-    content = ba._unescape_sql(_row()).replace("uploads/2024/03/image-52.png", "image-52")
+    original = ba._unescape_sql(_row())
+    content = original.replace("uploads/2024/03/image-52.png", "image-52")
+    assert content != original, "the edit did not apply; the fixture changed"
     assert ba.pair_from_content(content) is None
 
 
 def test_running_out_of_paragraphs_is_reported():
-    pair = _pairs("column-pair")["realme-9-pro-5g-display-combo"]
-    new, why = ba.rewrite_body("\n## Before\n\n## After\n\n![](/img/uploads/2024/03/image-52.webp)\n\n"
-                               "**The device was received in display broken condition**", pair)
-    assert new is None and ("ran out" in why or "caption differs" in why or "expected the after" in why)
+    """A post that stops after its first photo. Captions are emptied so that
+    only the paragraph count can refuse it."""
+    real = _pairs("column-pair")["realme-9-pro-5g-display-combo"]
+    pair = {side: {"stem": real[side]["stem"], "caption": ""} for side in ("before", "after")}
     new, why = ba.rewrite_body("\n## Before\n\n## After\n\n![](/img/uploads/2024/03/image-52.webp)", pair)
-    assert new is None and why
+    assert new is None and why == "ran out of paragraphs before the after image"
 
 
 def test_a_post_without_the_headings_is_reported():

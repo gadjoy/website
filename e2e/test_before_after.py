@@ -1,4 +1,5 @@
 """Drag to see the repair, in a real browser (spec 021, B1)."""
+import datetime
 import sys
 from pathlib import Path
 
@@ -138,7 +139,11 @@ def clocked(browser):
     part-way by construction rather than caught by timing (CON-VER-015)."""
     ctx = browser.new_context(viewport={"width": 1440, "height": 900})
     pg = ctx.new_page()
-    pg.clock.install()
+    # install() alone fakes the timers but lets them run at real speed; pausing
+    # stops time, so it moves only when the test calls run_for().
+    t0 = datetime.datetime(2026, 1, 1, 9, 0, 0)
+    pg.clock.install(time=t0)
+    pg.clock.pause_at(t0 + datetime.timedelta(seconds=1))
     try:
         yield pg
     finally:
@@ -199,15 +204,16 @@ def test_a_long_press_is_not_a_tap(still, site_url):
 
 
 def test_tab_alone_shows_the_ring(still, site_url):
-    """Keyboard focus by Tab, no key pressed on the control: the ring shows."""
+    """Keyboard focus by Tab, no key pressed on the control: the ring shows.
+    Starts from the focusable element just before the slider, so the number of
+    links above it does not matter."""
     still.goto(site_url + REPAIR, wait_until="load")
-    for _ in range(60):
-        still.keyboard.press("Tab")
-        if still.evaluate("document.activeElement && document.activeElement.classList.contains('gj-ba-range')"):
-            break
-    else:
-        pytest.fail("Tab never reached the slider")
-    assert "is-focus" in still.locator(".gj-ba-stage").get_attribute("class")
+    still.evaluate("""() => { const all = [...document.querySelectorAll('a[href], button, input, select, textarea, [tabindex]')]
+        .filter(e => e.tabIndex >= 0 && !e.disabled && e.getClientRects().length);
+      const i = all.indexOf(document.querySelector('.gj-ba-range')); all[i - 1].focus(); }""")
+    still.keyboard.press("Tab")
+    assert still.evaluate("document.activeElement.classList.contains('gj-ba-range')"), "Tab did not land on the slider"
+    assert "is-focus" in (still.locator(".gj-ba-stage").get_attribute("class") or "")
 
 
 def test_a_tap_puts_the_handle_where_the_finger_landed(still, site_url):

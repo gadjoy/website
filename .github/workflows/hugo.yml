@@ -89,8 +89,9 @@ jobs:
           # rather than surfacing as an empty string read as a mismatch.
           now="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" --jq '.head.sha')"
           if [[ "$now" != "$tested" ]]; then
-            echo "::error::This run tests $tested but the PR is now at $now; the run for the newer commit decides. Re-run only that one."
-            exit 1
+            # Superseded, not failed: the newer commit's run makes the decision.
+            echo "::notice::Not judged: this run tests $tested but the PR is now at $now; the run for the newer commit decides."
+            exit 0
           fi
           want="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" --jq '.changed_files')"
           files="$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$pr/files?per_page=100" --jq '.[].filename')"
