@@ -97,8 +97,8 @@ jobs:
           files="$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$pr/files?per_page=100" --jq '.[].filename')"
           after="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" --jq '.head.sha')"
           if [[ "$after" != "$tested" ]]; then
-            echo "::error::The PR moved from $tested to $after while its files were listed; the run for the newer commit decides."
-            exit 1
+            echo "::notice::Not judged: the PR moved from $tested to $after while its files were listed; the run for the newer commit decides."
+            exit 0
           fi
           got="$(grep -c . <<< "$files" || true)"
           echo "listed $got of $want changed files at $tested"

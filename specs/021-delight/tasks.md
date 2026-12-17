@@ -48,5 +48,12 @@
       is already loaded. Mutants red: a scrolling finger ending the sweep; the tap handler removed.
       **Survivor, stated:** removing the keydown ring fallback fails nothing in Chromium, which
       already treats focus from a mouse press as keyboard-visible; kept for other engines, unproven
-- [ ] T-14 Baselines: a `repair` page added at both widths; captured on CI and inspected
+- [x] T-13c Review rounds 3–5 on #58 fixed (spec gate checks the tested commit and steps aside when
+      superseded; tap vs long press; sweep tests on a paused clock; tests pinned to their branches;
+      coverage of `before_after.py` 84% -> 97%, which had taken the suite under its 95% floor).
+      Round 5 found no correctness defect. Declined with reasons on the PR: `preventDefault` on a
+      mouse press (the site's menus close on `click`, which it does not cancel); the spec gate's
+      shell has no unit test (review-enforced, run by hand against #58: 883 of 883 files listed)
+- [x] T-14 Baselines: `repair` page at both widths captured on CI (run 50152953442) and inspected;
+      every existing baseline pixel-identical
 - [ ] T-15 Owner looks on a phone; yes/no recorded on the PR

@@ -210,7 +210,9 @@ def test_tab_alone_shows_the_ring(still, site_url):
     still.goto(site_url + REPAIR, wait_until="load")
     still.evaluate("""() => { const all = [...document.querySelectorAll('a[href], button, input, select, textarea, [tabindex]')]
         .filter(e => e.tabIndex >= 0 && !e.disabled && e.getClientRects().length);
-      const i = all.indexOf(document.querySelector('.gj-ba-range')); all[i - 1].focus(); }""")
+      const i = all.indexOf(document.querySelector('.gj-ba-range'));
+      if (i < 1) throw new Error('slider not found among focusable elements (index ' + i + ')');
+      all[i - 1].focus(); }""")
     still.keyboard.press("Tab")
     assert still.evaluate("document.activeElement.classList.contains('gj-ba-range')"), "Tab did not land on the slider"
     assert "is-focus" in (still.locator(".gj-ba-stage").get_attribute("class") or "")
