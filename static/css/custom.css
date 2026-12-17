@@ -602,6 +602,10 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible,
 
 /* A4 · the categories disclosure: a button inside the heading. */
 .gj-cats-toggle { all: inherit; display: block; width: 100%; text-align: left; cursor: pointer; }
+/* The heading is only as wide as its words (its underline is drawn to that
+   width), so an invisible layer makes the whole heading bar the target. */
+.gj-cats > .panel-heading { position: relative; }
+.gj-cats-toggle::before { content: ""; position: absolute; inset: 0; }
 .gj-cats-toggle::after { content: "+"; margin-left: 8px; font-weight: 400; }
 .gj-cats-toggle[aria-expanded="true"]::after { content: "\2212"; }
 .gj-cats .gj-cats-n { color: var(--fg-muted); font-weight: 400; }

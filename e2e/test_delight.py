@@ -88,7 +88,9 @@ def test_categories_fold_on_a_phone(phone, page, site_url):
     assert phone.locator(".gj-cats-list").is_hidden()
     # The whole heading bar is the target, not only the words (review round 2):
     # tap near its right-hand end.
-    bar = phone.locator("h3.gj-cats-title").bounding_box()
+    heading_bar = phone.locator(".gj-cats > .panel-heading")
+    heading_bar.scroll_into_view_if_needed()
+    bar = heading_bar.bounding_box()
     phone.touchscreen.tap(bar["x"] + bar["width"] - 6, bar["y"] + bar["height"] / 2)
     assert toggle.get_attribute("aria-expanded") == "true", "tapping the heading bar did not open it"
     assert phone.locator(".gj-cats-list").is_visible()
