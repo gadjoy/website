@@ -69,14 +69,17 @@ chosen from here.
   a "Read the whole review" button (`aria-expanded`) that opens it in place. With scripts
   off, the text is simply whole (D-3).
 - **FR-003** — Stars show the rating out of five: filled glyphs for the rating, dimmed
-  glyphs for the rest, and an `aria-label` stating it, as `/testimonials/` already does.
+  glyphs for the rest, and `role="img"` with an `aria-label` stating it (a label on a
+  plain `div` is not read). `/testimonials/` gets the same role.
   A one-star review drawn as a single star reads as a rendering fault.
 
 ### A4 · Categories fold on a phone
 
-- **FR-004** — The categories widget is a `<details>` disclosure whose summary names the
-  number of categories. Below 768 px it starts closed; at 768 px and wider it starts open.
-  Without scripts it is closed at every width and one tap opens it.
+- **FR-004** — The categories widget keeps a real `<h3>` heading naming the exact number
+  of categories, over the full list; that is what a reader without scripts gets. A script
+  run before paint turns the heading's text into a button (`aria-expanded`) that folds the
+  list: closed below 768 px, open at 768 px and wider. (A `<details>`/`<summary>` was tried
+  first and dropped in review: a heading inside `<summary>` is lost to heading navigation.)
 - **FR-005** — Category names and counts are unchanged: the list is the taxonomy as
   stored, including the duplicate-looking names WordPress kept as separate terms
   (Principle III).
@@ -89,15 +92,19 @@ chosen from here.
 
 ### D3 · A visible focus ring
 
-- **FR-007** — Every link, button and form control shows an outline when focused from
-  the keyboard (`:focus-visible`), at least 2 px, in a colour that contrasts with both the
-  light page and the black sections.
+- **FR-007** — Every link, button and form control shows the site's ring when focused
+  from the keyboard (`:focus-visible`): solid, at least 3 px, black on the light page and
+  white in the black sections. The floating WhatsApp and Call buttons, which sit over both,
+  get a black ring with a white gap.
 
 ### D-2 check · Motion is off for anyone who asks
 
 - **FR-008** — With `prefers-reduced-motion: reduce`, no key page has a running CSS
   animation or transition after load, and every counter shows its final value. This is
-  the browser check `003` SC-006 and `005` SC-004 have owed since June.
+  the browser check `003` SC-006 and `005` SC-004 have owed since June. The figures are
+  in the markup; with motion allowed only the visible digits (`aria-hidden`) count up, a
+  visually hidden copy always holds the figure, and a number already on screen at load is
+  never reset to 0.
 
 ## Success Criteria
 
