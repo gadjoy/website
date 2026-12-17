@@ -131,34 +131,83 @@ def test_a_vertical_swipe_does_not_move_the_handle(still, site_url):
     assert 68 <= _pos(still) <= 72, f"a sideways drag left the handle at {_pos(still)}"
 
 
-def _sweep_running(pg):
-    """A state that holds only once the sweep has started: the handle has left 50."""
+@pytest.fixture
+def clocked(browser):
+    """Motion allowed, and the page's clock (requestAnimationFrame, timers,
+    performance.now) under the test's control, so the 1.1 s sweep is stopped
+    part-way by construction rather than caught by timing (CON-VER-015)."""
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+    pg = ctx.new_page()
+    pg.clock.install()
+    try:
+        yield pg
+    finally:
+        ctx.close()
+
+
+def _mid_sweep(pg):
     pg.locator(".gj-ba-stage").scroll_into_view_if_needed()
-    pg.wait_for_function("parseFloat(getComputedStyle(document.querySelector('.gj-ba-stage')).getPropertyValue('--pos')) < 49")
+    pg.clock.run_for(400)                       # part-way through the 1,100 ms sweep
+    assert _pos(pg) < 49, f"the sweep is not running part-way: {_pos(pg)}"
 
 
-def test_a_key_press_ends_the_hint_sweep(page, site_url):
+def test_a_key_press_ends_the_hint_sweep(clocked, site_url):
     """From review of #58: a value the reader chose mid-sweep is kept."""
-    page.goto(site_url + REPAIR, wait_until="load")
-    _sweep_running(page)
-    page.evaluate("document.querySelector('.gj-ba-range').focus({preventScroll: true})")
-    page.keyboard.press("ArrowRight")
-    chosen = _pos(page)
-    page.evaluate("new Promise(r => setTimeout(r, 1500))")   # longer than the 1.1 s sweep
-    assert _pos(page) == chosen, f"the sweep moved the handle after a key press: {chosen} -> {_pos(page)}"
+    clocked.goto(site_url + REPAIR, wait_until="load")
+    _mid_sweep(clocked)
+    clocked.evaluate("document.querySelector('.gj-ba-range').focus({preventScroll: true})")
+    clocked.keyboard.press("ArrowRight")
+    chosen = _pos(clocked)
+    clocked.clock.run_for(2000)
+    assert _pos(clocked) == chosen, f"the sweep moved the handle after a key press: {chosen} -> {_pos(clocked)}"
 
 
-def test_a_scrolling_finger_does_not_stop_the_sweep(page, site_url):
+def test_tab_passing_through_does_not_end_the_sweep(clocked, site_url):
+    """Only a change of value is a choice; Tab moving on is not."""
+    clocked.goto(site_url + REPAIR, wait_until="load")
+    _mid_sweep(clocked)
+    clocked.evaluate("document.querySelector('.gj-ba-range').focus({preventScroll: true})")
+    clocked.keyboard.press("Tab")
+    clocked.clock.run_for(2000)
+    assert _pos(clocked) == 50, f"Tab stopped the sweep part-way, at {_pos(clocked)}"
+
+
+def test_a_scrolling_finger_does_not_stop_the_sweep(clocked, site_url):
     """From review of #58: a finger that scrolls is not a choice; the sweep
     finishes and the handle returns to the middle."""
-    page.goto(site_url + REPAIR, wait_until="load")
-    _sweep_running(page)
-    b = page.locator(".gj-ba-stage").bounding_box()
+    clocked.goto(site_url + REPAIR, wait_until="load")
+    _mid_sweep(clocked)
+    b = clocked.locator(".gj-ba-stage").bounding_box()
     x, y = b["x"] + b["width"] * 0.3, b["y"] + b["height"] * 0.5
-    _touch(page, "pointerdown", x, y)
-    _touch(page, "pointermove", x + 1, y - 40)
-    _touch(page, "pointercancel", x + 1, y - 40)
-    page.wait_for_function("getComputedStyle(document.querySelector('.gj-ba-stage')).getPropertyValue('--pos').trim() === '50%'", timeout=5000)
+    _touch(clocked, "pointerdown", x, y)
+    _touch(clocked, "pointermove", x + 1, y - 40)
+    _touch(clocked, "pointercancel", x + 1, y - 40)
+    clocked.clock.run_for(2000)
+    assert _pos(clocked) == 50, f"a scrolling finger stopped the sweep at {_pos(clocked)}"
+
+
+def test_a_long_press_is_not_a_tap(still, site_url):
+    still.goto(site_url + REPAIR, wait_until="load")
+    st = still.locator(".gj-ba-stage")
+    st.scroll_into_view_if_needed()
+    b = st.bounding_box()
+    x, y = b["x"] + b["width"] * 0.8, b["y"] + b["height"] * 0.5
+    _touch(still, "pointerdown", x, y)
+    still.wait_for_timeout(700)                 # the input itself is a 0.7 s press
+    _touch(still, "pointerup", x, y)
+    assert _pos(still) == 50, f"a long press moved the handle to {_pos(still)}"
+
+
+def test_tab_alone_shows_the_ring(still, site_url):
+    """Keyboard focus by Tab, no key pressed on the control: the ring shows."""
+    still.goto(site_url + REPAIR, wait_until="load")
+    for _ in range(60):
+        still.keyboard.press("Tab")
+        if still.evaluate("document.activeElement && document.activeElement.classList.contains('gj-ba-range')"):
+            break
+    else:
+        pytest.fail("Tab never reached the slider")
+    assert "is-focus" in still.locator(".gj-ba-stage").get_attribute("class")
 
 
 def test_a_tap_puts_the_handle_where_the_finger_landed(still, site_url):

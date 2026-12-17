@@ -3,9 +3,8 @@
    the keyboard; pointer events carry mouse and touch. The figures and captions
    stay in the page, so nothing is removed (rule D-3).
 
-   Only a pair whose two photos share a shape is stacked: where they differ,
-   the reveal line would cut across mismatched framing, so those stay side by
-   side (362 of 848 on 2026-12-17; 486 get the frame). */
+   Only pairs whose photos share a shape are stacked; others stay side by side
+   (486 and 362 of 848 on 2026-12-17). */
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var SAME_SHAPE = 0.05;   /* aspect ratios within 5% of each other */
@@ -81,7 +80,7 @@
     var dragging = false, start = null;
     stage.addEventListener('pointerdown', function (e) {
       if (e.button !== undefined && e.button !== 0) return;
-      if (e.pointerType === 'touch') { start = { x: e.clientX, y: e.clientY, id: e.pointerId }; return; }
+      if (e.pointerType === 'touch') { start = { x: e.clientX, y: e.clientY, id: e.pointerId, t: e.timeStamp }; return; }
       touched = true; dragging = true;
       e.preventDefault();   /* else the press's default moves focus back to the page */
       try { stage.setPointerCapture(e.pointerId); } catch (err) {}
@@ -99,9 +98,9 @@
       }
       if (dragging) fromEvent(e);
     });
-    /* A finger lifted where it landed is a tap: the handle goes there. */
+    /* A quick lift where the finger landed is a tap; a long press is not. */
     stage.addEventListener('pointerup', function (e) {
-      if (start && e.pointerId === start.id) { touched = true; fromEvent(e); }
+      if (start && e.pointerId === start.id && e.timeStamp - start.t < 500) { touched = true; fromEvent(e); }
     });
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) {
       stage.addEventListener(t, function () { dragging = false; start = null; });

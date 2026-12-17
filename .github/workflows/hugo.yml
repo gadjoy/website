@@ -84,14 +84,23 @@ jobs:
         # pipe into grep -q (CON-VER-014).
         run: |
           pr="${{ github.event.pull_request.number }}"
-          head="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" --jq '.head.sha + " " + (.changed_files|tostring)')"
-          files="$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$pr/files?per_page=100" --jq '.[].filename')"
-          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" --jq '.head.sha + " " + (.changed_files|tostring)')" != "$head" ]]; then
-            echo "::error::The PR moved while its files were being listed; re-run this job."; exit 1
+          tested="${{ github.event.pull_request.head.sha }}"
+          # Each read on its own line, so a failed API call stops the step (set -e)
+          # rather than surfacing as an empty string read as a mismatch.
+          now="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" --jq '.head.sha')"
+          if [[ "$now" != "$tested" ]]; then
+            echo "::error::This run tests $tested but the PR is now at $now; the run for the newer commit decides. Re-run only that one."
+            exit 1
           fi
-          want="${head#* }"
+          want="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" --jq '.changed_files')"
+          files="$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$pr/files?per_page=100" --jq '.[].filename')"
+          after="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" --jq '.head.sha')"
+          if [[ "$after" != "$tested" ]]; then
+            echo "::error::The PR moved from $tested to $after while its files were listed; the run for the newer commit decides."
+            exit 1
+          fi
           got="$(grep -c . <<< "$files" || true)"
-          echo "listed $got of $want changed files"
+          echo "listed $got of $want changed files at $tested"
           if grep -q '^specs/' <<< "$files"; then
             echo "Spec change present."
           elif [[ "$got" -lt "$want" ]]; then

@@ -154,3 +154,75 @@ def test_the_tool_reports_without_writing(tmp_path, capsys):
     assert "records a before/after pair in 2 published posts" in out
     assert "left alone  dell-p75f905-software-service: before caption differs" in out
     assert {p: p.stat().st_mtime_ns for p in before} == before, "a dry run wrote the manifest"
+
+
+# ----------------------------------------------- the branches that say "no"
+# Each variant is the captured column-pair row with one thing changed, so the
+# format under test is still the real one (CON-COV-003).
+
+def _row(name="column-pair"):
+    return (ROWS / f"{name}.sql").read_text(encoding="utf-8")
+
+
+def test_a_revision_row_is_not_a_post():
+    row = _row().replace(",'post','',0);", ",'revision','',0);")
+    assert row != _row()
+    assert ba.pairs_from_dump(row) == {}
+
+
+def test_headings_with_no_photo_block_after_them_are_not_a_pair():
+    content = ba._unescape_sql(_row())
+    cut = content.index("<!-- /wp:columns -->") + len("<!-- /wp:columns -->")
+    assert ba.pair_from_content(content[:cut] + "\n\n<p>No photos.</p>") is None
+
+
+def test_three_photo_columns_are_not_a_pair():
+    content = ba._unescape_sql(_row())
+    extra = '<!-- wp:column -->\n<div class="wp-block-column"></div>\n<!-- /wp:column -->'
+    last = content.rindex("</div>\n<!-- /wp:columns -->")
+    assert ba.pair_from_content(content[:last] + extra + content[last:]) is None
+
+
+def test_a_photo_with_no_recognisable_path_is_not_a_pair():
+    content = ba._unescape_sql(_row()).replace("uploads/2024/03/image-52.png", "image-52")
+    assert ba.pair_from_content(content) is None
+
+
+def test_running_out_of_paragraphs_is_reported():
+    pair = _pairs("column-pair")["realme-9-pro-5g-display-combo"]
+    new, why = ba.rewrite_body("\n## Before\n\n## After\n\n![](/img/uploads/2024/03/image-52.webp)\n\n"
+                               "**The device was received in display broken condition**", pair)
+    assert new is None and ("ran out" in why or "caption differs" in why or "expected the after" in why)
+    new, why = ba.rewrite_body("\n## Before\n\n## After\n\n![](/img/uploads/2024/03/image-52.webp)", pair)
+    assert new is None and why
+
+
+def test_a_post_without_the_headings_is_reported():
+    pair = _pairs("column-pair")["realme-9-pro-5g-display-combo"]
+    new, why = ba.rewrite_body("\nSome other post.\n", pair)
+    assert new is None and "does not open" in why
+
+
+def test_write_marks_a_post_once_and_records_it(tmp_path, monkeypatch, capsys):
+    """--write in a scratch tree: the post is rewritten and listed, a second run
+    finds it already marked, and a row with no migrated post is reported."""
+    blog = tmp_path / "content" / "blog"
+    post = blog / "2024" / "03" / "26" / "realme-9-pro-5g-display-combo" / "index.md"
+    post.parent.mkdir(parents=True)
+    post.write_text((MD / "column-pair.md").read_text(encoding="utf-8"), encoding="utf-8")
+    manifest = tmp_path / "pairs.json"
+    monkeypatch.setattr(ba, "REPO_ROOT", tmp_path)
+    monkeypatch.setattr(ba, "CONTENT_BLOG_DIR", blog)
+    monkeypatch.setattr(ba, "MANIFEST", manifest)
+    dump = tmp_path / "database.sql"
+    dump.write_text(_row("column-pair") + _row("texturized-caption"), encoding="utf-8")
+
+    assert ba.main(["--dump", str(dump), "--write"]) == 0
+    out = capsys.readouterr().out
+    assert "marked now: 1" in out and "no migrated post" in out
+    assert "{{< before-after" in post.read_text(encoding="utf-8")
+    pairs = json.loads(manifest.read_text(encoding="utf-8"))["pairs"]
+    assert list(pairs) == ["content/blog/2024/03/26/realme-9-pro-5g-display-combo/index.md"]
+
+    assert ba.main(["--dump", str(dump), "--write"]) == 0
+    assert "marked now: 0; already marked: 1" in capsys.readouterr().out
