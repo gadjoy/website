@@ -73,7 +73,9 @@
              button goes; keyboard focus goes to the review, not to the page top. */
           if (b.hidden) {
             p.tabIndex = -1; p.focus({ preventScroll: true });
-            p.addEventListener('blur', function () { p.removeAttribute('tabindex'); }, { once: true });
+            if (document.activeElement === p)
+              p.addEventListener('blur', function () { p.removeAttribute('tabindex'); }, { once: true });
+            else p.removeAttribute('tabindex');
           }
         } else p.classList.remove('g-clamp');
       });
@@ -96,8 +98,12 @@
        so the face itself is asked for. */
     if (document.fonts && document.fonts.load) {
       /* The review text's own computed font, not a name written here. */
-      var face = reviews.length ? getComputedStyle(reviews[0].p).font : '1em Inter';
-      Promise.all([document.fonts.load(face), document.fonts.ready])
+      /* (The computed shorthand can be empty, so named faces are asked for too.) */
+      var faces = ['400 1em Inter', '600 1em Inter'];
+      var own = reviews.length ? getComputedStyle(reviews[0].p).font : '';
+      if (own) faces.push(own);
+      Promise.all(faces.map(function (f) { return document.fonts.load(f).catch(function () {}); })
+                  .concat([document.fonts.ready]))
         .then(function () { measureReviews('fonts'); }, function () { measureReviews('fonts'); });
     } else measureReviews('fonts');
     /* Width only: phones fire resize when the address bar shows or hides. */
