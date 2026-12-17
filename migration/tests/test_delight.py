@@ -29,7 +29,7 @@ def _archived_texts():
 
 
 def test_homepage_review_cards_carry_the_whole_review(built_site):
-    """SC-A3-1 / FR-A3-1. A customer's praise was cut at 240 characters with an
+    """SC-001 / FR-001. A customer's praise was cut at 240 characters with an
     ellipsis and no way to read the rest on the page."""
     cards = _soup(built_site, "index.html").select(".gadjoy-review .g-text")
     assert cards, "no review cards on the homepage — the selector matches nothing"
@@ -40,7 +40,7 @@ def test_homepage_review_cards_carry_the_whole_review(built_site):
 
 
 def test_review_stars_are_out_of_five(built_site):
-    """SC-A3-3 / FR-A3-3. A one-star review drawn as one lone star reads as a
+    """SC-003 / FR-003. A one-star review drawn as one lone star reads as a
     rendering fault, not as a rating."""
     stars = _soup(built_site, "index.html").select(".gadjoy-review .g-stars")
     assert stars, "no star rows on the homepage"
@@ -63,7 +63,7 @@ def _categories_widget(built_site):
 
 
 def test_categories_widget_is_a_disclosure(built_site):
-    """SC-A4-1 / FR-A4-1. About twenty category links sat between the end of a
+    """SC-004 / FR-004. About twenty category links sat between the end of a
     repair story and the footer on a phone. Closed in the markup, so a phone
     without scripts gets the short page; script opens it at desktop width."""
     widget = _categories_widget(built_site)
@@ -77,7 +77,7 @@ def test_categories_widget_is_a_disclosure(built_site):
 
 
 def test_categories_widget_lists_every_term(built_site):
-    """SC-A4-2 / FR-A4-2. Folding must not filter or merge: the taxonomy as
+    """SC-005 / FR-005. Folding must not filter or merge: the taxonomy as
     stored, including the duplicate-looking names WordPress kept separate."""
     widget = _categories_widget(built_site)
     terms = sorted(p.name for p in (REPO_ROOT / "content" / "categories").iterdir()

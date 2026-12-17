@@ -44,7 +44,7 @@ def still(browser):
 
 
 def test_long_review_opens_in_place(page, site_url):
-    """SC-A3-2 / FR-A3-2. Clamped with script on, opened by its own button."""
+    """SC-002 / FR-002. Clamped with script on, opened by its own button."""
     page.goto(site_url + "/", wait_until="load")
     button = page.locator(".gadjoy-review .g-more").first
     assert button.count() == 1, "no 'Read the whole review' button on a long review"
@@ -59,7 +59,7 @@ def test_long_review_opens_in_place(page, site_url):
 
 
 def test_categories_fold_on_a_phone(phone, page, site_url):
-    """SC-A4-1. Closed on a phone, open on a desktop, one tap opens it."""
+    """SC-004. Closed on a phone, open on a desktop, one tap opens it."""
     phone.goto(site_url + POST, wait_until="load")
     details = phone.locator(".sidebar-menu details").first
     assert details.evaluate("d => d.open") is False, "categories start open on a phone"
@@ -84,7 +84,7 @@ def _ty(btn):
 
 
 def test_buttons_answer_a_press(page, site_url):
-    """SC-D1-1 / FR-D1-1. A press moves the button down; under reduced motion
+    """SC-006 / FR-006. A press moves the button down; under reduced motion
     it changes colour and does not move."""
     btn = _first_button(page, site_url)
     box = btn.bounding_box()
@@ -112,7 +112,7 @@ def test_buttons_do_not_move_when_motion_is_reduced(still, site_url):
 
 @pytest.mark.parametrize("name,path", [("home", "/"), ("contact", "/contact/"), ("post", POST)])
 def test_keyboard_focus_is_visible(page, site_url, name, path):
-    """SC-D3-1 / FR-D3-1. Tab through the first dozen stops; each must draw a ring."""
+    """SC-007 / FR-007. Tab through the first dozen stops; each must draw a ring."""
     page.goto(site_url + path, wait_until="load")
     for i in range(12):
         page.keyboard.press("Tab")
@@ -128,7 +128,7 @@ def test_keyboard_focus_is_visible(page, site_url, name, path):
 
 @pytest.mark.parametrize("name,path", sorted(PAGES.items()))
 def test_nothing_moves_when_motion_is_reduced(still, site_url, name, path):
-    """SC-M-1 / FR-M-1, and the check `003` SC-006 and `005` SC-004 have owed
+    """SC-008 / FR-008, and the check `003` SC-006 and `005` SC-004 have owed
     since June. After load, under reduce, no animation or transition is running
     and every counter shows its final value."""
     still.goto(site_url + path, wait_until="load")
