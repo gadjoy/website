@@ -12,10 +12,10 @@
      a heading, so it is still found by heading navigation. */}}
 <div class="panel panel-default sidebar-menu gj-cats">
     <div class="panel-heading">
-        <h3 class="panel-title" id="gj-cats-title">{{ i18n "categoriesTitle" }} <span class="gj-cats-n">({{ len .Site.Taxonomies.categories }})</span></h3>
+        <h3 class="panel-title gj-cats-title">{{ i18n "categoriesTitle" }} <span class="gj-cats-n">({{ len .Site.Taxonomies.categories }})</span></h3>
     </div>
 
-    <div class="panel-body" id="gj-cats-list">
+    <div class="panel-body gj-cats-list">
         <ul class="nav nav-pills nav-stacked">
             {{ $current := . }}
             {{ range $name, $items := .Site.Taxonomies.categories }}
@@ -29,11 +29,15 @@
         </ul>
     </div>
 <script>(function () {
-  var h = document.getElementById('gj-cats-title'), list = document.getElementById('gj-cats-list');
+  /* Finds its OWN widget (the script sits inside it), so two widgets on one
+     page would each fold their own list. */
+  var w = document.currentScript.parentNode;
+  var h = w.querySelector('.gj-cats-title'), list = w.querySelector('.gj-cats-list');
   if (!h || !list) return;
+  if (!list.id) list.id = 'gj-cats-list-' + Math.random().toString(36).slice(2, 8);
   var b = document.createElement('button');
   b.type = 'button'; b.className = 'gj-cats-toggle';
-  b.setAttribute('aria-controls', 'gj-cats-list');
+  b.setAttribute('aria-controls', list.id);
   while (h.firstChild) b.appendChild(h.firstChild);
   h.appendChild(b);
   function set(open) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); list.hidden = !open; }

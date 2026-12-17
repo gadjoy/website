@@ -66,8 +66,9 @@ def test_every_review_button_works_and_no_review_is_cut_without_one(browser, sit
     pg = ctx.new_page()
     try:
         pg.goto(site_url + "/", wait_until="load")
-        pg.evaluate("document.fonts.ready")
-        pg.wait_for_timeout(300)
+        # The page marks the measurement it takes once the fonts are in; wait
+        # for that state, never for a timer (CON-VER-008).
+        pg.wait_for_function("document.documentElement.getAttribute('data-reviews-measured') === 'fonts'")
         state = pg.evaluate("""() => [...document.querySelectorAll('.gadjoy-review .g-text')].map(p => {
             const b = p.nextElementSibling && p.nextElementSibling.classList.contains('g-more') ? p.nextElementSibling : null;
             return {cut: p.scrollHeight > p.clientHeight + 2, button: !!(b && !b.hidden)}; })""")
@@ -81,18 +82,21 @@ def test_every_review_button_works_and_no_review_is_cut_without_one(browser, sit
 def test_categories_fold_on_a_phone(phone, page, site_url):
     """SC-004. Closed on a phone, open on a desktop, one tap opens it."""
     phone.goto(site_url + POST, wait_until="load")
-    toggle = phone.locator("h3#gj-cats-title > button.gj-cats-toggle")
+    toggle = phone.locator("h3.gj-cats-title > button.gj-cats-toggle")
     assert toggle.count() == 1, "the categories heading holds no toggle button"
     assert toggle.get_attribute("aria-expanded") == "false", "categories start open on a phone"
-    assert phone.locator("#gj-cats-list").is_hidden()
-    toggle.tap()
-    assert toggle.get_attribute("aria-expanded") == "true", "tapping the heading did not open it"
-    assert phone.locator("#gj-cats-list").is_visible()
+    assert phone.locator(".gj-cats-list").is_hidden()
+    # The whole heading bar is the target, not only the words (review round 2):
+    # tap near its right-hand end.
+    bar = phone.locator("h3.gj-cats-title").bounding_box()
+    phone.touchscreen.tap(bar["x"] + bar["width"] - 6, bar["y"] + bar["height"] / 2)
+    assert toggle.get_attribute("aria-expanded") == "true", "tapping the heading bar did not open it"
+    assert phone.locator(".gj-cats-list").is_visible()
 
     page.goto(site_url + POST, wait_until="load")
-    assert page.locator("h3#gj-cats-title > button").get_attribute("aria-expanded") == "true", (
+    assert page.locator("h3.gj-cats-title > button").get_attribute("aria-expanded") == "true", (
         "categories start closed on a desktop")
-    assert page.locator("#gj-cats-list").is_visible()
+    assert page.locator(".gj-cats-list").is_visible()
 
 
 def _first_button(pg, site_url):
@@ -213,7 +217,24 @@ def test_a_number_on_screen_at_load_never_snaps_to_zero(browser, site_url):
         assert seen, "no stats numbers found"
         zeros = [v for v in seen if v.replace(",", "").rstrip("+hday-").strip() == "0"]
         assert not zeros, f"a number visible at load showed {zeros}; every value seen: {seen}"
+    finally:
+        ctx.close()
+
+
+def test_a_number_below_the_fold_counts_up_and_ends_on_the_markup_figure(browser, site_url):
+    """FR-008, from review round 2: the count-up still has to work where it
+    applies, a band scrolled into view with motion allowed, and its last frame
+    must be the exact string the screen-reader copy holds."""
+    ctx = browser.new_context(viewport={"width": 1440, "height": 700})
+    pg = ctx.new_page()
+    try:
+        pg.goto(site_url + "/", wait_until="load")
+        armed = pg.evaluate("[...document.querySelectorAll('.num[data-count] .num-v')].map(v => v.textContent.trim())")
+        assert all(a.startswith("0") for a in armed), f"numbers below the fold were not armed: {armed}"
+        pg.locator(".gadjoy-stats").scroll_into_view_if_needed()
+        pg.wait_for_function("""() => [...document.querySelectorAll('.num[data-count]')].every(n =>
+            n.querySelector('.num-v').textContent === n.querySelector('.sr-only').textContent)""", timeout=10000)
         sr = pg.evaluate("[...document.querySelectorAll('.num[data-count] .sr-only')].map(e => e.textContent.trim())")
-        assert sr == ["15,000+", "24h", "90-day"] or all(s and s[0] != "0" for s in sr), f"screen-reader figures: {sr}"
+        assert all(s and not s.startswith("0") for s in sr), f"screen-reader figures: {sr}"
     finally:
         ctx.close()
