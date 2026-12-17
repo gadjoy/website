@@ -1,11 +1,14 @@
 # Tasks: Delight
 
+> **Status: foundations in review.** T-7 waits on the CI baseline capture; T-8 on the owner
+> looking on a phone. B1 and later items get their own section when their change opens.
+
 ## Foundations
 
-- [x] T-1 Tests written and seen red against the unchanged site (SC-A3-*, SC-A4-*, SC-D1-1, SC-D3-1):
+- [x] T-1 Tests written and seen red against the unchanged site (SC-001..SC-003, SC-004, SC-005, SC-006, SC-007):
       3 of 4 build-output tests and 6 of 14 browser tests failed. `test_categories_widget_lists_every_term`
       and the reduced-motion button test passed on arrival: they guard what must NOT change.
-- [x] T-2 SC-M-1 red on arrival on `/` (counters at 0 under reduced motion). Strengthened to record every
+- [x] T-2 SC-008 red on arrival on `/` (counters at 0 under reduced motion). Strengthened to record every
       animation that starts; removing the reduced-motion rule then failed 4 pages with `gadjoyUp`
 - [x] T-3 A3: whole reviews, clamp and button, stars out of five
 - [x] T-4 A4: categories disclosure

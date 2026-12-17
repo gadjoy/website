@@ -63,39 +63,39 @@ chosen from here.
 
 ### A3 · Reviews are shown whole
 
-- **FR-A3-1** — Each homepage review card carries the review's full text as archived in
+- **FR-001** — Each homepage review card carries the review's full text as archived in
   `data/reviews.json`. No truncation, no "…".
-- **FR-A3-2** — With scripts on, a long review is clamped to a fixed number of lines with
+- **FR-002** — With scripts on, a long review is clamped to a fixed number of lines with
   a "Read the whole review" button (`aria-expanded`) that opens it in place. With scripts
   off, the text is simply whole (D-3).
-- **FR-A3-3** — Stars show the rating out of five: filled glyphs for the rating, dimmed
+- **FR-003** — Stars show the rating out of five: filled glyphs for the rating, dimmed
   glyphs for the rest, and an `aria-label` stating it, as `/testimonials/` already does.
   A one-star review drawn as a single star reads as a rendering fault.
 
 ### A4 · Categories fold on a phone
 
-- **FR-A4-1** — The categories widget is a `<details>` disclosure whose summary names the
+- **FR-004** — The categories widget is a `<details>` disclosure whose summary names the
   number of categories. Below 768 px it starts closed; at 768 px and wider it starts open.
   Without scripts it is closed at every width and one tap opens it.
-- **FR-A4-2** — Category names and counts are unchanged: the list is the taxonomy as
+- **FR-005** — Category names and counts are unchanged: the list is the taxonomy as
   stored, including the duplicate-looking names WordPress kept as separate terms
   (Principle III).
 
 ### D1 · Buttons answer a press
 
-- **FR-D1-1** — `.btn` elements show a pressed state on `:active`: they move down, not up,
+- **FR-006** — `.btn` elements show a pressed state on `:active`: they move down, not up,
   for the duration of the press. Inside `prefers-reduced-motion: reduce` the state is a
   colour change only, with no movement.
 
 ### D3 · A visible focus ring
 
-- **FR-D3-1** — Every link, button and form control shows an outline when focused from
+- **FR-007** — Every link, button and form control shows an outline when focused from
   the keyboard (`:focus-visible`), at least 2 px, in a colour that contrasts with both the
   light page and the black sections.
 
 ### D-2 check · Motion is off for anyone who asks
 
-- **FR-M-1** — With `prefers-reduced-motion: reduce`, no key page has a running CSS
+- **FR-008** — With `prefers-reduced-motion: reduce`, no key page has a running CSS
   animation or transition after load, and every counter shows its final value. This is
   the browser check `003` SC-006 and `005` SC-004 have owed since June.
 
@@ -103,14 +103,14 @@ chosen from here.
 
 | # | Criterion | Coverage |
 |---|---|---|
-| SC-A3-1 | Built homepage review texts equal the archive's texts | ✅ `test_homepage_review_cards_carry_the_whole_review` |
-| SC-A3-2 | A long review clamps and opens by its button | ✅ `test_long_review_opens_in_place` |
-| SC-A3-3 | Stars are out of five with a label | ✅ `test_review_stars_are_out_of_five` |
-| SC-A4-1 | Categories are a disclosure, closed on a phone, open on a desktop | ✅ `test_categories_widget_is_a_disclosure`, `test_categories_fold_on_a_phone` |
-| SC-A4-2 | Names and counts unchanged | ✅ `test_categories_widget_lists_every_term` |
-| SC-D1-1 | A pressed button moves down | ✅ `test_buttons_answer_a_press` |
-| SC-D3-1 | Keyboard focus is visible | ✅ `test_keyboard_focus_is_visible` |
-| SC-M-1 | Nothing animates under reduced motion | ✅ `test_nothing_moves_when_motion_is_reduced` |
+| SC-001 | Built homepage review texts equal the archive's texts | ✅ `test_homepage_review_cards_carry_the_whole_review` |
+| SC-002 | A long review clamps and opens by its button | ✅ `test_long_review_opens_in_place` |
+| SC-003 | Stars are out of five with a label | ✅ `test_review_stars_are_out_of_five` |
+| SC-004 | Categories are a disclosure, closed on a phone, open on a desktop | ✅ `test_categories_widget_is_a_disclosure`, `test_categories_fold_on_a_phone` |
+| SC-005 | Names and counts unchanged | ✅ `test_categories_widget_lists_every_term` |
+| SC-006 | A pressed button moves down | ✅ `test_buttons_answer_a_press` |
+| SC-007 | Keyboard focus is visible | ✅ `test_keyboard_focus_is_visible` |
+| SC-008 | Nothing animates under reduced motion | ✅ `test_nothing_moves_when_motion_is_reduced` |
 
 All OWED when written; tests precede code (CON-PROC-001, CON-PROC-005).
 
