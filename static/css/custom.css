@@ -592,7 +592,7 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible,
 /* A4 · the categories disclosure. */
 .gj-cats > summary { list-style: none; cursor: pointer; display: block; }
 .gj-cats > summary::-webkit-details-marker { display: none; }
-.gj-cats > summary .panel-title::after { content: "+"; float: right; font-weight: 400; }
+.gj-cats > summary .panel-title::after { content: "+"; margin-left: 8px; font-weight: 400; }
 .gj-cats[open] > summary .panel-title::after { content: "\2212"; }
 .gj-cats .gj-cats-n { color: var(--fg-muted); font-weight: 400; }
 
