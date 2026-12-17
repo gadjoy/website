@@ -103,7 +103,10 @@ def test_categories_widget_lists_every_term(built_site):
 # that does it, not a number nudged until the build is green.
 WEIGHT_CEILINGS = {
     "static/css/custom.css": 36_000,
-    "static/js/before-after.js": 5_000,
+    # Raised from 5,000 on 2026-12-17 (5,572 B): review of #58 added touch
+    # handling that tells a scroll from a drag, a focus class, and the sweep's
+    # cancel. Recorded here and on the PR, not nudged.
+    "static/js/before-after.js": 6_000,
 }
 INLINE_SCRIPT_CEILING = 8_000
 

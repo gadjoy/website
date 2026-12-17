@@ -112,6 +112,10 @@ def test_every_pair_on_the_site_is_one_wordpress_recorded():
             assert (ba.stem(b), ba.stem(a)) == (want["before"]["stem"], want["after"]["stem"]), (
                 f"{rel}: pair is not the one recorded ({b}, {a})")
     assert seen == len(MANIFEST["pairs"]), f"{seen} pairs in content, {len(MANIFEST['pairs'])} in the manifest"
+    # Any other spelling of the shortcode (parameters swapped, {{% %}}, extra
+    # spaces) would slip past the pattern above, so every use is counted too.
+    any_use = sum(len(re.findall(r"\{\{[<%]\s*before-after\b", body)) for _p, _f, body in iter_generated_posts())
+    assert any_use == seen, f"{any_use} before-after shortcodes in content, but only {seen} in the checked form"
     assert seen >= 848, f"only {seen} pairs — the tool recorded 848 on 2026-12-05"
 
 

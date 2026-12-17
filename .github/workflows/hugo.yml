@@ -77,11 +77,22 @@ jobs:
         if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'feat/')
         env:
           GH_TOKEN: ${{ github.token }}
+        # Paginated: `gh pr view --json files` returns at most 100 files, so a large PR
+        # (#58: 850+ rewritten posts) reported "no spec" while its spec changes sat
+        # past the window. A listing shorter than the PR's own count is reported as
+        # "could not tell", never as "no spec" (CON-VER-005). Here-strings, not a
+        # pipe into grep -q (CON-VER-014).
         run: |
-          files="$(gh pr view "${{ github.event.pull_request.number }}" \
-                    --repo "$GITHUB_REPOSITORY" --json files --jq '.files[].path')"
-          if printf '%s\n' "$files" | grep -q '^specs/'; then
+          pr="${{ github.event.pull_request.number }}"
+          files="$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$pr/files?per_page=100" --jq '.[].filename')"
+          want="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" --jq '.changed_files')"
+          got="$(grep -c . <<< "$files" || true)"
+          echo "listed $got of $want changed files"
+          if grep -q '^specs/' <<< "$files"; then
             echo "Spec change present."
+          elif [[ "$got" -lt "$want" ]]; then
+            echo "::error::Could not tell whether this PR touches specs/: GitHub listed $got of its $want changed files (the files API stops at 3,000). Check by hand, or split the PR."
+            exit 1
           else
             echo "::error::This is a feat/* branch with no changes under specs/. Eleven PRs once shipped without a spec and the practice lapsed silently, so this is now enforced. Add specs/NNN-slug/{spec,plan,tasks}.md — or, if this is a copy edit, CSS tweak, dependency bump or single-file bug fix, retarget it onto a fix/ or chore/ branch (see .specify/memory/constitution.md, Development Workflow)."
             exit 1
