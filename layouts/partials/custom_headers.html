@@ -71,7 +71,9 @@
         if (!start) start = ts;
         var p = Math.min((ts - start) / dur, 1);
         var eased = 1 - Math.pow(1 - p, 3);
-        v.textContent = fmt(Math.round(target * eased)) + suffix;
+        /* The last frame is the markup's own string, so the digits a reader
+           sees end exactly where the screen-reader copy says. */
+        v.textContent = p < 1 ? fmt(Math.round(target * eased)) + suffix : v.dataset.final;
         if (p < 1) requestAnimationFrame(step);
       }
       requestAnimationFrame(step);
@@ -84,9 +86,10 @@
           if (first && e.isIntersecting) { io.unobserve(v); return; }   /* already seen */
           if (!v.dataset.armed) {                                       /* offscreen: arm it */
             v.dataset.armed = '1';
+            v.dataset.final = v.textContent;
             v.textContent = '0' + (v.parentNode.getAttribute('data-suffix') || '');
           }
-          if (e.isIntersecting) { run(v); io.unobserve(v); }
+          if (e.intersectionRatio >= 0.4) { run(v); io.unobserve(v); }
         });
         first = false;
       }, { threshold: 0.4 });
@@ -102,27 +105,37 @@
       b.type = 'button'; b.className = 'g-more'; b.hidden = true;
       b.setAttribute('aria-expanded', 'false');
       b.textContent = 'Read the whole review';
+      var r = { p: p, b: b };
       b.addEventListener('click', function () {
         var open = b.getAttribute('aria-expanded') === 'true';
-        p.classList.toggle('g-clamp', open);
         b.setAttribute('aria-expanded', open ? 'false' : 'true');
         b.textContent = open ? 'Read the whole review' : 'Show less';
+        if (open) measure(r); else p.classList.remove('g-clamp');
       });
       p.parentNode.insertBefore(b, p.nextSibling);
-      return { p: p, b: b };
+      return r;
     });
-    function measureReviews() {
-      reviews.forEach(function (r) {
-        if (r.b.getAttribute('aria-expanded') === 'true') return;   /* the reader opened it */
-        r.p.classList.add('g-clamp');
-        var over = r.p.scrollHeight > r.p.clientHeight + 2;
-        r.p.classList.toggle('g-clamp', over);
-        r.b.hidden = !over;
-      });
+    function measure(r) {
+      if (r.b.getAttribute('aria-expanded') === 'true') return;     /* the reader opened it */
+      r.p.classList.add('g-clamp');
+      var over = r.p.scrollHeight > r.p.clientHeight + 2;
+      r.p.classList.toggle('g-clamp', over);
+      r.b.hidden = !over;
+    }
+    function measureReviews(after) {
+      reviews.forEach(measure);
+      if (after) document.documentElement.setAttribute('data-reviews-measured', after);
     }
     measureReviews();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureReviews);
-    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(measureReviews, 150); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measureReviews('fonts'); });
+    else measureReviews('fonts');
+    /* Width only: phones fire resize when the address bar shows or hides. */
+    var rt, lastW = window.innerWidth;
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === lastW) return;
+      lastW = window.innerWidth;
+      clearTimeout(rt); rt = setTimeout(measureReviews, 150);
+    });
 
     /* Contact form → WhatsApp composer + mailto fallback */
     var cform = document.getElementById('gj-contact-form');

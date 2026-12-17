@@ -72,11 +72,11 @@ def test_categories_widget_is_a_disclosure(built_site):
     count in the heading is exact and equals the links listed."""
     widget = _categories_widget(built_site)
     assert widget.find("details") is None, "a <summary> hides the heading from heading navigation"
-    h3 = widget.find("h3", id="gj-cats-title")
-    assert h3 is not None, "the categories heading is not an <h3 id=gj-cats-title>"
+    h3 = widget.select_one("h3.gj-cats-title")
+    assert h3 is not None, "the categories heading is not an <h3 class=gj-cats-title>"
     count = re.fullmatch(r"\((\d+)\)", _norm(h3.select_one(".gj-cats-n").get_text()))
     assert count, f"heading count is not '(n)': {h3.get_text()!r}"
-    links = widget.select("#gj-cats-list li a")
+    links = widget.select(".gj-cats-list li a")
     assert int(count.group(1)) == len(links), f"heading says {count.group(1)}, list has {len(links)}"
     script = widget.find("script")
     assert script is not None and "aria-expanded" in script.get_text(), "no fold script after the list"
