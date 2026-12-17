@@ -68,18 +68,19 @@
     {{/* Each number is written in full here, not left at 0 for the script
          to fill in (spec 021, D-2/D-3). It said "0" to a screen reader, to a
          reader with scripts off and, under reduced motion, to anyone who had
-         not yet scrolled to it. The count-up is laid on top. */}}
+         not yet scrolled to it. The count-up animates only the visible digits
+         (.num-v, hidden from screen readers); .sr-only always holds the figure. */}}
     <div class="gadjoy-stats">
       <div class="stat">
-        <div class="num" data-count="{{ $total }}" data-suffix="+">{{ lang.FormatNumberCustom 0 $total }}+</div>
+        <div class="num" data-count="{{ $total }}" data-suffix="+"><span class="num-v" aria-hidden="true">{{ lang.FormatNumberCustom 0 $total }}+</span><span class="sr-only">{{ lang.FormatNumberCustom 0 $total }}+</span></div>
         <div class="label">Devices repaired since {{ $since }}</div>
       </div>
       <div class="stat">
-        <div class="num" data-count="{{ .Site.Params.turnaroundHours }}" data-suffix="h">{{ .Site.Params.turnaroundHours }}h</div>
+        <div class="num" data-count="{{ .Site.Params.turnaroundHours }}" data-suffix="h"><span class="num-v" aria-hidden="true">{{ .Site.Params.turnaroundHours }}h</span><span class="sr-only">{{ .Site.Params.turnaroundHours }}h</span></div>
         <div class="label">Typical turnaround</div>
       </div>
       <div class="stat">
-        <div class="num" data-count="{{ .Site.Params.warrantyDays }}" data-suffix="-day">{{ .Site.Params.warrantyDays }}-day</div>
+        <div class="num" data-count="{{ .Site.Params.warrantyDays }}" data-suffix="-day"><span class="num-v" aria-hidden="true">{{ .Site.Params.warrantyDays }}-day</span><span class="sr-only">{{ .Site.Params.warrantyDays }}-day</span></div>
         <div class="label">Warranty on every repair</div>
       </div>
       {{/* "15+ Device brands serviced" was deleted, not corrected (spec 014,

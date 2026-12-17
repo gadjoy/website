@@ -574,11 +574,16 @@ p { margin: 0 0 1.1em; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
 textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible,
 /* the theme removes it from these two with class selectors that out-rank the above */
-.form-control:focus-visible, .navbar-toggle:focus-visible {
+.form-control:focus-visible, .navbar-toggle:focus-visible,
+/* and Bootstrap's .btn:focus / .btn:active:focus set the browser's own ring */
+.btn.btn.btn:focus-visible {
   outline: 3px solid #000; outline-offset: 2px;
 }
 .gadjoy-dark :focus-visible, #footer :focus-visible, #copyright :focus-visible,
-.gadjoy-fab :focus-visible { outline-color: #fff; }
+.gadjoy-dark .btn.btn.btn:focus-visible, #footer .btn.btn.btn:focus-visible { outline-color: #fff; }
+/* The floating buttons sit over light and dark sections alike: a black ring
+   with a white gap reads on both. */
+.gadjoy-fab a:focus-visible { outline: 3px solid #000; outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
 
 /* A3 · long reviews clamp only once the script has measured them. */
 .gadjoy-review .g-text { white-space: pre-line; }
@@ -593,11 +598,10 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible,
 }
 .gadjoy-review .g-dim { opacity: .2; }
 
-/* A4 · the categories disclosure. */
-.gj-cats > summary { list-style: none; cursor: pointer; display: block; }
-.gj-cats > summary::-webkit-details-marker { display: none; }
-.gj-cats > summary .panel-title::after { content: "+"; margin-left: 8px; font-weight: 400; }
-.gj-cats[open] > summary .panel-title::after { content: "\2212"; }
+/* A4 · the categories disclosure: a button inside the heading. */
+.gj-cats-toggle { all: inherit; display: inline; cursor: pointer; }
+.gj-cats-toggle::after { content: "+"; margin-left: 8px; font-weight: 400; }
+.gj-cats-toggle[aria-expanded="true"]::after { content: "\2212"; }
 .gj-cats .gj-cats-n { color: var(--fg-muted); font-weight: 400; }
 
 @media (prefers-reduced-motion: reduce) {
