@@ -39,5 +39,9 @@
 - [x] T-12 848 posts rewritten; a line-by-line check found no text lost (the one flagged line was
       WordPress's own "This image has an empty alt attribute" placeholder; its photo is kept)
 - [x] T-13 Weight ceilings (FR-012) set from measurement, seen red with a ceiling below today's size
+- [x] T-13a Review round 1 on #58 (10 findings) fixed. New guards each seen red alone: shape
+      check removed; a finger treated as a mouse; the sweep's cancel on input removed; the focus
+      class removed; a pair added in another shortcode spelling. (A first combined run was void:
+      the content mutant broke the page the browser mutants used, so they were rerun alone.)
 - [ ] T-14 Baselines: a `repair` page added at both widths; captured on CI and inspected
 - [ ] T-15 Owner looks on a phone; yes/no recorded on the PR

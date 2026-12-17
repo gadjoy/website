@@ -132,8 +132,10 @@ to argue. Everything else records no pair.
   and `redmi-note-9-pro-max-logo-restart`, a caption where the second photo should be).
 - **FR-011** — The built page holds both photos and both captions, each labelled
   Before/After, with no empty headings. With scripts on, the photos share one frame
-  with a handle: a native range control for the keyboard, pointer events for mouse and
-  touch. A single sweep plays the first time it scrolls into view, and never under
+  with a handle, but only where the two photos share a shape (within 5%; 486 of 848),
+  sized to that shape and never taller than 78vh; other pairs stay side by side. A native
+  range control carries the keyboard; pointer events carry mouse and touch, and a finger
+  moves the handle only once it moves sideways, so a vertical swipe stays a scroll. A single sweep plays the first time it scrolls into view, and never under
   reduced motion (D-2, D-3, D-4).
 - **FR-012** — Delight pays its weight (D-5). `custom.css`, `before-after.js` and each
   page's inline script stay under stated ceilings, and the slider script loads only on
