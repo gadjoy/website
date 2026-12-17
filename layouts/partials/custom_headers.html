@@ -78,22 +78,27 @@
       }
       requestAnimationFrame(step);
     }
-    if (nums.length) {
-      var first = true;
+    /* Decided once the page has laid out (images and fonts in), from real
+       geometry: only a figure WHOLLY below the visible area is reset to 0, so
+       a reader never sees a figure snap back. It counts up from its first
+       visible pixel, so a 0 is never left sitting on screen. */
+    function armBelowTheFold() {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
-          var v = e.target;
-          if (first && e.isIntersecting) { io.unobserve(v); return; }   /* already seen */
-          if (!v.dataset.armed) {                                       /* offscreen: arm it */
-            v.dataset.armed = '1';
-            v.dataset.final = v.textContent;
-            v.textContent = '0' + (v.parentNode.getAttribute('data-suffix') || '');
-          }
-          if (e.intersectionRatio >= 0.4) { run(v); io.unobserve(v); }
+          if (e.isIntersecting) { io.unobserve(e.target); run(e.target); }
         });
-        first = false;
-      }, { threshold: 0.4 });
-      nums.forEach(function (n) { io.observe(n); });
+      });
+      nums.forEach(function (v) {
+        if (v.getBoundingClientRect().top < window.innerHeight) return;   /* seen, or could be */
+        v.dataset.armed = '1';
+        v.dataset.final = v.textContent;
+        v.textContent = '0' + (v.parentNode.getAttribute('data-suffix') || '');
+        io.observe(v);
+      });
+    }
+    if (nums.length) {
+      if (document.readyState === 'complete') armBelowTheFold();
+      else window.addEventListener('load', armBelowTheFold);
     }
 
     /* Long homepage reviews: clamp, and open in place (spec 021, FR-002).
@@ -110,7 +115,12 @@
         var open = b.getAttribute('aria-expanded') === 'true';
         b.setAttribute('aria-expanded', open ? 'false' : 'true');
         b.textContent = open ? 'Read the whole review' : 'Show less';
-        if (open) measure(r); else p.classList.remove('g-clamp');
+        if (open) {
+          measure(r);
+          /* If the text now fits (the width changed while it was open), the
+             button goes; keyboard focus goes to the review, not to the page top. */
+          if (b.hidden) { p.tabIndex = -1; p.focus(); }
+        } else p.classList.remove('g-clamp');
       });
       p.parentNode.insertBefore(b, p.nextSibling);
       return r;
@@ -127,8 +137,12 @@
       if (after) document.documentElement.setAttribute('data-reviews-measured', after);
     }
     measureReviews();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measureReviews('fonts'); });
-    else measureReviews('fonts');
+    /* fonts.ready can resolve before the review face has even been requested,
+       so the face itself is asked for. */
+    if (document.fonts && document.fonts.load) {
+      Promise.all([document.fonts.load('400 1em Inter'), document.fonts.ready])
+        .then(function () { measureReviews('fonts'); }, function () { measureReviews('fonts'); });
+    } else measureReviews('fonts');
     /* Width only: phones fire resize when the address bar shows or hides. */
     var rt, lastW = window.innerWidth;
     window.addEventListener('resize', function () {
