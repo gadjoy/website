@@ -104,7 +104,7 @@ td, th, dd, dt, figcaption {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 h1, h2, h3, h4, h5, h6,
-.navbar-brand, .box-image-text h4, .panel-title, .heading h2, .num, .num .num-v, .pnum {
+.navbar-brand, .box-image-text h4, .panel-title, .heading h2, .num, .pnum {
   font-family: 'Sora', 'Inter', sans-serif !important;
   color: var(--fg-strong);
   letter-spacing: -0.02em;
@@ -207,6 +207,9 @@ p { margin: 0 0 1.1em; }
 .gadjoy-stats .num { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 2.4rem;
                      color: #fff; line-height: 1; }
 .gadjoy-stats .num .suffix { color: #b9b9b9; }
+/* The animated digits (spec 021) are a span; the element rule that sets Inter
+   on every span would otherwise out-rank inheritance. Everything comes from .num. */
+.num .num-v { font: inherit; color: inherit; letter-spacing: inherit; }
 .gadjoy-stats .label { margin-top: 8px; color: #c7c7c7; font-size: .95rem; letter-spacing: .02em; }
 
 /* "Need a repair?" CTA band */
