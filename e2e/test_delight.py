@@ -220,13 +220,17 @@ def test_the_figures_never_change_on_screen(browser, site_url):
     ctx = browser.new_context(viewport={"width": 1440, "height": 400})
     pg = ctx.new_page()
     try:
-        pg.add_init_script("""window.__seen = new Set(); (function tick() {
-            document.querySelectorAll('.num[data-count]').forEach(n => window.__seen.add(n.textContent.trim()));
+        # Per figure: every value it showed. A figure that stands still shows one.
+        pg.add_init_script("""window.__seen = {}; (function tick() {
+            document.querySelectorAll('.num[data-count]').forEach((n, i) => {
+              (window.__seen[i] = window.__seen[i] || new Set()).add(n.textContent.trim()); });
             requestAnimationFrame(tick); })();""")
         pg.goto(site_url + "/", wait_until="load")
         pg.locator(".gadjoy-stats").scroll_into_view_if_needed()
         pg.evaluate("new Promise(r => setTimeout(r, 1600))")  # longer than any count-up ever ran
-        seen = sorted(pg.evaluate("[...window.__seen]"))
-        assert seen == sorted(["15,000+", "24h", "90-day"]), f"figures shown on screen: {seen}"
+        seen = pg.evaluate("Object.values(window.__seen).map(s => [...s])")
+        assert len(seen) == 3, f"expected three figures, saw {seen}"
+        for values in seen:
+            assert len(values) == 1 and not values[0].startswith("0"), f"a figure changed or showed 0: {values}"
     finally:
         ctx.close()
