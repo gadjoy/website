@@ -101,10 +101,13 @@ chosen from here.
 
 - **FR-008** — With `prefers-reduced-motion: reduce`, no key page has a running CSS
   animation or transition after load, and every counter shows its final value. This is
-  the browser check `003` SC-006 and `005` SC-004 have owed since June. The figures are
-  in the markup; with motion allowed only the visible digits (`aria-hidden`) count up, a
-  visually hidden copy always holds the figure, and a number already on screen at load is
-  never reset to 0.
+  the browser check `003` SC-006 and `005` SC-004 have owed since June. The stats figures
+  are written in the markup and stand still for every reader. **The count-up animation was
+  removed** in review of #57: each of four rounds found a new way for it to show a wrong,
+  zero or vanishing figure (timing of the first observer callback, layout settling after
+  load, partial visibility, font-dependent formatting). A still, true number is worth more
+  than a moving one that is sometimes false (D-1); it can return as its own item with a
+  design that does not touch the figure's text.
 
 ## Success Criteria
 

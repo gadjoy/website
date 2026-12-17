@@ -86,8 +86,7 @@ def test_categories_fold_on_a_phone(phone, page, site_url):
     assert toggle.count() == 1, "the categories heading holds no toggle button"
     assert toggle.get_attribute("aria-expanded") == "false", "categories start open on a phone"
     assert phone.locator(".gj-cats-list").is_hidden()
-    # The whole heading bar is the target, not only the words (review round 2):
-    # tap near its right-hand end.
+    # The whole heading bar is the target, not only the words (review round 2).
     # Tapped at 60% across: well past the words, and clear of the floating
     # WhatsApp/Call buttons that sit in the right-hand column.
     heading_bar = phone.locator(".gj-cats > .panel-heading")
@@ -96,6 +95,10 @@ def test_categories_fold_on_a_phone(phone, page, site_url):
     words = phone.locator("h3.gj-cats-title").bounding_box()
     x = bar["x"] + bar["width"] * 0.6
     assert x > words["x"] + words["width"], "the tap point is on the words, not the rest of the bar"
+    fab = phone.locator(".gadjoy-fab").bounding_box()
+    y = bar["y"] + bar["height"] / 2
+    assert not (fab["x"] <= x <= fab["x"] + fab["width"] and fab["y"] <= y <= fab["y"] + fab["height"]), (
+        "the tap point lies on the floating buttons")
     phone.touchscreen.tap(x, bar["y"] + bar["height"] / 2)
     assert toggle.get_attribute("aria-expanded") == "true", "tapping the heading bar did not open it"
     assert phone.locator(".gj-cats-list").is_visible()
@@ -204,50 +207,26 @@ def test_nothing_moves_when_motion_is_reduced(still, site_url, name, path):
     moved = still.evaluate("window.__moved")
     assert not moved, f"{path}: {len(moved)} animations started under reduced motion: {moved[:5]}"
     unfinished = still.evaluate("""() => [...document.querySelectorAll('[data-count], .counter')]
-        .filter(e => e.dataset.count && (e.querySelector('.num-v') || e).textContent.replace(/[^0-9]/g, '') !== String(e.dataset.count).replace(/[^0-9]/g, ''))
-        .map(e => (e.querySelector('.num-v') || e).textContent.trim() + ' != ' + e.dataset.count)""")
+        .filter(e => e.dataset.count && e.textContent.replace(/[^0-9]/g, '') !== String(e.dataset.count).replace(/[^0-9]/g, ''))
+        .map(e => e.textContent.trim() + ' != ' + e.dataset.count)""")
     assert not unfinished, f"{path}: counters not at their final value: {unfinished}"
 
 
-def test_a_number_on_screen_at_load_never_snaps_to_zero(browser, site_url):
-    """FR-008, from review of #57: with the final figures in the markup, a
-    count-up that restarts from 0 flashes "15,000+" -> "0+" for a reader who
-    has already seen it. A viewport tall enough to show the band at load, motion
-    allowed, sampled every frame for a second."""
-    ctx = browser.new_context(viewport={"width": 1440, "height": 4200})
-    pg = ctx.new_page()
-    try:
-        pg.goto(site_url + "/", wait_until="domcontentloaded")
-        seen = pg.evaluate("""() => new Promise(done => { const out = new Set(); const t0 = performance.now();
-            (function tick() { document.querySelectorAll('.num[data-count] .num-v').forEach(v => out.add(v.textContent.trim()));
-              performance.now() - t0 < 1000 ? requestAnimationFrame(tick) : done([...out]); })(); })""")
-        assert seen, "no stats numbers found"
-        zeros = [v for v in seen if v.replace(",", "").rstrip("+hday-").strip() == "0"]
-        assert not zeros, f"a number visible at load showed {zeros}; every value seen: {seen}"
-    finally:
-        ctx.close()
-
-
-def test_a_number_below_the_fold_counts_up_and_ends_on_the_markup_figure(browser, site_url):
-    """FR-008. A viewport only 400 px tall, so the band is below the fold by
-    construction. Scrolled into view with motion allowed, every figure must be
-    seen mid-count and must end on the exact markup string."""
+def test_the_figures_never_change_on_screen(browser, site_url):
+    """FR-008. The figures are in the markup and stand still: with motion
+    allowed, from load through scrolling the band into view, every figure seen
+    is the final one. (The count-up that once animated them was removed in
+    review of #57.)"""
     ctx = browser.new_context(viewport={"width": 1440, "height": 400})
     pg = ctx.new_page()
     try:
+        pg.add_init_script("""window.__seen = new Set(); (function tick() {
+            document.querySelectorAll('.num[data-count]').forEach(n => window.__seen.add(n.textContent.trim()));
+            requestAnimationFrame(tick); })();""")
         pg.goto(site_url + "/", wait_until="load")
-        pg.wait_for_function("""() => [...document.querySelectorAll('.num[data-count] .num-v')]
-            .every(v => v.dataset.armed === '1')""", timeout=10000)
-        pg.evaluate("""() => { window.__counts = new Set();
-            (function tick() { document.querySelectorAll('.num[data-count] .num-v').forEach(v => window.__counts.add(v.textContent));
-              requestAnimationFrame(tick); })(); }""")
         pg.locator(".gadjoy-stats").scroll_into_view_if_needed()
-        pg.wait_for_function("""() => [...document.querySelectorAll('.num[data-count]')].every(n =>
-            n.querySelector('.num-v').textContent === n.querySelector('.sr-only').textContent)""", timeout=10000)
-        final = pg.evaluate("[...document.querySelectorAll('.num[data-count] .num-v')].map(v => v.textContent)")
-        assert final == pg.evaluate("[...document.querySelectorAll('.num[data-count] .sr-only')].map(e => e.textContent)")
-        assert all(f and not f.startswith("0") for f in final), f"figures ended on {final}"
-        seen = pg.evaluate("[...window.__counts]")
-        assert len(set(seen) - set(final)) >= 3, f"no count-up was seen; values: {sorted(seen)[:12]}"
+        pg.evaluate("new Promise(r => setTimeout(r, 1600))")  # longer than any count-up ever ran
+        seen = sorted(pg.evaluate("[...window.__seen]"))
+        assert seen == sorted(["15,000+", "24h", "90-day"]), f"figures shown on screen: {seen}"
     finally:
         ctx.close()

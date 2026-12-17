@@ -261,7 +261,7 @@ def shoot(browser, site_url, page_name, vp_name, dest: Path):
             const out = [];
             for (const el of document.querySelectorAll('.num[data-count]')) {
                 const target = parseInt(el.getAttribute('data-count'), 10) || 0;
-                const shown = ((el.querySelector('.num-v') || el).textContent || '').replace(/[^0-9]/g, '');
+                const shown = (el.textContent || '').replace(/[^0-9]/g, '');
                 if (shown !== String(target)) {
                     out.push(`${el.textContent.trim()} (target ${target})`);
                 }

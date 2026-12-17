@@ -44,6 +44,8 @@
   function set(open) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); list.hidden = !open; }
   set(!(window.matchMedia && matchMedia('(max-width: 767px)').matches));
   b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+  /* iOS applies :active (the press feedback) only where a touch listener exists. */
+  b.addEventListener('touchstart', function () {}, { passive: true });
 })();</script>
 </div>
 {{ end }}

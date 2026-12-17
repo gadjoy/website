@@ -207,9 +207,6 @@ p { margin: 0 0 1.1em; }
 .gadjoy-stats .num { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 2.4rem;
                      color: #fff; line-height: 1; }
 .gadjoy-stats .num .suffix { color: #b9b9b9; }
-/* The animated digits (spec 021) are a span; the element rule that sets Inter
-   on every span would otherwise out-rank inheritance. Everything comes from .num. */
-.num .num-v { font: inherit; color: inherit; letter-spacing: inherit; }
 .gadjoy-stats .label { margin-top: 8px; color: #c7c7c7; font-size: .95rem; letter-spacing: .02em; }
 
 /* "Need a repair?" CTA band */
@@ -566,11 +563,6 @@ p { margin: 0 0 1.1em; }
 .gj-index-intro p { color: var(--fg-muted); font-size: 1.08rem; max-width: 680px; margin: 0 auto; }
 
 /* ---------- Spec 021 · delight foundations ---------- */
-
-/* Defined here too, not only by the Bootstrap CDN: the stats band prints each
-   figure twice (animated + this copy), so a CDN failure would show both. */
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-           overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 /* D1 · a press gives, for as long as it lasts. Placed after the hover rules so
    a press while hovering moves DOWN, not up. */
