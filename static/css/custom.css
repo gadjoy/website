@@ -605,7 +605,8 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible,
 .gadjoy-review .g-dim { opacity: .2; }
 
 /* A4 · the categories disclosure: a button inside the heading. */
-.gj-cats-toggle { all: inherit; display: block; width: 100%; text-align: left; cursor: pointer; }
+.gj-cats-toggle { all: inherit; display: block; width: 100%; padding: 0; margin: 0; border: 0; text-align: left; cursor: pointer; }
+/* (all: inherit copies the heading's padding too; it is reset so the heading keeps its height) */
 /* The heading is only as wide as its words (its underline is drawn to that
    width), so an invisible layer makes the whole heading bar the target. */
 .gj-cats > .panel-heading { position: relative; }
