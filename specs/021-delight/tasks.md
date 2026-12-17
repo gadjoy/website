@@ -15,5 +15,10 @@
 - [x] T-5 D1, D3: pressed state, focus ring
 - [x] T-6 Mutants applied (`git diff --stat` non-empty each time) and failed: `truncate 240` restored;
       dimmed stars removed; desktop-open script removed; reduced-motion `*` rule removed
-- [ ] T-7 Baselines recaptured on CI and inspected; only the intended regions move
+- [x] T-7 Baselines recaptured on CI (run 50127346154) and inspected; only the intended regions
+      moved. gallery-mobile differed 0.014% in a thumbnail, outside this change; kept
+- [x] T-7a Review round 1 (8 findings, all valid) fixed; each new guard mutated and seen red,
+      except one survivor stated plainly: removing the after-fonts re-measure of reviews fails
+      no test, because with today's four archived reviews no line count crosses the clamp in
+      either typeface. The re-measure is kept as defence, unproven
 - [ ] T-8 Owner looks on a phone; yes/no recorded on the PR
