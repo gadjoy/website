@@ -231,8 +231,10 @@ def test_a_number_below_the_fold_counts_up_and_ends_on_the_markup_figure(browser
     pg = ctx.new_page()
     try:
         pg.goto(site_url + "/", wait_until="load")
-        armed = pg.evaluate("[...document.querySelectorAll('.num[data-count] .num-v')].map(v => v.textContent.trim())")
-        assert all(a.startswith("0") for a in armed), f"numbers below the fold were not armed: {armed}"
+        # The observer's first callback runs after load on its own schedule;
+        # wait for the armed state rather than reading at once (it raced on CI).
+        pg.wait_for_function("""() => [...document.querySelectorAll('.num[data-count] .num-v')]
+            .every(v => v.dataset.armed === '1' && v.textContent.trim().startsWith('0'))""", timeout=10000)
         pg.locator(".gadjoy-stats").scroll_into_view_if_needed()
         pg.wait_for_function("""() => [...document.querySelectorAll('.num[data-count]')].every(n =>
             n.querySelector('.num-v').textContent === n.querySelector('.sr-only').textContent)""", timeout=10000)

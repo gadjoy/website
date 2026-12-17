@@ -613,6 +613,8 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible,
 /* The heading is only as wide as its words (its underline is drawn to that
    width), so an invisible layer makes the whole heading bar the target. */
 .gj-cats > .panel-heading { position: relative; }
+.gj-cats-title { -webkit-tap-highlight-color: transparent; }  /* no grey flash over the whole bar */
+.gj-cats-list[hidden] { display: none; }
 .gj-cats-toggle::before { content: ""; position: absolute; inset: 0; }
 .gj-cats-toggle::after { content: "+"; margin-left: 8px; font-weight: 400; }
 .gj-cats-toggle[aria-expanded="true"]::after { content: "\2212"; }
