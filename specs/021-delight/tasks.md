@@ -43,5 +43,10 @@
       check removed; a finger treated as a mouse; the sweep's cancel on input removed; the focus
       class removed; a pair added in another shortcode spelling. (A first combined run was void:
       the content mutant broke the page the browser mutants used, so they were rerun alone.)
+- [x] T-13b Review round 2 on #58 (10 findings): 8 fixed; declined with reasons on the PR — phone
+      captions stack (the round-1 fix, intended); the script's `?now.Unix` matches how custom.css
+      is already loaded. Mutants red: a scrolling finger ending the sweep; the tap handler removed.
+      **Survivor, stated:** removing the keydown ring fallback fails nothing in Chromium, which
+      already treats focus from a mouse press as keyboard-visible; kept for other engines, unproven
 - [ ] T-14 Baselines: a `repair` page added at both widths; captured on CI and inspected
 - [ ] T-15 Owner looks on a phone; yes/no recorded on the PR
