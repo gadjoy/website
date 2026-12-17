@@ -58,17 +58,41 @@ def test_long_review_opens_in_place(page, site_url):
     assert opened > clamped + 20, f"the review did not open: {clamped}px -> {opened}px"
 
 
+@pytest.mark.parametrize("width", [1440, 390])
+def test_every_review_button_works_and_no_review_is_cut_without_one(browser, site_url, width):
+    """FR-002. Measured after the web fonts arrive: a review measured in the
+    fallback face could get a button that opens nothing, or be cut with none."""
+    ctx = browser.new_context(viewport={"width": width, "height": 900})
+    pg = ctx.new_page()
+    try:
+        pg.goto(site_url + "/", wait_until="load")
+        pg.evaluate("document.fonts.ready")
+        pg.wait_for_timeout(300)
+        state = pg.evaluate("""() => [...document.querySelectorAll('.gadjoy-review .g-text')].map(p => {
+            const b = p.nextElementSibling && p.nextElementSibling.classList.contains('g-more') ? p.nextElementSibling : null;
+            return {cut: p.scrollHeight > p.clientHeight + 2, button: !!(b && !b.hidden)}; })""")
+        assert state, "no reviews measured"
+        for i, r in enumerate(state):
+            assert r["cut"] == r["button"], f"review {i + 1} at {width}px: cut={r['cut']} but button={r['button']}"
+    finally:
+        ctx.close()
+
+
 def test_categories_fold_on_a_phone(phone, page, site_url):
     """SC-004. Closed on a phone, open on a desktop, one tap opens it."""
     phone.goto(site_url + POST, wait_until="load")
-    details = phone.locator(".sidebar-menu details").first
-    assert details.evaluate("d => d.open") is False, "categories start open on a phone"
-    details.locator("summary").tap()
-    assert details.evaluate("d => d.open") is True, "tapping the summary did not open it"
+    toggle = phone.locator("h3#gj-cats-title > button.gj-cats-toggle")
+    assert toggle.count() == 1, "the categories heading holds no toggle button"
+    assert toggle.get_attribute("aria-expanded") == "false", "categories start open on a phone"
+    assert phone.locator("#gj-cats-list").is_hidden()
+    toggle.tap()
+    assert toggle.get_attribute("aria-expanded") == "true", "tapping the heading did not open it"
+    assert phone.locator("#gj-cats-list").is_visible()
 
     page.goto(site_url + POST, wait_until="load")
-    assert page.locator(".sidebar-menu details").first.evaluate("d => d.open") is True, (
+    assert page.locator("h3#gj-cats-title > button").get_attribute("aria-expanded") == "true", (
         "categories start closed on a desktop")
+    assert page.locator("#gj-cats-list").is_visible()
 
 
 def _first_button(pg, site_url):
@@ -99,9 +123,12 @@ def test_buttons_answer_a_press(page, site_url):
 
 def test_buttons_do_not_move_when_motion_is_reduced(still, site_url):
     btn = _first_button(still, site_url)
-    rest = btn.evaluate("e => getComputedStyle(e).backgroundColor")
     box = btn.bounding_box()
     still.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+    # Compared with the HOVERED colour, not the resting one: hover and focus
+    # already change it, so a test against rest passed with :active deleted.
+    btn.focus()
+    rest = btn.evaluate("e => getComputedStyle(e).backgroundColor")
     still.mouse.down()
     still.wait_for_timeout(50)
     assert _ty(btn) == 0, "a button moved under reduced motion"
@@ -110,20 +137,44 @@ def test_buttons_do_not_move_when_motion_is_reduced(still, site_url):
     still.mouse.up()
 
 
+# Waits for the focused element's own transitions to FINISH before reading:
+# the theme animates link colours, and a ring read mid-transition is a timing
+# result, not the ring (CON-VER-008).
+RING = """async () => { const e = document.activeElement;
+    if (!e || e === document.body) return null;
+    await Promise.all(e.getAnimations().map(a => a.finished.catch(() => null)));
+    const s = getComputedStyle(e);
+    return {tag: e.tagName + '.' + e.className, style: s.outlineStyle, width: parseFloat(s.outlineWidth),
+            color: s.outlineColor, shadow: s.boxShadow}; }"""
+SITE_RING_COLOURS = {"rgb(0, 0, 0)", "rgb(255, 255, 255)"}
+
+
 @pytest.mark.parametrize("name,path", [("home", "/"), ("contact", "/contact/"), ("post", POST)])
 def test_keyboard_focus_is_visible(page, site_url, name, path):
-    """SC-007 / FR-007. Tab through the first dozen stops; each must draw a ring."""
+    """SC-007 / FR-007. Tab through the first dozen stops; each must draw the
+    site's own ring: solid, at least 3 px, black or white. The theme's default
+    (5px auto, the browser's blue) passed a looser test with D3 deleted."""
     page.goto(site_url + path, wait_until="load")
     for i in range(12):
         page.keyboard.press("Tab")
-        ring = page.evaluate("""() => { const e = document.activeElement;
-            if (!e || e === document.body) return null;
-            const s = getComputedStyle(e);
-            return {tag: e.tagName, style: s.outlineStyle, width: parseFloat(s.outlineWidth)}; }""")
+        ring = page.evaluate(RING)
         if ring is None:
             continue
-        assert ring["style"] != "none" and ring["width"] >= 2, (
-            f"{path}: tab stop {i + 1} ({ring['tag']}) has no visible focus ring: {ring}")
+        assert ring["style"] == "solid" and ring["width"] >= 3 and ring["color"] in SITE_RING_COLOURS, (
+            f"{path}: tab stop {i + 1} ({ring['tag']}) lacks the site's focus ring: {ring}")
+
+
+def test_floating_buttons_ring_shows_on_a_light_page(page, site_url):
+    """FR-007. The WhatsApp and Call buttons float over the white page body; a
+    white ring there is invisible. They carry a black ring with a white gap, so
+    it reads over light and dark alike."""
+    page.goto(site_url + "/contact/", wait_until="load")
+    page.keyboard.press("Tab")  # a keyboard interaction, so focus() below is :focus-visible
+    for sel in (".gadjoy-fab .wa", ".gadjoy-fab .call"):
+        page.locator(sel).focus()
+        ring = page.evaluate(RING)
+        assert ring["style"] == "solid" and ring["color"] == "rgb(0, 0, 0)", f"{sel}: {ring}"
+        assert "rgb(255, 255, 255)" in ring["shadow"], f"{sel}: no white gap inside the ring: {ring}"
 
 
 @pytest.mark.parametrize("name,path", sorted(PAGES.items()))
@@ -142,6 +193,27 @@ def test_nothing_moves_when_motion_is_reduced(still, site_url, name, path):
     moved = still.evaluate("window.__moved")
     assert not moved, f"{path}: {len(moved)} animations started under reduced motion: {moved[:5]}"
     unfinished = still.evaluate("""() => [...document.querySelectorAll('[data-count], .counter')]
-        .filter(e => e.dataset.count && e.textContent.replace(/[^0-9]/g, '') !== String(e.dataset.count).replace(/[^0-9]/g, ''))
-        .map(e => e.textContent.trim() + ' != ' + e.dataset.count)""")
+        .filter(e => e.dataset.count && (e.querySelector('.num-v') || e).textContent.replace(/[^0-9]/g, '') !== String(e.dataset.count).replace(/[^0-9]/g, ''))
+        .map(e => (e.querySelector('.num-v') || e).textContent.trim() + ' != ' + e.dataset.count)""")
     assert not unfinished, f"{path}: counters not at their final value: {unfinished}"
+
+
+def test_a_number_on_screen_at_load_never_snaps_to_zero(browser, site_url):
+    """FR-008, from review of #57: with the final figures in the markup, a
+    count-up that restarts from 0 flashes "15,000+" -> "0+" for a reader who
+    has already seen it. A viewport tall enough to show the band at load, motion
+    allowed, sampled every frame for a second."""
+    ctx = browser.new_context(viewport={"width": 1440, "height": 4200})
+    pg = ctx.new_page()
+    try:
+        pg.goto(site_url + "/", wait_until="domcontentloaded")
+        seen = pg.evaluate("""() => new Promise(done => { const out = new Set(); const t0 = performance.now();
+            (function tick() { document.querySelectorAll('.num[data-count] .num-v').forEach(v => out.add(v.textContent.trim()));
+              performance.now() - t0 < 1000 ? requestAnimationFrame(tick) : done([...out]); })(); })""")
+        assert seen, "no stats numbers found"
+        zeros = [v for v in seen if v.replace(",", "").rstrip("+hday-").strip() == "0"]
+        assert not zeros, f"a number visible at load showed {zeros}; every value seen: {seen}"
+        sr = pg.evaluate("[...document.querySelectorAll('.num[data-count] .sr-only')].map(e => e.textContent.trim())")
+        assert sr == ["15,000+", "24h", "90-day"] or all(s and s[0] != "0" for s in sr), f"screen-reader figures: {sr}"
+    finally:
+        ctx.close()

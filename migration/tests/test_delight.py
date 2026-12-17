@@ -53,6 +53,9 @@ def test_review_stars_are_out_of_five(built_site):
             f"a {review['rating']}-star review should dim {5 - review['rating']} stars")
         assert row.get("aria-label") == f"{review['rating']} out of 5", (
             f"star row needs aria-label '{review['rating']} out of 5', got {row.get('aria-label')!r}")
+        # A label on a plain div is not read: ARIA does not name generic
+        # elements, so a reader heard five stars whatever the rating.
+        assert row.get("role") == "img", "the star row needs role=img for its label to be read"
 
 
 def _categories_widget(built_site):
@@ -63,17 +66,20 @@ def _categories_widget(built_site):
 
 
 def test_categories_widget_is_a_disclosure(built_site):
-    """SC-004 / FR-004. About twenty category links sat between the end of a
-    repair story and the footer on a phone. Closed in the markup, so a phone
-    without scripts gets the short page; script opens it at desktop width."""
+    """SC-004 / FR-004. A real heading over the full list, which is what a
+    reader without scripts gets; the inline script after it turns the heading
+    into a button and folds the list on a phone (e2e/test_delight.py). The
+    count in the heading is exact and equals the links listed."""
     widget = _categories_widget(built_site)
-    details = widget.find("details")
-    assert details is not None, "categories widget is not a <details> disclosure"
-    assert not details.has_attr("open"), "the disclosure must start closed in the markup"
-    summary = details.find("summary")
-    n = len(details.select("li"))
-    assert summary is not None and str(n) in summary.get_text(), (
-        f"the summary must name the number of categories ({n})")
+    assert widget.find("details") is None, "a <summary> hides the heading from heading navigation"
+    h3 = widget.find("h3", id="gj-cats-title")
+    assert h3 is not None, "the categories heading is not an <h3 id=gj-cats-title>"
+    count = re.fullmatch(r"\((\d+)\)", _norm(h3.select_one(".gj-cats-n").get_text()))
+    assert count, f"heading count is not '(n)': {h3.get_text()!r}"
+    links = widget.select("#gj-cats-list li a")
+    assert int(count.group(1)) == len(links), f"heading says {count.group(1)}, list has {len(links)}"
+    script = widget.find("script")
+    assert script is not None and "aria-expanded" in script.get_text(), "no fold script after the list"
 
 
 def test_categories_widget_lists_every_term(built_site):

@@ -53,12 +53,17 @@
       '<a class="call" href="tel:{{ replace .Site.Params.phone " " "" }}" aria-label="Call Gadjoy"><i class="fas fa-phone"></i></a>';
     document.body.appendChild(fab);
 
-    /* Animated count-up for the stats band. The markup already carries each
-       final value (spec 021); under reduced motion it is left alone. */
+    /* Count-up for the stats band (spec 021). The markup carries each final
+       figure; only the visible digits (.num-v) animate. A number already on
+       screen when the page loads is left alone, so nothing a reader has seen
+       snaps back to 0. Off entirely under reduced motion or without
+       IntersectionObserver. */
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var nums = reduce ? [] : [].slice.call(document.querySelectorAll('.num[data-count]'));
+    var nums = (reduce || !('IntersectionObserver' in window)) ? [] :
+      [].slice.call(document.querySelectorAll('.num[data-count] .num-v'));
     function fmt(n){ return n.toLocaleString('en-IN'); }
-    function run(el){
+    function run(v){
+      var el = v.parentNode;
       var target = parseInt(el.getAttribute('data-count'), 10) || 0;
       var suffix = el.getAttribute('data-suffix') || '';
       var start = null, dur = 1400;
@@ -66,30 +71,35 @@
         if (!start) start = ts;
         var p = Math.min((ts - start) / dur, 1);
         var eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = fmt(Math.round(target * eased)) + suffix;
+        v.textContent = fmt(Math.round(target * eased)) + suffix;
         if (p < 1) requestAnimationFrame(step);
       }
       requestAnimationFrame(step);
     }
-    if ('IntersectionObserver' in window) {
+    if (nums.length) {
+      var first = true;
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
-          if (e.isIntersecting) { run(e.target); io.unobserve(e.target); }
+          var v = e.target;
+          if (first && e.isIntersecting) { io.unobserve(v); return; }   /* already seen */
+          if (!v.dataset.armed) {                                       /* offscreen: arm it */
+            v.dataset.armed = '1';
+            v.textContent = '0' + (v.parentNode.getAttribute('data-suffix') || '');
+          }
+          if (e.isIntersecting) { run(v); io.unobserve(v); }
         });
+        first = false;
       }, { threshold: 0.4 });
       nums.forEach(function (n) { io.observe(n); });
-    } else {
-      nums.forEach(run);
     }
 
     /* Long homepage reviews: clamp, and open in place (spec 021, FR-002).
-       Measured after layout, so only a review that actually overflows gets
-       a button. */
-    [].forEach.call(document.querySelectorAll('.gadjoy-review .g-text'), function (p) {
-      p.classList.add('g-clamp');
-      if (p.scrollHeight <= p.clientHeight + 2) { p.classList.remove('g-clamp'); return; }
+       Only a review that actually overflows gets a working button, so it is
+       measured again once the web fonts have arrived and whenever the width
+       changes: a measurement taken in the fallback face is wrong. */
+    var reviews = [].map.call(document.querySelectorAll('.gadjoy-review .g-text'), function (p) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'g-more';
+      b.type = 'button'; b.className = 'g-more'; b.hidden = true;
       b.setAttribute('aria-expanded', 'false');
       b.textContent = 'Read the whole review';
       b.addEventListener('click', function () {
@@ -99,7 +109,20 @@
         b.textContent = open ? 'Read the whole review' : 'Show less';
       });
       p.parentNode.insertBefore(b, p.nextSibling);
+      return { p: p, b: b };
     });
+    function measureReviews() {
+      reviews.forEach(function (r) {
+        if (r.b.getAttribute('aria-expanded') === 'true') return;   /* the reader opened it */
+        r.p.classList.add('g-clamp');
+        var over = r.p.scrollHeight > r.p.clientHeight + 2;
+        r.p.classList.toggle('g-clamp', over);
+        r.b.hidden = !over;
+      });
+    }
+    measureReviews();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureReviews);
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(measureReviews, 150); });
 
     /* Contact form → WhatsApp composer + mailto fallback */
     var cform = document.getElementById('gj-contact-form');

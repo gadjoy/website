@@ -62,7 +62,7 @@
                    characters with no way to read the rest on the page. A
                    script clamps long ones and adds a button; without it the
                    card simply shows everything. */}}
-              <div class="g-stars" aria-label="{{ .rating }} out of 5">
+              <div class="g-stars" role="img" aria-label="{{ .rating }} out of 5">
                 {{- range seq .rating }}&#9733;{{ end -}}
                 {{- range seq (sub 5 .rating) }}<span class="g-dim">&#9733;</span>{{ end -}}
               </div>
