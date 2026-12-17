@@ -84,8 +84,12 @@ jobs:
         # pipe into grep -q (CON-VER-014).
         run: |
           pr="${{ github.event.pull_request.number }}"
+          head="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" --jq '.head.sha + " " + (.changed_files|tostring)')"
           files="$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$pr/files?per_page=100" --jq '.[].filename')"
-          want="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" --jq '.changed_files')"
+          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" --jq '.head.sha + " " + (.changed_files|tostring)')" != "$head" ]]; then
+            echo "::error::The PR moved while its files were being listed; re-run this job."; exit 1
+          fi
+          want="${head#* }"
           got="$(grep -c . <<< "$files" || true)"
           echo "listed $got of $want changed files"
           if grep -q '^specs/' <<< "$files"; then

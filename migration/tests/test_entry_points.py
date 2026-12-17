@@ -36,6 +36,7 @@ HELPABLE = [
     "tools/make_pwa_icons.py",
     "tools/merge_guard.py",
     "tools/publish_decks.py",
+    "migration/scripts/before_after.py",
     "migration/scripts/build_reviewed_manifest.py",
     "migration/scripts/optimize_media.py",
     "migration/scripts/redact_device_identifiers.py",

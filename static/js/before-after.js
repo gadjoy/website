@@ -1,10 +1,7 @@
-/* Drag to see the repair (spec 021, B1).
-
-   Enhances each [data-ba] pair already on the page: the two photos are stacked
-   in one frame and a handle reveals one over the other. A native range input
-   carries the keyboard and assistive technology; pointer events on the frame
-   carry mouse and touch. The figures and their captions stay in the page, so
-   this adds a way to look and removes nothing (rule D-3).
+/* Drag to see the repair (spec 021, B1). Enhances each [data-ba] pair: both
+   photos in one frame, a handle between them. A native range input carries
+   the keyboard; pointer events carry mouse and touch. The figures and captions
+   stay in the page, so nothing is removed (rule D-3).
 
    Only a pair whose two photos share a shape is stacked: where they differ,
    the reveal line would cut across mismatched framing, so those stay side by
@@ -61,15 +58,17 @@
       stage.style.setProperty('--pos', v + '%');
     }
     set(50);
+    /* Only a change of value ends the sweep; Tab or Shift passing through does not. */
     range.addEventListener('input', function () { touched = true; set(+range.value); });
-    range.addEventListener('keydown', function () { touched = true; });
 
-    /* The ring on the frame, without relying on :has(). */
+    /* The ring on the frame, without relying on :has(): on keyboard focus, and
+       on the first key after a mouse put focus there. */
     range.addEventListener('focus', function () {
       var kb = true;
       try { kb = range.matches(':focus-visible'); } catch (err) {}
       stage.classList.toggle('is-focus', kb);
     });
+    range.addEventListener('keydown', function () { stage.classList.add('is-focus'); });
     range.addEventListener('blur', function () { stage.classList.remove('is-focus'); });
 
     function fromEvent(e) {
@@ -82,9 +81,9 @@
     var dragging = false, start = null;
     stage.addEventListener('pointerdown', function (e) {
       if (e.button !== undefined && e.button !== 0) return;
-      touched = true;
       if (e.pointerType === 'touch') { start = { x: e.clientX, y: e.clientY, id: e.pointerId }; return; }
-      dragging = true;
+      touched = true; dragging = true;
+      e.preventDefault();   /* else the press's default moves focus back to the page */
       try { stage.setPointerCapture(e.pointerId); } catch (err) {}
       fromEvent(e);
       range.focus({ preventScroll: true });
@@ -94,11 +93,15 @@
         var dx = Math.abs(e.clientX - start.x), dy = Math.abs(e.clientY - start.y);
         if (dy > dx && dy > 8) { start = null; return; }            /* a scroll */
         if (dx > 8 && dx > dy) {
-          dragging = true; start = null;
+          touched = true; dragging = true; start = null;
           try { stage.setPointerCapture(e.pointerId); } catch (err) {}
         }
       }
       if (dragging) fromEvent(e);
+    });
+    /* A finger lifted where it landed is a tap: the handle goes there. */
+    stage.addEventListener('pointerup', function (e) {
+      if (start && e.pointerId === start.id) { touched = true; fromEvent(e); }
     });
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) {
       stage.addEventListener(t, function () { dragging = false; start = null; });

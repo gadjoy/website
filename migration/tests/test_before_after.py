@@ -16,6 +16,7 @@ from conftest import FIXTURES_DIR, REPO_ROOT, iter_generated_posts, media_ref_re
 ROWS = FIXTURES_DIR / "wp_rows"
 MD = FIXTURES_DIR / "before_after_md"
 SHORTCODE = re.compile(r'\{\{< before-after before="([^"]+)" after="([^"]+)"')
+ANY_USE = re.compile(r"\{\{[<%]\s*before-after\b")
 
 
 def _pairs(name):
@@ -102,8 +103,9 @@ def test_every_pair_on_the_site_is_one_wordpress_recorded():
     same order."""
     assert MANIFEST_PATH.is_file(), "no manifest: run migration/scripts/before_after.py --write"
     MANIFEST = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    seen = 0
+    seen = any_use = 0
     for path, _fm, body in iter_generated_posts():
+        any_use += len(ANY_USE.findall(body))
         for b, a in SHORTCODE.findall(body):
             seen += 1
             rel = str(path.relative_to(REPO_ROOT))
@@ -114,7 +116,6 @@ def test_every_pair_on_the_site_is_one_wordpress_recorded():
     assert seen == len(MANIFEST["pairs"]), f"{seen} pairs in content, {len(MANIFEST['pairs'])} in the manifest"
     # Any other spelling of the shortcode (parameters swapped, {{% %}}, extra
     # spaces) would slip past the pattern above, so every use is counted too.
-    any_use = sum(len(re.findall(r"\{\{[<%]\s*before-after\b", body)) for _p, _f, body in iter_generated_posts())
     assert any_use == seen, f"{any_use} before-after shortcodes in content, but only {seen} in the checked form"
     assert seen >= 848, f"only {seen} pairs — the tool recorded 848 on 2026-12-05"
 

@@ -131,19 +131,55 @@ def test_a_vertical_swipe_does_not_move_the_handle(still, site_url):
     assert 68 <= _pos(still) <= 72, f"a sideways drag left the handle at {_pos(still)}"
 
 
+def _sweep_running(pg):
+    """A state that holds only once the sweep has started: the handle has left 50."""
+    pg.locator(".gj-ba-stage").scroll_into_view_if_needed()
+    pg.wait_for_function("parseFloat(getComputedStyle(document.querySelector('.gj-ba-stage')).getPropertyValue('--pos')) < 49")
+
+
 def test_a_key_press_ends_the_hint_sweep(page, site_url):
-    """From review of #58: input during the sweep must not be overwritten."""
+    """From review of #58: a value the reader chose mid-sweep is kept."""
     page.goto(site_url + REPAIR, wait_until="load")
-    page.locator(".gj-ba-range").focus()
-    page.locator(".gj-ba-stage").scroll_into_view_if_needed()
+    _sweep_running(page)
+    page.evaluate("document.querySelector('.gj-ba-range').focus({preventScroll: true})")
     page.keyboard.press("ArrowRight")
-    chosen = _pos(page)   # wherever the sweep had got to, plus one
+    chosen = _pos(page)
     page.evaluate("new Promise(r => setTimeout(r, 1500))")   # longer than the 1.1 s sweep
     assert _pos(page) == chosen, f"the sweep moved the handle after a key press: {chosen} -> {_pos(page)}"
 
 
-def test_the_frame_shows_keyboard_focus_without_has(still, site_url):
+def test_a_scrolling_finger_does_not_stop_the_sweep(page, site_url):
+    """From review of #58: a finger that scrolls is not a choice; the sweep
+    finishes and the handle returns to the middle."""
+    page.goto(site_url + REPAIR, wait_until="load")
+    _sweep_running(page)
+    b = page.locator(".gj-ba-stage").bounding_box()
+    x, y = b["x"] + b["width"] * 0.3, b["y"] + b["height"] * 0.5
+    _touch(page, "pointerdown", x, y)
+    _touch(page, "pointermove", x + 1, y - 40)
+    _touch(page, "pointercancel", x + 1, y - 40)
+    page.wait_for_function("getComputedStyle(document.querySelector('.gj-ba-stage')).getPropertyValue('--pos').trim() === '50%'", timeout=5000)
+
+
+def test_a_tap_puts_the_handle_where_the_finger_landed(still, site_url):
     still.goto(site_url + REPAIR, wait_until="load")
-    still.keyboard.press("Tab")
-    still.locator(".gj-ba-range").focus()
-    assert "is-focus" in still.locator(".gj-ba-stage").get_attribute("class")
+    st = still.locator(".gj-ba-stage")
+    st.scroll_into_view_if_needed()
+    b = st.bounding_box()
+    x, y = b["x"] + b["width"] * 0.8, b["y"] + b["height"] * 0.5
+    _touch(still, "pointerdown", x, y)
+    _touch(still, "pointerup", x, y)
+    assert 78 <= _pos(still) <= 82, f"a tap at 80% left the handle at {_pos(still)}"
+
+
+def test_the_frame_shows_keyboard_focus_without_has(still, site_url):
+    """The ring is a class the script sets, not :has(); it also appears when a
+    mouse put focus there and the reader then uses the keys."""
+    still.goto(site_url + REPAIR, wait_until="load")
+    st = still.locator(".gj-ba-stage")
+    st.scroll_into_view_if_needed()
+    b = st.bounding_box()
+    still.mouse.click(b["x"] + b["width"] * 0.5, b["y"] + b["height"] * 0.5)
+    still.keyboard.press("ArrowLeft")
+    assert "is-focus" in st.get_attribute("class"), "no ring after mouse focus then a key"
+    assert st.evaluate("e => getComputedStyle(e).outlineStyle") == "solid"
