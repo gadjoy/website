@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-80.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-80.webp)
-
-HP 640 G2 – Bitlocker – Software Services
-
-![](/img/uploads/2022/08/image-81.webp)
-
-HP 640 G2 – Bitlocker – Software Services
+{{< before-after before="/img/uploads/2022/08/image-80.webp" after="/img/uploads/2022/08/image-81.webp" before_caption="HP 640 G2 – Bitlocker – Software Services" after_caption="HP 640 G2 – Bitlocker – Software Services" >}}

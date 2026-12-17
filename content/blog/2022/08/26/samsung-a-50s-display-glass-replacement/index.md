@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/before-Samsung-A-50s-Display-Glass-Replacement.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/before-Samsung-A-50s-Display-Glass-Replacement.webp)
-
-Samsung A 50s – Display Glass Replacement
-
-![](/img/uploads/2022/08/after-Samsung-A-50s-Display-Glass-Replacement.webp)
-
-Samsung A 50s – Display Glass Replacement
+{{< before-after before="/img/uploads/2022/08/before-Samsung-A-50s-Display-Glass-Replacement.webp" after="/img/uploads/2022/08/after-Samsung-A-50s-Display-Glass-Replacement.webp" before_caption="Samsung A 50s – Display Glass Replacement" after_caption="Samsung A 50s – Display Glass Replacement" >}}

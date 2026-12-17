@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-206.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-206.webp)
-
-The device was given to us in battery caution condition
-
-![](/img/uploads/2023/01/image-207.webp)
-
-We had replaced the battery of the device and checked the charging and discharging cycles
+{{< before-after before="/img/uploads/2023/01/image-206.webp" after="/img/uploads/2023/01/image-207.webp" before_caption="The device was given to us in battery caution condition" after_caption="We had replaced the battery of the device and checked the charging and discharging cycles" >}}

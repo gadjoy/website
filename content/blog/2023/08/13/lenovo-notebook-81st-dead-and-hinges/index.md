@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/08/image-40.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/08/image-40.webp)
-
-**The device was received in a non-functional state and had issues with its hinges.**
-
-![](/img/uploads/2023/08/image-41.webp)
-
-**We fixed the hinges and restored the device to good working condition.**
+{{< before-after before="/img/uploads/2023/08/image-40.webp" after="/img/uploads/2023/08/image-41.webp" before_caption="The device was received in a non-functional state and had issues with its hinges." after_caption="We fixed the hinges and restored the device to good working condition." >}}

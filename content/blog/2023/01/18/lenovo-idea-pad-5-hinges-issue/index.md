@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-164.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-164.webp)
-
-The dice was given to us hinges loose condition
-
-![](/img/uploads/2023/01/image-165.webp)
-
-We had replaced the hinges of the device and made it working better
+{{< before-after before="/img/uploads/2023/01/image-164.webp" after="/img/uploads/2023/01/image-165.webp" before_caption="The dice was given to us hinges loose condition" after_caption="We had replaced the hinges of the device and made it working better" >}}

@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/08/image-16.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/08/image-16.webp)
-
-**The device was given to us in not charging condition**
-
-![](/img/uploads/2023/08/image-17.webp)
-
-**We diagnosed the device and got that the device CC has to be replaced, we repealed the CC and got it charging**
+{{< before-after before="/img/uploads/2023/08/image-16.webp" after="/img/uploads/2023/08/image-17.webp" before_caption="The device was given to us in not charging condition" after_caption="We diagnosed the device and got that the device CC has to be replaced, we repealed the CC and got it charging" >}}

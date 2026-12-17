@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/08/image.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/08/image.webp)
-
-**The device received in locked and water damaged condition**
-
-![](/img/uploads/2024/08/image-1.webp)
-
-**We did the software service along with the chip-level service and made the device work well**
+{{< before-after before="/img/uploads/2024/08/image.webp" after="/img/uploads/2024/08/image-1.webp" before_caption="The device received in locked and water damaged condition" after_caption="We did the software service along with the chip-level service and made the device work well" >}}

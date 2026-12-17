@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/09/image-41.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/09/image-41.webp)
-
-**The device was received in the display broken and cracked condition**
-
-![](/img/uploads/2024/09/image-42.webp)
-
-**We had to change the display combo of the device to make it work as earlier**
+{{< before-after before="/img/uploads/2024/09/image-41.webp" after="/img/uploads/2024/09/image-42.webp" before_caption="The device was received in the display broken and cracked condition" after_caption="We had to change the display combo of the device to make it work as earlier" >}}

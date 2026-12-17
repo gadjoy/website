@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/01/image-44.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/01/image-44.webp)
-
-**The device was given to us not charging because of that the device received in dead**
-
-![](/img/uploads/2024/01/image-45.webp)
-
-**We did the service on the device board and got it active**
+{{< before-after before="/img/uploads/2024/01/image-44.webp" after="/img/uploads/2024/01/image-45.webp" before_caption="The device was given to us not charging because of that the device received in dead" after_caption="We did the service on the device board and got it active" >}}

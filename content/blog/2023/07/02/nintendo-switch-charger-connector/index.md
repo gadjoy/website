@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/07/image-8.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/07/image-8.webp)
-
-**The device was given in dead condition**
-
-![](/img/uploads/2023/07/image-9.webp)
-
-**We found that the device CC has to be replaced and he repealed the CC and got it working**
+{{< before-after before="/img/uploads/2023/07/image-8.webp" after="/img/uploads/2023/07/image-9.webp" before_caption="The device was given in dead condition" after_caption="We found that the device CC has to be replaced and he repealed the CC and got it working" >}}

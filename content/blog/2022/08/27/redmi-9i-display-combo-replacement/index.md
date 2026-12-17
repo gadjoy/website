@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-46.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-46.webp)
-
-Redmi 9i – Display Combo Replacement
-
-![](/img/uploads/2022/08/image-47.webp)
-
-Redmi 9i – Display Combo Replacement
+{{< before-after before="/img/uploads/2022/08/image-46.webp" after="/img/uploads/2022/08/image-47.webp" before_caption="Redmi 9i – Display Combo Replacement" after_caption="Redmi 9i – Display Combo Replacement" >}}

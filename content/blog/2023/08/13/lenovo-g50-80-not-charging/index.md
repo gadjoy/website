@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/08/image-22.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/08/image-22.webp)
-
-**The device was given to us with charging issue**
-
-![](/img/uploads/2023/08/image-23.webp)
-
-**We diagnosed the problem and discovered that the device charger was faulty. We replaced the charger with a new one and successfully restored the device’s functionality.**
+{{< before-after before="/img/uploads/2023/08/image-22.webp" after="/img/uploads/2023/08/image-23.webp" before_caption="The device was given to us with charging issue" after_caption="We diagnosed the problem and discovered that the device charger was faulty. We replaced the charger with a new one and successfully restored the device’s functionality." >}}

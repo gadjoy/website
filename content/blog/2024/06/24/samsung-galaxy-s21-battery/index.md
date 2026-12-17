@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/06/image-31.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/06/image-31.webp)
-
-**The device was received in the dead condition**
-
-![](/img/uploads/2024/06/image-32.webp)
-
-**After checking the device the battery was the issue, so after the replacement of the battery and checked the charging and discharging cycles**
+{{< before-after before="/img/uploads/2024/06/image-31.webp" after="/img/uploads/2024/06/image-32.webp" before_caption="The device was received in the dead condition" after_caption="After checking the device the battery was the issue, so after the replacement of the battery and checked the charging and discharging cycles" >}}

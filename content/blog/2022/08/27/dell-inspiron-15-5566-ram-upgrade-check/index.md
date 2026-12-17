@@ -13,14 +13,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-68.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-68.webp)
-
-Dell Inspiron 15 5566 – Ram Upgrade Check
-
-![](/img/uploads/2022/08/image-69.webp)
-
-Dell Inspiron 15 5566 – Ram Upgrade Check
+{{< before-after before="/img/uploads/2022/08/image-68.webp" after="/img/uploads/2022/08/image-69.webp" before_caption="Dell Inspiron 15 5566 – Ram Upgrade Check" after_caption="Dell Inspiron 15 5566 – Ram Upgrade Check" >}}

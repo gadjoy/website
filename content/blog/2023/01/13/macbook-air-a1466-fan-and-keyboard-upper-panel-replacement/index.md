@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-28.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-28.webp)
-
-The device was given to us with fan was making sound
-
-![](/img/uploads/2023/01/image-29.webp)
-
-We had replaced  the fan of the device and made it work, better
+{{< before-after before="/img/uploads/2023/01/image-28.webp" after="/img/uploads/2023/01/image-29.webp" before_caption="The device was given to us with fan was making sound" after_caption="We had replaced the fan of the device and made it work, better" >}}

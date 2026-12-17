@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-96.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-96.webp)
-
-The device was given to us with “OS not found” error condition
-
-![](/img/uploads/2023/01/image-97.webp)
-
-We had done the software services on the device and made it functioning
+{{< before-after before="/img/uploads/2023/01/image-96.webp" after="/img/uploads/2023/01/image-97.webp" before_caption="The device was given to us with “OS not found” error condition" after_caption="We had done the software services on the device and made it functioning" >}}

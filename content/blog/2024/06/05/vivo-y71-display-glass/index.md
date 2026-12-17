@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/06/image-17.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/06/image-17.webp)
-
-**The device was received in a condition in which the only glass of the device was cracked**
-
-![](/img/uploads/2024/06/image-18.webp)
-
-**We had replaced only the display glass of the device ensuring that original display remains the same**
+{{< before-after before="/img/uploads/2024/06/image-17.webp" after="/img/uploads/2024/06/image-18.webp" before_caption="The device was received in a condition in which the only glass of the device was cracked" after_caption="We had replaced only the display glass of the device ensuring that original display remains the same" >}}

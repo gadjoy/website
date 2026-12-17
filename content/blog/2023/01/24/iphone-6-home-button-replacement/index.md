@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-259.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-259.webp)
-
-The device was given to us with the Home button Issue
-
-![](/img/uploads/2023/01/image-260.webp)
-
-We had replaced the home button and made the device function well
+{{< before-after before="/img/uploads/2023/01/image-259.webp" after="/img/uploads/2023/01/image-260.webp" before_caption="The device was given to us with the Home button Issue" after_caption="We had replaced the home button and made the device function well" >}}

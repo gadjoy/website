@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/04/image-16.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/04/image-16.webp)
-
-**The device was given to us in a dead condition**
-
-![](/img/uploads/2023/04/image-17.webp)
-
-**We had done the Chip Level services and made the device work.**
+{{< before-after before="/img/uploads/2023/04/image-16.webp" after="/img/uploads/2023/04/image-17.webp" before_caption="The device was given to us in a dead condition" after_caption="We had done the Chip Level services and made the device work." >}}

@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/06/image-41.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/06/image-41.webp)
-
-**The device was received in Windows not booting condition**
-
-![](/img/uploads/2024/06/image-42.webp)
-
-**We did the software services and  reinstalled the OS**
+{{< before-after before="/img/uploads/2024/06/image-41.webp" after="/img/uploads/2024/06/image-42.webp" before_caption="The device was received in Windows not booting condition" after_caption="We did the software services and reinstalled the OS" >}}

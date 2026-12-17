@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-30-edited.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-30-edited.webp)
-
-The device was given to us fan was filled up with dust
-
-![](/img/uploads/2023/01/image-31.webp)
-
-We had done the general service and made the device work better
+{{< before-after before="/img/uploads/2023/01/image-30-edited.webp" after="/img/uploads/2023/01/image-31.webp" before_caption="The device was given to us fan was filled up with dust" after_caption="We had done the general service and made the device work better" >}}

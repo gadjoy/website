@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image.webp)
-
-MacBook Pro – A1502 – Software Services
-
-![](/img/uploads/2022/08/image-1.webp)
-
-MacBook Pro – A1502 – Software Services
+{{< before-after before="/img/uploads/2022/08/image.webp" after="/img/uploads/2022/08/image-1.webp" before_caption="MacBook Pro – A1502 – Software Services" after_caption="MacBook Pro – A1502 – Software Services" >}}

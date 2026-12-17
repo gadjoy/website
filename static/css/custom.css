@@ -26,6 +26,10 @@
   --gj-shadow-lg:   0 12px 26px rgba(0, 0, 0, .28);
   --gj-shadow-xl:   0 30px 60px rgba(0, 0, 0, .18);
   --gj-shadow-fab:  0 8px 20px rgba(0, 0, 0, .18);
+  --gj-ring-gap:    0 0 0 2px #fff;   /* white gap inside a focus ring (spec 021) */
+  --gj-line-inset:  inset 0 0 0 1.5px #000;          /* outlined pill (spec 021, B1) */
+  --gj-line-hair:   0 0 0 1px rgba(0, 0, 0, .25);    /* slider handle edge */
+  --gj-shadow-knob: 0 2px 10px rgba(0, 0, 0, .25);   /* slider handle knob */
 
   --gj-radius-sm:   6px;
   --gj-radius-md:   12px;
@@ -556,3 +560,108 @@ p { margin: 0 0 1.1em; }
 .gj-index-intro { text-align: center; padding-top: 56px; padding-bottom: 8px; }
 .gj-index-intro h2 { font-size: 1.9rem; text-transform: none; letter-spacing: 0; margin-bottom: 14px; }
 .gj-index-intro p { color: var(--fg-muted); font-size: 1.08rem; max-width: 680px; margin: 0 auto; }
+
+/* ---------- Spec 021 · delight foundations ---------- */
+
+/* D1 · a press gives, for as long as it lasts. Placed after the hover rules so
+   a press while hovering moves DOWN, not up. */
+.btn.btn:active { transform: translateY(1px); box-shadow: none; transition-duration: .05s; }
+.btn-template-main.btn:active, .btn-primary.btn:active { background: #333; border-color: #333; }
+.btn-template-transparent-primary.btn:active, .btn-outline.btn:active { background: #e8e8e8; color: #000; }
+
+/* D3 · whatever the keyboard is on, a ring you can see: dark on the light page,
+   white inside the black sections. */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible,
+/* the theme removes it from these two with class selectors that out-rank the above */
+.form-control:focus-visible, .navbar-toggle:focus-visible,
+/* and Bootstrap's .btn:focus / .btn:active:focus set the browser's own ring */
+.btn.btn.btn:focus-visible {
+  outline: 3px solid #000; outline-offset: 2px;
+}
+.gadjoy-dark :focus-visible, #footer :focus-visible, #copyright :focus-visible,
+.gadjoy-dark .btn.btn.btn:focus-visible { outline-color: #fff; }
+/* The floating buttons sit over light and dark sections alike: a black ring
+   with a white gap reads on both. */
+.gadjoy-fab a:focus-visible { outline: 3px solid #000; outline-offset: 2px; box-shadow: var(--gj-ring-gap), var(--gj-shadow-lg); }
+
+/* A3 · long reviews clamp only once the script has measured them. */
+.gadjoy-review .g-text { white-space: pre-line; }
+.gadjoy-review .g-text.g-clamp {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden;
+  flex: 0 0 auto;
+}
+.gadjoy-review .g-author { margin-top: auto; padding-top: 14px; }
+.gadjoy-review .g-more {
+  align-self: flex-start; background: none; border: 0; padding: 4px 0; margin-top: 6px;
+  font-weight: 600; color: #000; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.gadjoy-review .g-dim { opacity: .2; }
+
+/* A4 · the categories disclosure: a button inside the heading. */
+.gj-cats-toggle { all: inherit; display: block; width: 100%; padding: 0; margin: 0; border: 0; text-align: left; cursor: pointer; }
+/* (all: inherit copies the heading's padding too; it is reset so the heading keeps its height) */
+/* The heading is only as wide as its words (its underline is drawn to that
+   width), so an invisible layer makes the whole heading bar the target. */
+.gj-cats > .panel-heading { position: relative; }
+.gj-cats-title { -webkit-tap-highlight-color: transparent; }  /* no grey flash over the whole bar */
+.gj-cats-list[hidden] { display: none; }
+.gj-cats-toggle::before { content: ""; position: absolute; inset: 0; }
+.gj-cats-toggle:active::before { background: rgba(0, 0, 0, .05); }  /* press feedback over the whole bar */
+.gj-cats-toggle::after { content: "+"; margin-left: 8px; font-weight: 400; }
+.gj-cats-toggle[aria-expanded="true"]::after { content: "\2212"; }
+.gj-cats .gj-cats-n { color: var(--fg-muted); font-weight: 400; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn.btn:active { transform: none !important; }
+}
+
+/* B1 · before and after (spec 021). Without the script: two labelled figures
+   side by side (stacked on a phone). With it: one frame sized to the photos'
+   shape, a handle, and both captions underneath. */
+.gj-ba { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 28px; max-width: 760px; }
+.gj-ba-side { margin: 0; }
+.gj-ba-side img { display: block; width: 100%; height: auto; border-radius: var(--gj-radius-lg, 14px); background: #f2f2f2; }
+.gj-ba-side figcaption { margin-top: 10px; font-size: .95rem; line-height: 1.5; color: var(--fg); }
+.gj-ba-tag {
+  display: inline-block; margin-right: 6px; padding: 2px 9px; border-radius: 999px;
+  font: 700 .72rem/1.6 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; vertical-align: 1px;
+}
+.gj-ba-before .gj-ba-tag { background: #000; color: #fff; }
+.gj-ba-after .gj-ba-tag { background: #fff; color: #000; box-shadow: var(--gj-line-inset); }
+@media (max-width: 575px) { .gj-ba, .gj-ba.is-live { grid-template-columns: 1fr; } }
+
+/* Live. !important only where the theme's two-ID rule for post images
+   (#blog-post #post-content img) would otherwise win, so the same rules hold
+   wherever the shortcode is used. */
+.gj-ba.is-live .gj-ba-side img { display: none !important; }
+.gj-ba-stage {
+  --pos: 50%; --ar: 4 / 3;
+  grid-column: 1 / -1; justify-self: center; position: relative; overflow: hidden;
+  aspect-ratio: var(--ar); width: min(100%, calc(78vh * var(--ar)));
+  touch-action: pan-y; border-radius: var(--gj-radius-lg, 14px); background: #f2f2f2;
+  cursor: ew-resize; user-select: none; -webkit-user-select: none;
+}
+.gj-ba-stage img {
+  position: absolute !important; inset: 0; width: 100% !important; height: 100% !important;
+  max-width: none !important; margin: 0 !important; object-fit: contain;
+  pointer-events: none; -webkit-user-drag: none;
+}
+.gj-ba-top { clip-path: inset(0 0 0 var(--pos)); }
+.gj-ba-handle {
+  position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px;
+  background: #fff; box-shadow: var(--gj-line-hair); pointer-events: none;
+}
+.gj-ba-handle::after {
+  content: "\2039\00a0\203A"; position: absolute; top: 50%; left: 50%;
+  width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #fff; color: #000; font: 700 1.1rem/1 Inter, sans-serif; box-shadow: var(--gj-shadow-knob);
+}
+.gj-ba-labels { position: absolute; inset: 12px 12px auto; display: flex; justify-content: space-between; pointer-events: none; }
+.gj-ba-labels span {
+  padding: 3px 10px; border-radius: 999px; font: 700 .72rem/1.6 Inter, sans-serif;
+  letter-spacing: .08em; text-transform: uppercase; background: rgba(0,0,0,.72); color: #fff;
+}
+.gj-ba-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.gj-ba-stage.is-focus { outline: 3px solid #000; outline-offset: 3px; }

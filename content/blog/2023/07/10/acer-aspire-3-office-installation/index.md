@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/07/image-38.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/07/image-38.webp)
-
-**The device was given to us with the need of Office installation**
-
-![](/img/uploads/2023/07/image-39.webp)
-
-**We had done the installation of office and made the device work.**
+{{< before-after before="/img/uploads/2023/07/image-38.webp" after="/img/uploads/2023/07/image-39.webp" before_caption="The device was given to us with the need of Office installation" after_caption="We had done the installation of office and made the device work." >}}

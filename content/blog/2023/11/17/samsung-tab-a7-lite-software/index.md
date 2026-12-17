@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/11/image-34.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/11/image-34.webp)
-
-**The device was given to us in ‘source lock’ condition**
-
-![](/img/uploads/2023/11/image-35.webp)
-
-**We had done the software service and got the device functioning again**
+{{< before-after before="/img/uploads/2023/11/image-34.webp" after="/img/uploads/2023/11/image-35.webp" before_caption="The device was given to us in ‘source lock’ condition" after_caption="We had done the software service and got the device functioning again" >}}

@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/10/4684-Before-577x1024.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/10/4684-Before-577x1024.webp)
-
-The device was given to when on the display colored lines were showing
-
-![](/img/uploads/2023/10/4684-After-559x1024.webp)
-
-We replaced the display combo of the device and got it working.
+{{< before-after before="/img/uploads/2023/10/4684-Before-577x1024.webp" after="/img/uploads/2023/10/4684-After-559x1024.webp" before_caption="The device was given to when on the display colored lines were showing" after_caption="We replaced the display combo of the device and got it working." >}}

@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/03/image-28.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/03/image-28.webp)
-
-**The device was given in completely dead and broken condition**
-
-![](/img/uploads/2024/03/image-30.webp)
-
-**Upon diagnosing the device, it became evident that the problem stemmed from the display. I promptly replaced the display component, restoring functionality to the device.**
+{{< before-after before="/img/uploads/2024/03/image-28.webp" after="/img/uploads/2024/03/image-30.webp" before_caption="The device was given in completely dead and broken condition" after_caption="Upon diagnosing the device, it became evident that the problem stemmed from the display. I promptly replaced the display component, restoring functionality to the device." >}}

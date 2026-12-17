@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/04/image-4.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/04/image-4.webp)
-
-**The device was received in logo restarting condition**
-
-![](/img/uploads/2024/04/image-5.webp)
-
-**We did the software service in which the OS and the basic software were reinstalled to make it work**
+{{< before-after before="/img/uploads/2024/04/image-4.webp" after="/img/uploads/2024/04/image-5.webp" before_caption="The device was received in logo restarting condition" after_caption="We did the software service in which the OS and the basic software were reinstalled to make it work" >}}

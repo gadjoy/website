@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/09/image-39.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/09/image-39.webp)
-
-**The device was received in the display broken condition**
-
-![](/img/uploads/2024/09/image-40.webp)
-
-**After a the replacement of the display combo along with the middle frame, we made the phone working as earlier with the glass finish**
+{{< before-after before="/img/uploads/2024/09/image-39.webp" after="/img/uploads/2024/09/image-40.webp" before_caption="The device was received in the display broken condition" after_caption="After a the replacement of the display combo along with the middle frame, we made the phone working as earlier with the glass finish" >}}

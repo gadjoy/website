@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/03/image-25.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/03/image-25.webp)
-
-**The device was given to us in logo restarting condition**
-
-![](/img/uploads/2023/03/image-26.webp)
-
-**We replaced the power button of the device and got the restarting issue resolved**
+{{< before-after before="/img/uploads/2023/03/image-25.webp" after="/img/uploads/2023/03/image-26.webp" before_caption="The device was given to us in logo restarting condition" after_caption="We replaced the power button of the device and got the restarting issue resolved" >}}

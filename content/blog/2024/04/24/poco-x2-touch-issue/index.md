@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/04/image-6.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/04/image-6.webp)
-
-**The device was given to us in touch not responding condition**
-
-![](/img/uploads/2024/04/image-7.webp)
-
-**We replaced only the touch of the device to make sure that the customer would get back there og display, and made it workable**
+{{< before-after before="/img/uploads/2024/04/image-6.webp" after="/img/uploads/2024/04/image-7.webp" before_caption="The device was given to us in touch not responding condition" after_caption="We replaced only the touch of the device to make sure that the customer would get back there og display, and made it workable" >}}

@@ -45,6 +45,11 @@
 
 <!-- Custom stylesheet - for your changes -->
 <link href="{{ "css/custom.css" | relURL }}?{{ now.Unix }}" rel="stylesheet">
+{{/* Drag to see the repair (spec 021, B1): only on a page that carries a
+     before/after pair, so the other 2,800 pages pay nothing for it (rule D-5). */}}
+{{ if and .IsPage (.HasShortcode "before-after") }}
+<script src="{{ "js/before-after.js" | relURL }}?{{ now.Unix }}" defer></script>
+{{ end }}
 
 <!-- Responsivity for older IE -->
 {{ `

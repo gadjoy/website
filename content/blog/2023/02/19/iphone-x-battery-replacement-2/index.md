@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/02/image-86.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/02/image-86.webp)
-
-The device was given to us with a maximum capacity of the battery with 100%
-
-![](/img/uploads/2023/02/image-87.webp)
-
-We replaced the battery of the device and checked the battery charge and discharge cycles
+{{< before-after before="/img/uploads/2023/02/image-86.webp" after="/img/uploads/2023/02/image-87.webp" before_caption="The device was given to us with a maximum capacity of the battery with 100%" after_caption="We replaced the battery of the device and checked the battery charge and discharge cycles" >}}

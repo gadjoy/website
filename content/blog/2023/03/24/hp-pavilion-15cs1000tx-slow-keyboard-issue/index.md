@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/03/image-57.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/03/image-57.webp)
-
-**The device was given to us with 10 keys are not working**
-
-![](/img/uploads/2023/03/image-58.webp)
-
-**Because it was an inbuilt keyboard, we can’t repair it so changed the keyboard and got it working**
+{{< before-after before="/img/uploads/2023/03/image-57.webp" after="/img/uploads/2023/03/image-58.webp" before_caption="The device was given to us with 10 keys are not working" after_caption="Because it was an inbuilt keyboard, we can’t repair it so changed the keyboard and got it working" >}}

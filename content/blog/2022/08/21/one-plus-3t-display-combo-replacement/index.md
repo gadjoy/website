@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/before-One-Plus-3T-–-Dead-Condition.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/before-One-Plus-3T-–-Dead-Condition.webp)
-
-One Plus 3T – Display Combo replacement
-
-![](/img/uploads/2022/08/after-One-Plus-3T-–-Dead-Condition-2.webp)
-
-One Plus 3T – Display Combo replacement
+{{< before-after before="/img/uploads/2022/08/before-One-Plus-3T-–-Dead-Condition.webp" after="/img/uploads/2022/08/after-One-Plus-3T-–-Dead-Condition-2.webp" before_caption="One Plus 3T – Display Combo replacement" after_caption="One Plus 3T – Display Combo replacement" >}}

@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-269.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-269.webp)
-
-The device was given to us with finger print, battery and power button Issue
-
-![](/img/uploads/2023/01/image-270.webp)
-
-We had done the service and made the device functioning
+{{< before-after before="/img/uploads/2023/01/image-269.webp" after="/img/uploads/2023/01/image-270.webp" before_caption="The device was given to us with finger print, battery and power button Issue" after_caption="We had done the service and made the device functioning" >}}

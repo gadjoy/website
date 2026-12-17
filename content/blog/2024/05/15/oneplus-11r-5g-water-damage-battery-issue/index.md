@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/05/image-31.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/05/image-31.webp)
-
-**The device was received in the condition in which it was fallen into water and showing battery error**
-
-![](/img/uploads/2024/05/image-30.webp)
-
-**After removing the water from the device by keeping the device in desiccant and doing the service on the board we got the device working again**
+{{< before-after before="/img/uploads/2024/05/image-31.webp" after="/img/uploads/2024/05/image-30.webp" before_caption="The device was received in the condition in which it was fallen into water and showing battery error" after_caption="After removing the water from the device by keeping the device in desiccant and doing the service on the board we got the device working again" >}}

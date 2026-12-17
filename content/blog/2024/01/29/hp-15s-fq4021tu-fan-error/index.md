@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/01/image-58.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/01/image-58.webp)
-
-**The device was received in a condition in which the customer was facing the fan error issue**
-
-![](/img/uploads/2024/01/image-59.webp)
-
-**We did the service on the device and got the error resolved and heating issues also reduces**
+{{< before-after before="/img/uploads/2024/01/image-58.webp" after="/img/uploads/2024/01/image-59.webp" before_caption="The device was received in a condition in which the customer was facing the fan error issue" after_caption="We did the service on the device and got the error resolved and heating issues also reduces" >}}

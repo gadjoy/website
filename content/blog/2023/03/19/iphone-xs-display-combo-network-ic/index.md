@@ -16,14 +16,4 @@ summary: Before After
 banner: /img/uploads/2023/03/image-46.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/03/image-46.webp)
-
-**The device was given to us in Network and display issue**
-
-![](/img/uploads/2023/03/image-47.webp)
-
-**We had done chip level service for the Network issue and replaced the device display combo and made it function well**
+{{< before-after before="/img/uploads/2023/03/image-46.webp" after="/img/uploads/2023/03/image-47.webp" before_caption="The device was given to us in Network and display issue" after_caption="We had done chip level service for the Network issue and replaced the device display combo and made it function well" >}}

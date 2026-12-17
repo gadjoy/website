@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/12/image-8.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/12/image-8.webp)
-
-**The as received in a condition in which it was very slow and hanging**
-
-![](/img/uploads/2024/12/image-9.webp)
-
-**After the service on the mother board and upgradation of the HDD -> SSD made the device work faster**
+{{< before-after before="/img/uploads/2024/12/image-8.webp" after="/img/uploads/2024/12/image-9.webp" before_caption="The as received in a condition in which it was very slow and hanging" after_caption="After the service on the mother board and upgradation of the HDD -> SSD made the device work faster" >}}

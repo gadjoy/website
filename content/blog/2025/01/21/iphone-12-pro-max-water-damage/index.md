@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2025/01/image-10.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2025/01/image-10.webp)
-
-**The device was received in dead and waster damage condition**
-
-![](/img/uploads/2025/01/image-11.webp)
-
-**After keeping the device in desiccant and a service on the mother board made the device functioning again**
+{{< before-after before="/img/uploads/2025/01/image-10.webp" after="/img/uploads/2025/01/image-11.webp" before_caption="The device was received in dead and waster damage condition" after_caption="After keeping the device in desiccant and a service on the mother board made the device functioning again" >}}

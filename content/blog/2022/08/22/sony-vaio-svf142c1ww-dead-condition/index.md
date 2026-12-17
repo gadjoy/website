@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/before-Sony-Vaio-svf142c1ww-–-Dead-condition.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/before-Sony-Vaio-svf142c1ww-–-Dead-condition.webp)
-
-Sony Vaio – svf142c1ww – Dead condition
-
-![](/img/uploads/2022/08/after-Sony-Vaio-svf142c1ww-–-Dead-condition.webp)
-
-Sony Vaio – svf142c1ww – Dead condition
+{{< before-after before="/img/uploads/2022/08/before-Sony-Vaio-svf142c1ww-–-Dead-condition.webp" after="/img/uploads/2022/08/after-Sony-Vaio-svf142c1ww-–-Dead-condition.webp" before_caption="Sony Vaio – svf142c1ww – Dead condition" after_caption="Sony Vaio – svf142c1ww – Dead condition" >}}

@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/05/image-52.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/05/image-52.webp)
-
-**The device was given to us in keyboard not working condition**
-
-![](/img/uploads/2024/05/image-53.webp)
-
-**After replacing the keyboard we got the device and also keyboard working again**
+{{< before-after before="/img/uploads/2024/05/image-52.webp" after="/img/uploads/2024/05/image-53.webp" before_caption="The device was given to us in keyboard not working condition" after_caption="After replacing the keyboard we got the device and also keyboard working again" >}}

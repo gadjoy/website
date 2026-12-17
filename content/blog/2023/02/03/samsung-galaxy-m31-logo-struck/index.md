@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/02/image-12.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/02/image-12.webp)
-
-The device was given to us logo stuck condition
-
-![](/img/uploads/2023/02/image-13.webp)
-
-We had replaced the Ram of the device and made it work
+{{< before-after before="/img/uploads/2023/02/image-12.webp" after="/img/uploads/2023/02/image-13.webp" before_caption="The device was given to us logo stuck condition" after_caption="We had replaced the Ram of the device and made it work" >}}

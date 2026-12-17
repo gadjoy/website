@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/Oppo-A50s-before.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/Oppo-A50s-before.webp)
-
-OPPO A50s – Display Combo Replacement
-
-![](/img/uploads/2022/08/Oppo-A50s-aftre.webp)
-
-OPPO A50s – Display Combo Replacement
+{{< before-after before="/img/uploads/2022/08/Oppo-A50s-before.webp" after="/img/uploads/2022/08/Oppo-A50s-aftre.webp" before_caption="OPPO A50s – Display Combo Replacement" after_caption="OPPO A50s – Display Combo Replacement" >}}

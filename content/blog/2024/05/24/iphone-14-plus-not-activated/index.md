@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/05/image-45.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/05/image-45.webp)
-
-**The device was received in the condition in which, it was not activated**
-
-![](/img/uploads/2024/05/image-47.webp)
-
-**After doing the software service we activated the device made it to work as earlier**
+{{< before-after before="/img/uploads/2024/05/image-45.webp" after="/img/uploads/2024/05/image-47.webp" before_caption="The device was received in the condition in which, it was not activated" after_caption="After doing the software service we activated the device made it to work as earlier" >}}

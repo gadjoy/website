@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/Before-Lenovo-IdeaPad-3-15IIL05-ADLX65CLGI2A-–-Not-Charging.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/Before-Lenovo-IdeaPad-3-15IIL05-ADLX65CLGI2A-–-Not-Charging.webp)
-
-Lenovo IdeaPad 3 15IIL05 – ADLX65CLGI2A – Not Charging
-
-![](/img/uploads/2022/08/after-Lenovo-IdeaPad-3-15IIL05-ADLX65CLGI2A-–-Not-Charging.webp)
-
-Lenovo IdeaPad 3 15IIL05 – ADLX65CLGI2A – Not Charging
+{{< before-after before="/img/uploads/2022/08/Before-Lenovo-IdeaPad-3-15IIL05-ADLX65CLGI2A-–-Not-Charging.webp" after="/img/uploads/2022/08/after-Lenovo-IdeaPad-3-15IIL05-ADLX65CLGI2A-–-Not-Charging.webp" before_caption="Lenovo IdeaPad 3 15IIL05 – ADLX65CLGI2A – Not Charging" after_caption="Lenovo IdeaPad 3 15IIL05 – ADLX65CLGI2A – Not Charging" >}}

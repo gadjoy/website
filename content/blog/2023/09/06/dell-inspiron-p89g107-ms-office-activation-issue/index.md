@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/09/image-10.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/09/image-10.webp)
-
-**The device was given to us with MS Office Activation Issue**
-
-![](/img/uploads/2023/09/image-11.webp)
-
-**We has done the software service to activate the office**
+{{< before-after before="/img/uploads/2023/09/image-10.webp" after="/img/uploads/2023/09/image-11.webp" before_caption="The device was given to us with MS Office Activation Issue" after_caption="We has done the software service to activate the office" >}}

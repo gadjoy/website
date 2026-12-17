@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/10/image-33.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/10/image-33.webp)
-
-**The device was given to us with broken hinges condition**
-
-![](/img/uploads/2023/10/image-34.webp)
-
-**We did the hinges repair and made the device better to use**
+{{< before-after before="/img/uploads/2023/10/image-33.webp" after="/img/uploads/2023/10/image-34.webp" before_caption="The device was given to us with broken hinges condition" after_caption="We did the hinges repair and made the device better to use" >}}

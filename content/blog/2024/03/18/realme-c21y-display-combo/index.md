@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/03/image-31.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/03/image-31.webp)
-
-**The device was received in display broken at the corner**
-
-![](/img/uploads/2024/03/image-32.webp)
-
-**After assessing the state of the device’s display, we proceeded to replace it. Following the display replacement, the device exhibited improved functionality.**
+{{< before-after before="/img/uploads/2024/03/image-31.webp" after="/img/uploads/2024/03/image-32.webp" before_caption="The device was received in display broken at the corner" after_caption="After assessing the state of the device’s display, we proceeded to replace it. Following the display replacement, the device exhibited improved functionality." >}}

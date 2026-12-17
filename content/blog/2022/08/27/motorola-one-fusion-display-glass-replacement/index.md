@@ -13,14 +13,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-74.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-74.webp)
-
-Motorola One Fusion + – Display Glass Replacement
-
-![](/img/uploads/2022/08/image-76.webp)
-
-Motorola One Fusion + – Display Glass Replacement
+{{< before-after before="/img/uploads/2022/08/image-74.webp" after="/img/uploads/2022/08/image-76.webp" before_caption="Motorola One Fusion + – Display Glass Replacement" after_caption="Motorola One Fusion + – Display Glass Replacement" >}}

@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-82.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-82.webp)
-
-HP RTL872BE – Dead Condition
-
-![](/img/uploads/2022/08/image-83.webp)
-
-HP RTL872BE – Dead Condition
+{{< before-after before="/img/uploads/2022/08/image-82.webp" after="/img/uploads/2022/08/image-83.webp" before_caption="HP RTL872BE – Dead Condition" after_caption="HP RTL872BE – Dead Condition" >}}

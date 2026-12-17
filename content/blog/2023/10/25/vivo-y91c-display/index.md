@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/10/4685-Before-577x1024.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/10/4685-Before-577x1024.webp)
-
-The device was given to us broken display
-
-![](/img/uploads/2023/10/4685-After-1-530x1024.webp)
-
-We replaced the display como of the device and got it functioning well
+{{< before-after before="/img/uploads/2023/10/4685-Before-577x1024.webp" after="/img/uploads/2023/10/4685-After-1-530x1024.webp" before_caption="The device was given to us broken display" after_caption="We replaced the display como of the device and got it functioning well" >}}

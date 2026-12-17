@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2025/01/image-8.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2025/01/image-8.webp)
-
-**The device was received in dead condition**
-
-![](/img/uploads/2025/01/image-9.webp)
-
-**After checking the device, found that there was an issue on the power IC. So repairing that with the chip level service made the device working again**
+{{< before-after before="/img/uploads/2025/01/image-8.webp" after="/img/uploads/2025/01/image-9.webp" before_caption="The device was received in dead condition" after_caption="After checking the device, found that there was an issue on the power IC. So repairing that with the chip level service made the device working again" >}}

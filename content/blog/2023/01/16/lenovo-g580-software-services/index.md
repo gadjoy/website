@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-105.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-105.webp)
-
-The device given to us in windows was not activated and the basic software, office were not present
-
-![](/img/uploads/2023/01/image-106.webp)
-
-We had done the software services on the device
+{{< before-after before="/img/uploads/2023/01/image-105.webp" after="/img/uploads/2023/01/image-106.webp" before_caption="The device given to us in windows was not activated and the basic software, office were not present" after_caption="We had done the software services on the device" >}}

@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/11/image.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/11/image.webp)
-
-**The device was received in dead and battery was also bulged**
-
-![](/img/uploads/2024/11/image-1.webp)
-
-**After replacement of the device was battery and checked it’s charging cycles and discharging cycles**
+{{< before-after before="/img/uploads/2024/11/image.webp" after="/img/uploads/2024/11/image-1.webp" before_caption="The device was received in dead and battery was also bulged" after_caption="After replacement of the device was battery and checked it’s charging cycles and discharging cycles" >}}

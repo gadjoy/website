@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-10.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-10.webp)
-
-iPhone XS Max – Front Glass replacement
-
-![](/img/uploads/2022/08/image-11.webp)
-
-iPhone XS Max – Front Glass replacement
+{{< before-after before="/img/uploads/2022/08/image-10.webp" after="/img/uploads/2022/08/image-11.webp" before_caption="iPhone XS Max – Front Glass replacement" after_caption="iPhone XS Max – Front Glass replacement" >}}

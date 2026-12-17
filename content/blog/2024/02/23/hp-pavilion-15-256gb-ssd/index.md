@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/02/image-33.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/02/image-33.webp)
-
-**The device was received in slow condition**
-
-![](/img/uploads/2024/02/image-34.webp)
-
-**We got that the issue was with the HDD and upgraded it to SSD and made it fast**
+{{< before-after before="/img/uploads/2024/02/image-33.webp" after="/img/uploads/2024/02/image-34.webp" before_caption="The device was received in slow condition" after_caption="We got that the issue was with the HDD and upgraded it to SSD and made it fast" >}}

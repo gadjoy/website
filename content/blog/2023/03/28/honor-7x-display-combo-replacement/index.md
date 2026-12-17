@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/03/image-68.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/03/image-68.webp)
-
-**The device was given to us with display and battery issues**
-
-![](/img/uploads/2023/03/image-69.webp)
-
-**We replaced display and battery and made the device function well.**
+{{< before-after before="/img/uploads/2023/03/image-68.webp" after="/img/uploads/2023/03/image-69.webp" before_caption="The device was given to us with display and battery issues" after_caption="We replaced display and battery and made the device function well." >}}

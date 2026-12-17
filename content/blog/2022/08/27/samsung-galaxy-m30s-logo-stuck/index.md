@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-51.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-51.webp)
-
-Samsung Galaxy M30s – logo stuck
-
-![](/img/uploads/2022/08/image-53.webp)
-
-Samsung Galaxy M30s – logo stuck
+{{< before-after before="/img/uploads/2022/08/image-51.webp" after="/img/uploads/2022/08/image-53.webp" before_caption="Samsung Galaxy M30s – logo stuck" after_caption="Samsung Galaxy M30s – logo stuck" >}}

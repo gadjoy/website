@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-38.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-38.webp)
-
-Samsung M21 – Dead
-
-![](/img/uploads/2022/08/after-Samsung-M21-Display-Combo-Replacement.webp)
-
-Samsung M21 – Dead
+{{< before-after before="/img/uploads/2022/08/image-38.webp" after="/img/uploads/2022/08/after-Samsung-M21-Display-Combo-Replacement.webp" before_caption="Samsung M21 – Dead" after_caption="Samsung M21 – Dead" >}}

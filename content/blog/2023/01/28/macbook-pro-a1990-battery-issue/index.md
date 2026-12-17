@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-275.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-275.webp)
-
-The device was given to us with Battery Issue
-
-![](/img/uploads/2023/01/image-276.webp)
-
-We had done the  services and made the device functioning
+{{< before-after before="/img/uploads/2023/01/image-275.webp" after="/img/uploads/2023/01/image-276.webp" before_caption="The device was given to us with Battery Issue" after_caption="We had done the services and made the device functioning" >}}

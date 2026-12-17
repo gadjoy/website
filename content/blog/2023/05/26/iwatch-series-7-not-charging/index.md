@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2023/05/image-55.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/05/image-55.webp)
-
-**The iWatch was given to us in not charging condition**
-
-![](/img/uploads/2023/05/image-56.webp)
-
-**We had done the service on the device and made it work**
+{{< before-after before="/img/uploads/2023/05/image-55.webp" after="/img/uploads/2023/05/image-56.webp" before_caption="The iWatch was given to us in not charging condition" after_caption="We had done the service on the device and made it work" >}}

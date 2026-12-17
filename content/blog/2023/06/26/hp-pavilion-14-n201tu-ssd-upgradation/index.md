@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/06/image-56.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/06/image-56.webp)
-
-**The device was given to us in slow condition**
-
-![](/img/uploads/2023/06/image-57.webp)
-
-**We had replaced the HDD to SSD and made it fast**
+{{< before-after before="/img/uploads/2023/06/image-56.webp" after="/img/uploads/2023/06/image-57.webp" before_caption="The device was given to us in slow condition" after_caption="We had replaced the HDD to SSD and made it fast" >}}

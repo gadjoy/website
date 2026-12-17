@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/06/image-37.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/06/image-37.webp)
-
-**The device was received in logo stuck and sometimes restarting condition**
-
-![](/img/uploads/2024/06/image-38.webp)
-
-**We did the service on the device motherboard and got it active again**
+{{< before-after before="/img/uploads/2024/06/image-37.webp" after="/img/uploads/2024/06/image-38.webp" before_caption="The device was received in logo stuck and sometimes restarting condition" after_caption="We did the service on the device motherboard and got it active again" >}}

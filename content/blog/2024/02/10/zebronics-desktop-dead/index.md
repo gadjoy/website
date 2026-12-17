@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/02/image-11.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/02/image-11.webp)
-
-**The device was received in dead condition**
-
-![](/img/uploads/2024/02/image-12.webp)
-
-**We checked and got that the it was having issue with the SMPS power supply, so replaced the SMPS and got it working again**
+{{< before-after before="/img/uploads/2024/02/image-11.webp" after="/img/uploads/2024/02/image-12.webp" before_caption="The device was received in dead condition" after_caption="We checked and got that the it was having issue with the SMPS power supply, so replaced the SMPS and got it working again" >}}

@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/Amazon-Kindle-dead-condition-before.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/Amazon-Kindle-dead-condition-before.webp)
-
-Amazon Kindle dead condition
-
-![](/img/uploads/2022/08/Amazon-Kindle-After-dead-condition.webp)
-
-Amazon Kindle dead condition
+{{< before-after before="/img/uploads/2022/08/Amazon-Kindle-dead-condition-before.webp" after="/img/uploads/2022/08/Amazon-Kindle-After-dead-condition.webp" before_caption="Amazon Kindle dead condition" after_caption="Amazon Kindle dead condition" >}}

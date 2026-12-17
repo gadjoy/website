@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/07/image-65.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/07/image-65.webp)
-
-**The device was given to us with device is slow**
-
-![](/img/uploads/2023/07/image-66.webp)
-
-**We did OS installation service to made the device functioning well**
+{{< before-after before="/img/uploads/2023/07/image-65.webp" after="/img/uploads/2023/07/image-66.webp" before_caption="The device was given to us with device is slow" after_caption="We did OS installation service to made the device functioning well" >}}

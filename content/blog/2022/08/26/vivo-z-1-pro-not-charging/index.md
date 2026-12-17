@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/before-Vivo-z-1-pro-Not-charging.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/before-Vivo-z-1-pro-Not-charging.webp)
-
-Vivo z 1 pro – Not charging
-
-![](/img/uploads/2022/08/after-Vivo-z-1-pro-Not-charging.webp)
-
-Vivo z 1 pro – Not charging
+{{< before-after before="/img/uploads/2022/08/before-Vivo-z-1-pro-Not-charging.webp" after="/img/uploads/2022/08/after-Vivo-z-1-pro-Not-charging.webp" before_caption="Vivo z 1 pro – Not charging" after_caption="Vivo z 1 pro – Not charging" >}}

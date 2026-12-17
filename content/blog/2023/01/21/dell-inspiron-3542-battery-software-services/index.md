@@ -16,14 +16,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-190.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-190.webp)
-
-The device was given to us an error while booting the device and no battery back up
-
-![](/img/uploads/2023/01/image-191.webp)
-
-We replaced the battery of the device and also did the software services
+{{< before-after before="/img/uploads/2023/01/image-190.webp" after="/img/uploads/2023/01/image-191.webp" before_caption="The device was given to us an error while booting the device and no battery back up" after_caption="We replaced the battery of the device and also did the software services" >}}

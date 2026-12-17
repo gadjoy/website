@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/07/image-12.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/07/image-12.webp)
-
-The iWatch was given to us in display Glass broken condition
-
-![](/img/uploads/2022/07/image-13.webp)
-
-We had replaced the display glass and made it better
+{{< before-after before="/img/uploads/2022/07/image-12.webp" after="/img/uploads/2022/07/image-13.webp" before_caption="The iWatch was given to us in display Glass broken condition" after_caption="We had replaced the display glass and made it better" >}}

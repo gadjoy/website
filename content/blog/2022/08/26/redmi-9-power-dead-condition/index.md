@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/before-Redmi-9-Power-Dead-condition.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/before-Redmi-9-Power-Dead-condition.webp)
-
-Redmi 9 Power – Dead condition
-
-![](/img/uploads/2022/08/after-Redmi-9-Power-Dead-condition.webp)
-
-Redmi 9 Power – Dead condition
+{{< before-after before="/img/uploads/2022/08/before-Redmi-9-Power-Dead-condition.webp" after="/img/uploads/2022/08/after-Redmi-9-Power-Dead-condition.webp" before_caption="Redmi 9 Power – Dead condition" after_caption="Redmi 9 Power – Dead condition" >}}

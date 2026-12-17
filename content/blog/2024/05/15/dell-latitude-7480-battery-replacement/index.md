@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/05/image-38.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/05/image-38.webp)
-
-**The device was received in low battery health in which the device backup was less**
-
-![](/img/uploads/2024/05/image-39.webp)
-
-**After replacing the device battery we checked the battery charging and discharging cycles**
+{{< before-after before="/img/uploads/2024/05/image-38.webp" after="/img/uploads/2024/05/image-39.webp" before_caption="The device was received in low battery health in which the device backup was less" after_caption="After replacing the device battery we checked the battery charging and discharging cycles" >}}

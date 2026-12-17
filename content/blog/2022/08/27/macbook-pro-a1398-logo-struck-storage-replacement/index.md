@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-66.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-66.webp)
-
-MacBook Pro – A1398 – Logo Struck – Storage Replacement
-
-![](/img/uploads/2022/08/image-67.webp)
-
-MacBook Pro – A1398 – Logo Struck – Storage Replacement
+{{< before-after before="/img/uploads/2022/08/image-66.webp" after="/img/uploads/2022/08/image-67.webp" before_caption="MacBook Pro – A1398 – Logo Struck – Storage Replacement" after_caption="MacBook Pro – A1398 – Logo Struck – Storage Replacement" >}}

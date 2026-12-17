@@ -28,6 +28,7 @@ enforces that each `specs/NNN-*/` directory below is real, complete, and listed 
 | [018](018-before-after/) | Before/after measurement of phases 2–5 | shipped | 2026-10-31 | #45 | spec *(backfilled)* |
 | [019](019-hero-and-card-components/) | One hero partial, one card surface, one underline | shipped | 2026-11-07 | #47 | spec, plan, tasks |
 | [020](020-self-hosted-fonts/) | Self-hosted Sora and Inter; Roboto retired | shipped | 2026-11-14 | #55 | spec, plan, tasks |
+| [021](021-delight/) | Delight that never costs a fact | in-progress | — | — | spec, plan, tasks |
 
 ### Why backfilled specs carry `spec.md` but not `plan.md` / `tasks.md`
 
@@ -84,7 +85,6 @@ honest statement of what is specified but not guarded.
 |---|---|
 | Hero renders, no owl carousel | `003` SC-001 |
 | Floating buttons legible on dark sections | `003` SC-005 — *this is the #12 bug* |
-| `prefers-reduced-motion` disables animation | `003` SC-006, `005` SC-004 |
 | Tiles / timeline / reason cards present | `005` SC-003 |
 | Lightbox opens and closes by keyboard | `006` SC-004 |
 | Info cards and map render | `007` SC-008 |
@@ -103,6 +103,7 @@ honest statement of what is specified but not guarded.
 ### Closed
 | Item | Spec | Outcome |
 |---|---|---|
+| `prefers-reduced-motion` disables animation | `003` SC-006, `005` SC-004 | **Closed 2026-12-05** by `021` SC-008 (`e2e/test_delight.py::test_nothing_moves_when_motion_is_reduced`), which records every animation that *starts*, not only those still running. Its first run found a real defect the owed check would have caught in June: the stats band printed "0" in its markup and filled the real figures in by script only once scrolled into view, so screen readers, readers without scripts and reduced-motion readers who had not scrolled were told "0". |
 | No IMEI/serial/MAC visible in published photos | `006` FR-007 / SC-006 | **Closed 2026-08-06.** Was listed above as *"not checkable by parsing HTML — content-review task, not a test"*. That was wrong twice over. It *is* checkable by OCR, made cheap by keying a reviewed-images manifest on **content hash** so the build only OCRs new or changed files. And the scale was far larger than the two images originally reported: an OCR sweep of all 2,711 uploads flagged 241, of which **229 were real device screens** — serials, IMEI pairs and two MAC addresses, spanning 2021-12 to 2025-01. All 229 redacted (photos kept); enforced by `test_no_device_identifiers.py`. Two lessons generalise: "needs a human" deserves a second look before it becomes permanent, and a reported instance count is a lower bound, not a scope. |
 
 ## Conventions

@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-27.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-27.webp)
-
-Nokia 8 – Display Glass Replacement
-
-![](/img/uploads/2022/08/image-26.webp)
-
-Nokia 8 – Display Glass Replacement
+{{< before-after before="/img/uploads/2022/08/image-27.webp" after="/img/uploads/2022/08/image-26.webp" before_caption="Nokia 8 – Display Glass Replacement" after_caption="Nokia 8 – Display Glass Replacement" >}}

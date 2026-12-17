@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2025/01/image-6.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2025/01/image-6.webp)
-
-**The device was received in no display condition**
-
-![](/img/uploads/2025/01/image-7.webp)
-
-**After checking the device, we  got to know that the battery was not even taking the charge, so after replacement of the battery made the device working**
+{{< before-after before="/img/uploads/2025/01/image-6.webp" after="/img/uploads/2025/01/image-7.webp" before_caption="The device was received in no display condition" after_caption="After checking the device, we got to know that the battery was not even taking the charge, so after replacement of the battery made the device working" >}}

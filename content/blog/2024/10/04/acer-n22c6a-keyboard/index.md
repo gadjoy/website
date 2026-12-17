@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/10/image-4.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/10/image-4.webp)
-
-**The device was received in dead condition**
-
-![](/img/uploads/2024/10/image-5.webp)
-
-**After checking the thoroughly, we got that the device has keyboard issue, so after replacement of the keyboard we make device work well**
+{{< before-after before="/img/uploads/2024/10/image-4.webp" after="/img/uploads/2024/10/image-5.webp" before_caption="The device was received in dead condition" after_caption="After checking the thoroughly, we got that the device has keyboard issue, so after replacement of the keyboard we make device work well" >}}

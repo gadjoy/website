@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/before-Vivo-Y51-Display-Combo-Replacement.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/before-Vivo-Y51-Display-Combo-Replacement.webp)
-
-Vivo Y51 – Display Combo Replacement
-
-![](/img/uploads/2022/08/After-Vivo-Y51-Display-Combo-Replacement.webp)
-
-Vivo Y51 – Display Combo Replacement
+{{< before-after before="/img/uploads/2022/08/before-Vivo-Y51-Display-Combo-Replacement.webp" after="/img/uploads/2022/08/After-Vivo-Y51-Display-Combo-Replacement.webp" before_caption="Vivo Y51 – Display Combo Replacement" after_caption="Vivo Y51 – Display Combo Replacement" >}}

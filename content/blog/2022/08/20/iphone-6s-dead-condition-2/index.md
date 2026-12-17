@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/before-iPhone-6s-Dead-Condition.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/before-iPhone-6s-Dead-Condition.webp)
-
-**iPhone 6s – Dead Condition**
-
-![](/img/uploads/2022/08/after-iPhone-6s-Dead-Condition.webp)
-
-**iPhone 6s – Display combo replacement**
+{{< before-after before="/img/uploads/2022/08/before-iPhone-6s-Dead-Condition.webp" after="/img/uploads/2022/08/after-iPhone-6s-Dead-Condition.webp" before_caption="iPhone 6s – Dead Condition" after_caption="iPhone 6s – Display combo replacement" >}}

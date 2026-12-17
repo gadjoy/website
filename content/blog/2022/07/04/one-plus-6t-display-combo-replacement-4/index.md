@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/07/image-4.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/07/image-4.webp)
-
-The device as given to us display cracked and it was only vibrating
-
-![](/img/uploads/2022/07/image-5.webp)
-
-We had replaced the **Display combo** and made is working
+{{< before-after before="/img/uploads/2022/07/image-4.webp" after="/img/uploads/2022/07/image-5.webp" before_caption="The device as given to us display cracked and it was only vibrating" after_caption="We had replaced the Display combo and made is working" >}}

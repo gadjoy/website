@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/04/image-32.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/04/image-32.webp)
-
-**The device was given us with hardware issues**
-
-![](/img/uploads/2023/04/image-33.webp)
-
-**We did hardware service and made the device functioning**
+{{< before-after before="/img/uploads/2023/04/image-32.webp" after="/img/uploads/2023/04/image-33.webp" before_caption="The device was given us with hardware issues" after_caption="We did hardware service and made the device functioning" >}}

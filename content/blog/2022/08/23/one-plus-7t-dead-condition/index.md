@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/before-One-Plus-7T-Display-Combo-Replacement.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/before-One-Plus-7T-Display-Combo-Replacement.webp)
-
-One Plus 7T – Dead Condition
-
-![](/img/uploads/2022/08/after-One-Plus-7T-Display-Combo-Replacement-1.webp)
-
-One Plus 7T – Dead Condition
+{{< before-after before="/img/uploads/2022/08/before-One-Plus-7T-Display-Combo-Replacement.webp" after="/img/uploads/2022/08/after-One-Plus-7T-Display-Combo-Replacement-1.webp" before_caption="One Plus 7T – Dead Condition" after_caption="One Plus 7T – Dead Condition" >}}

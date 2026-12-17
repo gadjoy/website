@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-63.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-63.webp)
-
-One Plus 6 – Dead Condition
-
-![](/img/uploads/2022/08/image-64.webp)
-
-One Plus 6 – Dead Condition
+{{< before-after before="/img/uploads/2022/08/image-63.webp" after="/img/uploads/2022/08/image-64.webp" before_caption="One Plus 6 – Dead Condition" after_caption="One Plus 6 – Dead Condition" >}}

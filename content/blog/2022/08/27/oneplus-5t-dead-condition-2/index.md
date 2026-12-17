@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-71.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-71.webp)
-
-OnePlus 5T – Dead Condition
-
-![](/img/uploads/2022/08/image-70.webp)
-
-OnePlus 5T – Dead Condition
+{{< before-after before="/img/uploads/2022/08/image-71.webp" after="/img/uploads/2022/08/image-70.webp" before_caption="OnePlus 5T – Dead Condition" after_caption="OnePlus 5T – Dead Condition" >}}

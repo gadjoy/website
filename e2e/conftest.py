@@ -33,6 +33,8 @@ PAGES = {
     "we-build": "/services/we-build/",
     "blog": "/blog/",
     "post": "/2021/12/17/redmi-4-dead-condition/",
+    # A repair whose before/after pair is read from the WordPress source (spec 021, B1).
+    "repair": "/2024/03/26/realme-9-pro-5g-display-combo/",
 }
 
 # Pages whose length is editorial and grows. A full-page baseline of these

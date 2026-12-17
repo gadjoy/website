@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/before-Vivo-Y95-–-Dead-Condition-2.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/before-Vivo-Y95-–-Dead-Condition-2.webp)
-
-Vivo Y95 – Display combo replacement
-
-![](/img/uploads/2022/08/after-Vivo-Y95-–-Dead-Condition.webp)
-
-Vivo Y95 – Display combo replacement
+{{< before-after before="/img/uploads/2022/08/before-Vivo-Y95-–-Dead-Condition-2.webp" after="/img/uploads/2022/08/after-Vivo-Y95-–-Dead-Condition.webp" before_caption="Vivo Y95 – Display combo replacement" after_caption="Vivo Y95 – Display combo replacement" >}}

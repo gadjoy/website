@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/01/image-34.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/01/image-34.webp)
-
-The device was given to us in display combo broken condition
-
-![](/img/uploads/2023/01/image-35.webp)
-
-We had replaced the hole display combo of the device and got it working
+{{< before-after before="/img/uploads/2023/01/image-34.webp" after="/img/uploads/2023/01/image-35.webp" before_caption="The device was given to us in display combo broken condition" after_caption="We had replaced the hole display combo of the device and got it working" >}}

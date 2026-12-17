@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/03/image-20.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/03/image-20.webp)
-
-**The device was received in “Fan error” condition**
-
-![](/img/uploads/2024/03/image-21.webp)
-
-**We had to replace the fan of the device to make it working**
+{{< before-after before="/img/uploads/2024/03/image-20.webp" after="/img/uploads/2024/03/image-21.webp" before_caption="The device was received in “Fan error” condition" after_caption="We had to replace the fan of the device to make it working" >}}

@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/10/image-18.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/10/image-18.webp)
-
-**The device was given to us with water damage**
-
-![](/img/uploads/2023/10/image-19.webp)
-
-**We did chip level service and made the device work well**
+{{< before-after before="/img/uploads/2023/10/image-18.webp" after="/img/uploads/2023/10/image-19.webp" before_caption="The device was given to us with water damage" after_caption="We did chip level service and made the device work well" >}}

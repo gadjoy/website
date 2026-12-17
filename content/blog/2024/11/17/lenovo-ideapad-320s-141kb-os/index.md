@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/11/image-22.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/11/image-22.webp)
-
-**The device was given to us in very slow and disk utility was 100% filled**
-
-![](/img/uploads/2024/11/image-23.webp)
-
-**After windows reinstallation the disk utility was reduced to normal and slowness is cleared**
+{{< before-after before="/img/uploads/2024/11/image-22.webp" after="/img/uploads/2024/11/image-23.webp" before_caption="The device was given to us in very slow and disk utility was 100% filled" after_caption="After windows reinstallation the disk utility was reduced to normal and slowness is cleared" >}}

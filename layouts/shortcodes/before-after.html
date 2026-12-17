@@ -1,0 +1,25 @@
+{{/* Before and after, as the shop recorded them (spec 021, B1).
+
+     Written by migration/scripts/before_after.py only where the WordPress
+     source records the pair: left column under "Before", right under "After".
+     Never placed by hand from the order of photos (rule D-1).
+
+     The markup is the complete version: two labelled figures, side by side, both
+     captions. The drag-to-compare stage is laid on top by a script (rule D-3);
+     with scripts off, or before it runs, nothing is missing. */}}
+{{- $b := .Get "before" -}}
+{{- $a := .Get "after" -}}
+{{- $bc := .Get "before_caption" -}}
+{{- $ac := .Get "after_caption" -}}
+{{- $bi := imageConfig (printf "static%s" $b) -}}
+{{- $ai := imageConfig (printf "static%s" $a) -}}
+<div class="gj-ba" data-ba>
+  <figure class="gj-ba-side gj-ba-before">
+    <img src="{{ $b }}" width="{{ $bi.Width }}" height="{{ $bi.Height }}" alt="Before" loading="lazy" decoding="async">
+    <figcaption><span class="gj-ba-tag">Before</span>{{ with $bc }} {{ . }}{{ end }}</figcaption>
+  </figure>
+  <figure class="gj-ba-side gj-ba-after">
+    <img src="{{ $a }}" width="{{ $ai.Width }}" height="{{ $ai.Height }}" alt="After" loading="lazy" decoding="async">
+    <figcaption><span class="gj-ba-tag">After</span>{{ with $ac }} {{ . }}{{ end }}</figcaption>
+  </figure>
+</div>

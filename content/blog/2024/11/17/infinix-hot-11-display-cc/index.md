@@ -16,14 +16,4 @@ summary: Before After
 banner: /img/uploads/2024/11/image-30.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/11/image-30.webp)
-
-**The device was received in dead condition**
-
-![](/img/uploads/2024/11/image-31.webp)
-
-**After the check on the mother board of the device, we got to know that the device had issue with the CC and Display**
+{{< before-after before="/img/uploads/2024/11/image-30.webp" after="/img/uploads/2024/11/image-31.webp" before_caption="The device was received in dead condition" after_caption="After the check on the mother board of the device, we got to know that the device had issue with the CC and Display" >}}

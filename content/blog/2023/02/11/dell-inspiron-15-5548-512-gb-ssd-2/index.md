@@ -16,14 +16,4 @@ summary: Before After
 banner: /img/uploads/2023/02/image-33.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/02/image-33.webp)
-
-The device was given to us with the requirement of 512 GB SSD
-
-![](/img/uploads/2023/02/image-34.webp)
-
-We upgraded the SSD and checked the working of it.
+{{< before-after before="/img/uploads/2023/02/image-33.webp" after="/img/uploads/2023/02/image-34.webp" before_caption="The device was given to us with the requirement of 512 GB SSD" after_caption="We upgraded the SSD and checked the working of it." >}}

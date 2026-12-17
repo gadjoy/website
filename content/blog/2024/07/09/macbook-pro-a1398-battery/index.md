@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/07/image.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/07/image.webp)
-
-**The device was received in less battery backup**
-
-![](/img/uploads/2024/07/image-1.webp)
-
-**After checking the device, we got to know that device has issue with battery. So replacement of that resolved the issue**
+{{< before-after before="/img/uploads/2024/07/image.webp" after="/img/uploads/2024/07/image-1.webp" before_caption="The device was received in less battery backup" after_caption="After checking the device, we got to know that device has issue with battery. So replacement of that resolved the issue" >}}

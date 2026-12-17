@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/08/image-14.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/08/image-14.webp)
-
-**The device had a problem with its charging logo that kept restarting**
-
-![](/img/uploads/2023/08/image-15.webp)
-
-**We resolved the charging port issue and ensured the device worked properly.**
+{{< before-after before="/img/uploads/2023/08/image-14.webp" after="/img/uploads/2023/08/image-15.webp" before_caption="The device had a problem with its charging logo that kept restarting" after_caption="We resolved the charging port issue and ensured the device worked properly." >}}

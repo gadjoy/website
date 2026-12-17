@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2023/02/image-6.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2023/02/image-6.webp)
-
-The device wad given to us in “Automatic Repair” blue screen
-
-![](/img/uploads/2023/02/image-7.webp)
-
-We had done the software services on the device and made it usable
+{{< before-after before="/img/uploads/2023/02/image-6.webp" after="/img/uploads/2023/02/image-7.webp" before_caption="The device wad given to us in “Automatic Repair” blue screen" after_caption="We had done the software services on the device and made it usable" >}}

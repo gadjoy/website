@@ -13,14 +13,4 @@ summary: Before After
 banner: /img/uploads/2022/08/Lenovo-Ideapad-303S-15KB-SSD-Replacement-Software-Services-before.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/Lenovo-Ideapad-303S-15KB-SSD-Replacement-Software-Services-before.webp)
-
-Lenovo Idea pad 303S-15KB – Software Services
-
-![](/img/uploads/2022/08/Lenovo-Ideapad-303S-15KB-SSD-Replacement-Software-Services-after.webp)
-
-Lenovo Idea pad 303S-15KB – Software Services
+{{< before-after before="/img/uploads/2022/08/Lenovo-Ideapad-303S-15KB-SSD-Replacement-Software-Services-before.webp" after="/img/uploads/2022/08/Lenovo-Ideapad-303S-15KB-SSD-Replacement-Software-Services-after.webp" before_caption="Lenovo Idea pad 303S-15KB – Software Services" after_caption="Lenovo Idea pad 303S-15KB – Software Services" >}}

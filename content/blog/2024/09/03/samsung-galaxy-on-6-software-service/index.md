@@ -15,14 +15,4 @@ summary: Before After
 banner: /img/uploads/2024/09/image-19.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2024/09/image-19.webp)
-
-**The device was received in reset and customer was not knowing the password to login**
-
-![](/img/uploads/2024/09/image-20.webp)
-
-**After a software service with legal process we cracked the device and made it to work again as a new device**
+{{< before-after before="/img/uploads/2024/09/image-19.webp" after="/img/uploads/2024/09/image-20.webp" before_caption="The device was received in reset and customer was not knowing the password to login" after_caption="After a software service with legal process we cracked the device and made it to work again as a new device" >}}

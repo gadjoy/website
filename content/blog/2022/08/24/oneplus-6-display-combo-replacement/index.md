@@ -14,14 +14,4 @@ summary: Before After
 banner: /img/uploads/2022/08/image-24.webp
 ---
 
-## Before
-
-## After
-
-![](/img/uploads/2022/08/image-24.webp)
-
-OnePlus 6 – Display Combo Replacement
-
-![](/img/uploads/2022/08/image-25.webp)
-
-OnePlus 6 – Display Combo Replacement
+{{< before-after before="/img/uploads/2022/08/image-24.webp" after="/img/uploads/2022/08/image-25.webp" before_caption="OnePlus 6 – Display Combo Replacement" after_caption="OnePlus 6 – Display Combo Replacement" >}}
