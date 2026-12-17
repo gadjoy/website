@@ -54,7 +54,7 @@ quotes).
 | SC-001 | `/services/we-repair/` and `/services/we-build/` both return 200 | ✅ `scripts/smoke.sh` |
 | SC-002 | Both render the project services layout, not the theme fallback | ✅ `test_page_uses_its_project_layout` (table-driven over contact/services/gallery); mutation-tested |
 | SC-003 | Tiles, timeline and reason cards all present on both pages | **OWED** |
-| SC-004 | Scroll-reveal disabled under reduced-motion | **OWED** |
+| SC-004 | Scroll-reveal disabled under reduced-motion | ✅ `e2e/test_delight.py::test_nothing_moves_when_motion_is_reduced` (spec 021, 2026-12-05) |
 | SC-005 | All links/assets on both pages resolve | ✅ `test_internal_refs_resolve` |
 
 ## Out of Scope
