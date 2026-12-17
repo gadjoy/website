@@ -616,6 +616,7 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible,
 .gj-cats-title { -webkit-tap-highlight-color: transparent; }  /* no grey flash over the whole bar */
 .gj-cats-list[hidden] { display: none; }
 .gj-cats-toggle::before { content: ""; position: absolute; inset: 0; }
+.gj-cats-toggle:active::before { background: rgba(0, 0, 0, .05); }  /* press feedback over the whole bar */
 .gj-cats-toggle::after { content: "+"; margin-left: 8px; font-weight: 400; }
 .gj-cats-toggle[aria-expanded="true"]::after { content: "\2212"; }
 .gj-cats .gj-cats-n { color: var(--fg-muted); font-weight: 400; }

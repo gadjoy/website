@@ -34,7 +34,8 @@
   var w = document.currentScript.parentNode;
   var h = w.querySelector('.gj-cats-title'), list = w.querySelector('.gj-cats-list');
   if (!h || !list) return;
-  if (!list.id) list.id = 'gj-cats-list-' + Math.random().toString(36).slice(2, 8);
+  window.gjCatsN = (window.gjCatsN || 0) + 1;
+  if (!list.id) list.id = 'gj-cats-list-' + window.gjCatsN;
   var b = document.createElement('button');
   b.type = 'button'; b.className = 'gj-cats-toggle';
   b.setAttribute('aria-controls', list.id);

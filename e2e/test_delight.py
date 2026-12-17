@@ -88,10 +88,15 @@ def test_categories_fold_on_a_phone(phone, page, site_url):
     assert phone.locator(".gj-cats-list").is_hidden()
     # The whole heading bar is the target, not only the words (review round 2):
     # tap near its right-hand end.
+    # Tapped at 60% across: well past the words, and clear of the floating
+    # WhatsApp/Call buttons that sit in the right-hand column.
     heading_bar = phone.locator(".gj-cats > .panel-heading")
     heading_bar.scroll_into_view_if_needed()
     bar = heading_bar.bounding_box()
-    phone.touchscreen.tap(bar["x"] + bar["width"] - 6, bar["y"] + bar["height"] / 2)
+    words = phone.locator("h3.gj-cats-title").bounding_box()
+    x = bar["x"] + bar["width"] * 0.6
+    assert x > words["x"] + words["width"], "the tap point is on the words, not the rest of the bar"
+    phone.touchscreen.tap(x, bar["y"] + bar["height"] / 2)
     assert toggle.get_attribute("aria-expanded") == "true", "tapping the heading bar did not open it"
     assert phone.locator(".gj-cats-list").is_visible()
 
@@ -224,21 +229,25 @@ def test_a_number_on_screen_at_load_never_snaps_to_zero(browser, site_url):
 
 
 def test_a_number_below_the_fold_counts_up_and_ends_on_the_markup_figure(browser, site_url):
-    """FR-008, from review round 2: the count-up still has to work where it
-    applies, a band scrolled into view with motion allowed, and its last frame
-    must be the exact string the screen-reader copy holds."""
-    ctx = browser.new_context(viewport={"width": 1440, "height": 700})
+    """FR-008. A viewport only 400 px tall, so the band is below the fold by
+    construction. Scrolled into view with motion allowed, every figure must be
+    seen mid-count and must end on the exact markup string."""
+    ctx = browser.new_context(viewport={"width": 1440, "height": 400})
     pg = ctx.new_page()
     try:
         pg.goto(site_url + "/", wait_until="load")
-        # The observer's first callback runs after load on its own schedule;
-        # wait for the armed state rather than reading at once (it raced on CI).
         pg.wait_for_function("""() => [...document.querySelectorAll('.num[data-count] .num-v')]
-            .every(v => v.dataset.armed === '1' && v.textContent.trim().startsWith('0'))""", timeout=10000)
+            .every(v => v.dataset.armed === '1')""", timeout=10000)
+        pg.evaluate("""() => { window.__counts = new Set();
+            (function tick() { document.querySelectorAll('.num[data-count] .num-v').forEach(v => window.__counts.add(v.textContent));
+              requestAnimationFrame(tick); })(); }""")
         pg.locator(".gadjoy-stats").scroll_into_view_if_needed()
         pg.wait_for_function("""() => [...document.querySelectorAll('.num[data-count]')].every(n =>
             n.querySelector('.num-v').textContent === n.querySelector('.sr-only').textContent)""", timeout=10000)
-        sr = pg.evaluate("[...document.querySelectorAll('.num[data-count] .sr-only')].map(e => e.textContent.trim())")
-        assert all(s and not s.startswith("0") for s in sr), f"screen-reader figures: {sr}"
+        final = pg.evaluate("[...document.querySelectorAll('.num[data-count] .num-v')].map(v => v.textContent)")
+        assert final == pg.evaluate("[...document.querySelectorAll('.num[data-count] .sr-only')].map(e => e.textContent)")
+        assert all(f and not f.startswith("0") for f in final), f"figures ended on {final}"
+        seen = pg.evaluate("[...window.__counts]")
+        assert len(set(seen) - set(final)) >= 3, f"no count-up was seen; values: {sorted(seen)[:12]}"
     finally:
         ctx.close()
