@@ -53,54 +53,6 @@
       '<a class="call" href="tel:{{ replace .Site.Params.phone " " "" }}" aria-label="Call Gadjoy"><i class="fas fa-phone"></i></a>';
     document.body.appendChild(fab);
 
-    /* Count-up for the stats band (spec 021). The markup carries each final
-       figure; only the visible digits (.num-v) animate. A number already on
-       screen when the page loads is left alone, so nothing a reader has seen
-       snaps back to 0. Off entirely under reduced motion or without
-       IntersectionObserver. */
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var nums = (reduce || !('IntersectionObserver' in window)) ? [] :
-      [].slice.call(document.querySelectorAll('.num[data-count] .num-v'));
-    function fmt(n){ return n.toLocaleString('en-IN'); }
-    function run(v){
-      var el = v.parentNode;
-      var target = parseInt(el.getAttribute('data-count'), 10) || 0;
-      var suffix = el.getAttribute('data-suffix') || '';
-      var start = null, dur = 1400;
-      function step(ts){
-        if (!start) start = ts;
-        var p = Math.min((ts - start) / dur, 1);
-        var eased = 1 - Math.pow(1 - p, 3);
-        /* The last frame is the markup's own string, so the digits a reader
-           sees end exactly where the screen-reader copy says. */
-        v.textContent = p < 1 ? fmt(Math.round(target * eased)) + suffix : v.dataset.final;
-        if (p < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    }
-    /* Decided once the page has laid out (images and fonts in), from real
-       geometry: only a figure WHOLLY below the visible area is reset to 0, so
-       a reader never sees a figure snap back. It counts up from its first
-       visible pixel, so a 0 is never left sitting on screen. */
-    function armBelowTheFold() {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { io.unobserve(e.target); run(e.target); }
-        });
-      });
-      nums.forEach(function (v) {
-        if (v.getBoundingClientRect().top < window.innerHeight) return;   /* seen, or could be */
-        v.dataset.armed = '1';
-        v.dataset.final = v.textContent;
-        v.textContent = '0' + (v.parentNode.getAttribute('data-suffix') || '');
-        io.observe(v);
-      });
-    }
-    if (nums.length) {
-      if (document.readyState === 'complete') armBelowTheFold();
-      else window.addEventListener('load', armBelowTheFold);
-    }
-
     /* Long homepage reviews: clamp, and open in place (spec 021, FR-002).
        Only a review that actually overflows gets a working button, so it is
        measured again once the web fonts have arrived and whenever the width
@@ -119,7 +71,10 @@
           measure(r);
           /* If the text now fits (the width changed while it was open), the
              button goes; keyboard focus goes to the review, not to the page top. */
-          if (b.hidden) { p.tabIndex = -1; p.focus(); }
+          if (b.hidden) {
+            p.tabIndex = -1; p.focus({ preventScroll: true });
+            p.addEventListener('blur', function () { p.removeAttribute('tabindex'); }, { once: true });
+          }
         } else p.classList.remove('g-clamp');
       });
       p.parentNode.insertBefore(b, p.nextSibling);
@@ -140,7 +95,9 @@
     /* fonts.ready can resolve before the review face has even been requested,
        so the face itself is asked for. */
     if (document.fonts && document.fonts.load) {
-      Promise.all([document.fonts.load('400 1em Inter'), document.fonts.ready])
+      /* The review text's own computed font, not a name written here. */
+      var face = reviews.length ? getComputedStyle(reviews[0].p).font : '1em Inter';
+      Promise.all([document.fonts.load(face), document.fonts.ready])
         .then(function () { measureReviews('fonts'); }, function () { measureReviews('fonts'); });
     } else measureReviews('fonts');
     /* Width only: phones fire resize when the address bar shows or hides. */

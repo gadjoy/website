@@ -21,4 +21,9 @@
       except one survivor stated plainly: removing the after-fonts re-measure of reviews fails
       no test, because with today's four archived reviews no line count crosses the clamp in
       either typeface. The re-measure is kept as defence, unproven
+- [x] T-7b Review rounds 2–4 (delta reviews of the fix commits) fixed. Round 4 still found count-up
+      timing defects, so the count-up was removed rather than patched a fifth time; its guard is
+      `test_the_figures_never_change_on_screen`, seen red with a 0 put back in the markup.
+      Declined with reasons on the PR: vendoring Bootstrap (its own change); a focus ring the
+      width of the categories bar (the ring marks the control; the wider target is for thumbs)
 - [ ] T-8 Owner looks on a phone; yes/no recorded on the PR
