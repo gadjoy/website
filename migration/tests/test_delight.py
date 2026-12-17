@@ -95,3 +95,31 @@ def test_categories_widget_lists_every_term(built_site):
     if terms:
         listed = {h.rstrip("/").rsplit("/", 1)[-1] for h in hrefs}
         assert set(terms) <= listed, f"categories missing from the widget: {sorted(set(terms) - listed)}"
+
+
+# Rule D-5: delight pays its weight. Ceilings measured on 2026-12-17 with B1 in
+# place (custom.css 33,357 B; before-after.js 3,895 B; homepage inline script
+# 6,087 B) plus about 8% headroom. Raising one is a decision written in the PR
+# that does it, not a number nudged until the build is green.
+WEIGHT_CEILINGS = {
+    "static/css/custom.css": 36_000,
+    "static/js/before-after.js": 5_000,
+}
+INLINE_SCRIPT_CEILING = 8_000
+
+
+def test_delight_pays_its_weight(built_site):
+    """FR-012 / SC-012."""
+    for rel, ceiling in WEIGHT_CEILINGS.items():
+        size = (REPO_ROOT / rel).stat().st_size
+        assert size <= ceiling, f"{rel} is {size:,} bytes, over its {ceiling:,} ceiling"
+    for page in ("index.html", "2024/03/26/realme-9-pro-5g-display-combo/index.html", "contact/index.html"):
+        html = (built_site / page).read_text(encoding="utf-8")
+        inline = sum(len(s) for s in re.findall(r"<script>(.*?)</script>", html, re.S))
+        assert inline <= INLINE_SCRIPT_CEILING, f"{page}: {inline:,} bytes of inline script, over {INLINE_SCRIPT_CEILING:,}"
+
+
+def test_the_slider_script_loads_only_where_there_is_a_pair(built_site):
+    """FR-012: the other pages pay nothing for B1."""
+    assert "before-after.js" not in (built_site / "index.html").read_text(encoding="utf-8")
+    assert "before-after.js" in (built_site / "2024/03/26/realme-9-pro-5g-display-combo/index.html").read_text(encoding="utf-8")

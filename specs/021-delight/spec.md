@@ -53,7 +53,7 @@ chosen from here.
 | Buttons | Hover lift for a mouse; no pressed state of the site's own | D1 — this change |
 | Keyboard focus | The theme's default; not asserted anywhere | D3 — this change |
 | Motion preference | Honoured in CSS; the two checks owed since `003`/`005` | D-2 check — this change |
-| Repair posts | Empty "Before"/"After" headings over two photos | B1 — next change |
+| Repair posts | Empty "Before"/"After" headings over two photos | B1 — `feat/before-after-reveal` |
 | Contact hours | Two sources disagree (contact page vs `hugo.yaml`) | A1 — owner to answer |
 | "Usually within the hour" | A template literal with no source | A2 — owner to answer |
 | Footer template credit | Kept; licence not read | A6 — owner to answer |
@@ -109,6 +109,36 @@ chosen from here.
   than a moving one that is sometimes false (D-1); it can return as its own item with a
   design that does not touch the figure's text.
 
+### B1 · Drag to see the repair
+
+Measured from the WordPress dump (`database.sql` inside the committed `.wpress`
+backup) on 2026-12-05: 851 published posts record the pairing as two consecutive
+Columns blocks, "Before | After" headings and then one image per column. 318 more
+use the 2021 layout (an image, then a "Before" paragraph or quote); they are out of
+scope here because the label sits after the photo and reading it is a separate rule
+to argue. Everything else records no pair.
+
+- **FR-009** — A post carries a before/after pair only where the WordPress source
+  records it in the column layout above. The left column is "Before" and the right
+  is "After". Nothing is placed from photo order or file names (D-1). Each pair is
+  listed in `migration/tests/data/before_after_pairs.json`, written by
+  `migration/scripts/before_after.py` from the dump.
+- **FR-010** — A post is marked only when its Markdown shows exactly the two images
+  WordPress recorded, followed by the recorded captions. Captions are compared with
+  WordPress's typographic substitutions undone (en dash, curly quotes, no-break space),
+  and with nothing else undone. A post that differs is left alone and reported,
+  never reconciled (CON-DATA-003). On 2026-12-05: 848 marked, 3 left alone
+  (`dell-p75f905-software-service`, caption in italics; `ipad-8th-gen-a2270-display-glass`
+  and `redmi-note-9-pro-max-logo-restart`, a caption where the second photo should be).
+- **FR-011** — The built page holds both photos and both captions, each labelled
+  Before/After, with no empty headings. With scripts on, the photos share one frame
+  with a handle: a native range control for the keyboard, pointer events for mouse and
+  touch. A single sweep plays the first time it scrolls into view, and never under
+  reduced motion (D-2, D-3, D-4).
+- **FR-012** — Delight pays its weight (D-5). `custom.css`, `before-after.js` and each
+  page's inline script stay under stated ceilings, and the slider script loads only on
+  a page that has a pair.
+
 ## Success Criteria
 
 | # | Criterion | Coverage |
@@ -121,6 +151,11 @@ chosen from here.
 | SC-006 | A pressed button moves down | ✅ `test_buttons_answer_a_press` |
 | SC-007 | Keyboard focus is visible | ✅ `test_keyboard_focus_is_visible` |
 | SC-008 | Nothing animates under reduced motion | ✅ `test_nothing_moves_when_motion_is_reduced` |
+| SC-009 | Pairs read from real dump rows; non-column layouts read as nothing | ✅ `test_reads_the_column_pair_as_recorded`, `test_reads_nothing_where_the_source_records_no_column_pair` |
+| SC-010 | Every pair on the site is one WordPress recorded, photos on disk | ✅ `test_every_pair_on_the_site_is_one_wordpress_recorded`, `test_both_photos_of_every_pair_exist` |
+| SC-011 | A differing photo or caption is left alone and reported | ✅ `test_a_different_photo_is_left_alone_and_reported`, `test_a_caption_that_differs_is_left_alone_and_reported` |
+| SC-012 | Complete without scripts; keyboard, drag, no sweep under reduce | ✅ `test_built_pair_is_complete_without_scripts`, `e2e/test_before_after.py` |
+| SC-013 | Under the weight ceilings; slider script only where needed | ✅ `test_delight_pays_its_weight`, `test_the_slider_script_loads_only_where_there_is_a_pair` |
 
 All OWED when written; tests precede code (CON-PROC-001, CON-PROC-005).
 
@@ -131,7 +166,5 @@ merges, and their yes or no is recorded on the PR.
 
 ## Out of scope for this change
 
-- B1 (drag to see the repair), which needs the pairing read from the WordPress source:
-  measured 2026-12-05, 851 published posts record it as a two-column block under
-  "Before | After" column headings. Its own change.
+- The 318 posts in the 2021 layout (B1 above).
 - A1, A2, A6: waiting on the owner. Group E (the look) unless asked.

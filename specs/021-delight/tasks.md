@@ -27,3 +27,17 @@
       Declined with reasons on the PR: vendoring Bootstrap (its own change); a focus ring the
       width of the categories bar (the ring marks the control; the wider target is for thumbs)
 - [ ] T-8 Owner looks on a phone; yes/no recorded on the PR
+
+## B1 — drag to see the repair
+
+- [x] T-9 Pairing measured in the dump: 851 column-layout posts, 318 in the 2021 layout, out of scope
+- [x] T-10 **Order, stated rather than back-dated:** `before_after.py` was drafted before its unit
+      tests (CON-PROC-005 broken for the tool). Remedy: each guard mutated afterwards and seen red —
+      columns swapped; the photo check removed; one post's pair swapped by hand; the sweep's
+      reduced-motion gate removed; the keyboard handler removed
+- [x] T-11 Content guards seen red before the rewrite (no manifest), green after
+- [x] T-12 848 posts rewritten; a line-by-line check found no text lost (the one flagged line was
+      WordPress's own "This image has an empty alt attribute" placeholder; its photo is kept)
+- [x] T-13 Weight ceilings (FR-012) set from measurement, seen red with a ceiling below today's size
+- [ ] T-14 Baselines: a `repair` page added at both widths; captured on CI and inspected
+- [ ] T-15 Owner looks on a phone; yes/no recorded on the PR
