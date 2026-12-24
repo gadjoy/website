@@ -39,13 +39,29 @@ def test_no_exemption_runs_longer_than_ninety_days_from_today():
         assert datetime.date.fromisoformat(e["date"]) <= horizon, f"{e['id']}: review-by date too far out"
 
 
-def test_no_project_code_uses_pillow_imagemath():
-    """The reason CVE-2026-137940 is exempt. If this fails, remove the exemption."""
+def _imagemath_is_unused():
+    """CVE-2026-137940 is reachable only through Pillow's ImageMath."""
     offenders = []
-    for path in list(REPO_ROOT.glob("tools/**/*.py")) + list(REPO_ROOT.glob("migration/**/*.py")) \
-            + list(REPO_ROOT.glob("e2e/**/*.py")) + list(REPO_ROOT.glob("scripts/**/*.py")):
-        if ".venv" in path.parts or path.name == "test_advisory_exemptions.py":
+    for path in REPO_ROOT.rglob("*.py"):
+        rel = path.relative_to(REPO_ROOT)
+        if rel.parts[0] in {".venv", ".venv-e2e", "themes", "node_modules"} or ".venv" in rel.parts \
+                or rel.parts[:2] == (".claude", "worktrees") or path.name == "test_advisory_exemptions.py":
             continue
         if re.search(r"\bImageMath\b", path.read_text(encoding="utf-8", errors="ignore")):
-            offenders.append(str(path.relative_to(REPO_ROOT)))
+            offenders.append(str(rel))
     assert not offenders, f"ImageMath is used, so CVE-2026-137940 is reachable: {offenders}"
+
+
+# Every exemption names the check that keeps its reason true. Adding a line to
+# security/advisory-exemptions.txt without adding its guard here fails below.
+GUARDS = {"CVE-2026-137940": _imagemath_is_unused}
+
+
+def test_every_exemption_has_a_guard():
+    ids = {e["id"] for e in _entries()}
+    assert ids == set(GUARDS), f"exemptions without a guard: {sorted(ids - set(GUARDS))}; stale guards: {sorted(set(GUARDS) - ids)}"
+
+
+def test_every_exemption_reason_still_holds():
+    for e in _entries():
+        GUARDS[e["id"]]()

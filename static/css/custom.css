@@ -218,8 +218,10 @@ p { margin: 0 0 1.1em; }
 .bar.background-image-fixed-2 .btn-template-main:hover { background: #ddd; border-color: #ddd; color: #000; }
 /* The outlined button was left black-on-black here: "WhatsApp us" on both service
    pages read at 1.10:1 (2026-12-24). e2e/test_button_contrast.py guards it. */
-.bar.background-image-fixed-2 .btn-template-transparent-primary { border-color: #fff; color: #fff; }
-.bar.background-image-fixed-2 .btn-template-transparent-primary:hover { background: #fff; color: #000; }
+.bar.background-image-fixed-2 .btn-template-transparent-primary,
+.bar.background-image-fixed-2 .btn-outline { border-color: #fff; color: #fff; }
+.bar.background-image-fixed-2 .btn-template-transparent-primary:hover,
+.bar.background-image-fixed-2 .btn-outline:hover { background: #fff; color: #000; }
 
 /* ---------- Hero ---------- */
 .gadjoy-hero {

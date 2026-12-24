@@ -12,10 +12,19 @@ from conftest import REPO_ROOT
 WF = yaml.safe_load((REPO_ROOT / ".github" / "workflows" / "hugo.yml").read_text(encoding="utf-8"))
 
 
-def test_ci_runs_queue_per_branch_and_never_in_the_pages_group():
-    group = WF["concurrency"]["group"]
-    assert "pages" not in group and ("github.ref" in group or "pull_request.number" in group), group
-    assert "pull_request" in str(WF["concurrency"]["cancel-in-progress"]), "superseded PR runs should cancel"
+def _wf(name):
+    return yaml.safe_load((REPO_ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8"))
+
+
+def test_runs_queue_per_pr_and_otherwise_alone():
+    """A shared group keeps only its newest pending run. Outside a PR, a run
+    shares a group with nothing (run_id), so a push, a schedule or a manual
+    baseline capture is never displaced; superseded PR runs are cancelled."""
+    for name in ("hugo.yml", "security.yml"):
+        c = _wf(name)["concurrency"]
+        assert "pages" not in c["group"], f"{name}: CI runs in the pages queue"
+        assert "pull_request.number" in c["group"] and "github.run_id" in c["group"], f"{name}: {c['group']}"
+        assert "pull_request" in str(c["cancel-in-progress"]), f"{name}: superseded PR runs should cancel"
 
 
 def test_the_deploy_job_alone_holds_the_pages_queue_and_is_never_cancelled():

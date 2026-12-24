@@ -32,13 +32,14 @@ permissions:
   pages: write
   id-token: write
 
-# One queue per branch or PR, superseded PR runs cancelled. It was one "pages"
+# One queue per PR (superseded PR runs cancelled); every other run is its own
+# queue, so a push, a schedule or a manual capture never displaces another. It was one "pages"
 # group for every run, so PR runs and deploys queued behind each other and
 # GitHub dropped pending runs when a newer one arrived (runs 50135423140 and
 # 50137416486 were dropped with 0 jobs). Only the deploy job shares the "pages"
 # queue now, and it is never cancelled (CON-PROC-017).
 concurrency:
-  group: hugo-${{ github.event.pull_request.number || github.ref }}
+  group: hugo-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 defaults:

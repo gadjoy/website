@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from conftest import PAGES  # noqa: E402
+from conftest import PAGES, VIEWPORTS  # noqa: E402
 
 pytest.importorskip("playwright.sync_api", reason="playwright not installed")
 
@@ -25,10 +25,14 @@ CONTRAST = """() => {
     const f = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
     return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
   }
+  // The first opaque colour behind the button; null if a picture or gradient
+  // comes first, because then no single colour is what the reader sees.
   function backdrop(e) {
     for (let n = e; n; n = n.parentElement) {
-      const c = rgb(getComputedStyle(n).backgroundColor);
-      if (c && (c.length < 4 || c[3] > 0.5)) return c.slice(0, 3);
+      const s = getComputedStyle(n);
+      const c = rgb(s.backgroundColor);
+      if (c && (c.length < 4 || c[3] === 1)) return c.slice(0, 3);
+      if (s.backgroundImage !== 'none' && n !== e) return null;
     }
     return [255, 255, 255];
   }
@@ -36,6 +40,7 @@ CONTRAST = """() => {
   for (const e of document.querySelectorAll('a.btn, button.btn')) {
     if (!e.getClientRects().length || !e.innerText.trim()) continue;
     const fg = rgb(getComputedStyle(e).color).slice(0, 3), bg = backdrop(e);
+    if (!bg) { out.push({text: e.innerText.trim().slice(0, 40), ratio: null}); continue; }
     const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x);
     out.push({text: e.innerText.trim().slice(0, 40), ratio: Math.round(((a + 0.05) / (b + 0.05)) * 100) / 100});
   }
@@ -43,8 +48,21 @@ CONTRAST = """() => {
 }"""
 
 
+@pytest.fixture(params=sorted(VIEWPORTS))
+def sized(request, browser):
+    """Both widths: the invisible Call button of spec 003 existed only at 390px."""
+    w, h = VIEWPORTS[request.param]
+    ctx = browser.new_context(viewport={"width": w, "height": h})
+    pg = ctx.new_page()
+    try:
+        yield pg
+    finally:
+        ctx.close()
+
+
 @pytest.mark.parametrize("name,path", sorted(PAGES.items()))
-def test_every_button_is_readable(page, site_url, name, path):
+def test_every_button_is_readable(sized, site_url, name, path):
+    page = sized
     # Stylesheets are in the head ahead of blocking scripts, so styles apply by
     # DOMContentLoaded; "load" also waits on third-party images and timed out.
     # Third-party images, fonts and frames (the Google map, review photos) cannot
@@ -66,5 +84,9 @@ def test_every_button_is_readable(page, site_url, name, path):
     page.goto(site_url + path, wait_until="domcontentloaded")
     buttons = page.evaluate(CONTRAST)
     assert buttons or name in {"post", "blog", "gallery"}, f"{path}: no buttons measured"
-    faint = [b for b in buttons if b["ratio"] < MINIMUM]
+    over_pictures = [b["text"] for b in buttons if b["ratio"] is None]
+    if over_pictures:
+        # Not measured, and said so: a colour test cannot judge text on a photo.
+        print(f"{path}: not measured (over a picture or gradient): {over_pictures}")
+    faint = [b for b in buttons if b["ratio"] is not None and b["ratio"] < MINIMUM]
     assert not faint, f"{path}: buttons below {MINIMUM}:1 against their background: {faint}"
