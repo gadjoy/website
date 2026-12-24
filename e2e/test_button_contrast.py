@@ -7,6 +7,7 @@ solid button a white style and forgot the outlined one. Measured from computed
 style, because the question is what the browser drew.
 """
 import sys
+import warnings
 from pathlib import Path
 
 import pytest
@@ -20,29 +21,43 @@ pytest.importorskip("playwright.sync_api", reason="playwright not installed")
 MINIMUM = 4.5
 
 CONTRAST = """() => {
-  function rgb(s) { const m = s.match(/[\\d.]+/g); return m ? m.map(Number) : null; }
+  function rgba(s) { const m = s.match(/[\\d.]+/g); return m ? [+m[0], +m[1], +m[2], m.length > 3 ? +m[3] : 1] : null; }
   function lum([r, g, b]) {
     const f = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
     return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
   }
-  // The first opaque colour behind the button; null if a picture or gradient
-  // comes first, because then no single colour is what the reader sees.
-  function backdrop(e) {
+  function over(top, under) {   // top composited onto an opaque colour
+    const a = top[3];
+    return [0, 1, 2].map(i => top[i] * a + under[i] * (1 - a)).concat(1);
+  }
+  // Every colour that can sit behind the button: the layers from the button up,
+  // each either one colour or a gradient's stops, composited down to the first
+  // fully opaque layer. A picture (url) is not a colour: return null.
+  function backdrops(e) {
+    const layers = [];
     for (let n = e; n; n = n.parentElement) {
       const s = getComputedStyle(n);
-      const c = rgb(s.backgroundColor);
-      if (c && (c.length < 4 || c[3] === 1)) return c.slice(0, 3);
-      if (s.backgroundImage !== 'none' && n !== e) return null;
+      if (s.backgroundImage.includes('url(')) return null;
+      const stops = (s.backgroundImage.match(/rgba?\\([^)]*\\)/g) || []).map(rgba);
+      const fill = rgba(s.backgroundColor);
+      if (stops.length) layers.push(stops);
+      if (stops.length && stops.every(c => c[3] === 1)) break;
+      if (fill && fill[3] > 0) { layers.push([fill]); if (fill[3] === 1) break; }
     }
-    return [255, 255, 255];
+    let under = [[255, 255, 255, 1]];
+    for (const layer of layers.reverse()) {
+      under = layer.flatMap(top => under.map(u => over(top, u)));
+    }
+    return under;
   }
   const out = [];
   for (const e of document.querySelectorAll('a.btn, button.btn')) {
     if (!e.getClientRects().length || !e.innerText.trim()) continue;
-    const fg = rgb(getComputedStyle(e).color).slice(0, 3), bg = backdrop(e);
-    if (!bg) { out.push({text: e.innerText.trim().slice(0, 40), ratio: null}); continue; }
-    const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x);
-    out.push({text: e.innerText.trim().slice(0, 40), ratio: Math.round(((a + 0.05) / (b + 0.05)) * 100) / 100});
+    const fg = rgba(getComputedStyle(e).color), bgs = backdrops(e);
+    const text = e.innerText.trim().slice(0, 40);
+    if (!bgs) { out.push({text, ratio: null}); continue; }
+    const ratios = bgs.map(bg => { const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x); return (a + 0.05) / (b + 0.05); });
+    out.push({text, ratio: Math.round(Math.min(...ratios) * 100) / 100});
   }
   return out;
 }"""
@@ -86,7 +101,8 @@ def test_every_button_is_readable(sized, site_url, name, path):
     assert buttons or name in {"post", "blog", "gallery"}, f"{path}: no buttons measured"
     over_pictures = [b["text"] for b in buttons if b["ratio"] is None]
     if over_pictures:
-        # Not measured, and said so: a colour test cannot judge text on a photo.
-        print(f"{path}: not measured (over a picture or gradient): {over_pictures}")
+        # Not measured, and said so in the run summary: a colour test cannot
+        # judge text on a photo. (Gradients are measured, at their worst stop.)
+        warnings.warn(f"{path}: not measured, over a picture: {over_pictures}")
     faint = [b for b in buttons if b["ratio"] is not None and b["ratio"] < MINIMUM]
     assert not faint, f"{path}: buttons below {MINIMUM}:1 against their background: {faint}"

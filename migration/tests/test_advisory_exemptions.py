@@ -7,7 +7,9 @@ than trusted (CON-SEC-003: a build-tree advisory is never waved away as 'not
 shipped' alone).
 """
 import datetime
+import os
 import re
+import subprocess
 
 from conftest import REPO_ROOT
 
@@ -41,14 +43,14 @@ def test_no_exemption_runs_longer_than_ninety_days_from_today():
 
 def _imagemath_is_unused():
     """CVE-2026-137940 is reachable only through Pillow's ImageMath."""
-    offenders = []
-    for path in REPO_ROOT.rglob("*.py"):
-        rel = path.relative_to(REPO_ROOT)
-        if rel.parts[0] in {".venv", ".venv-e2e", "themes", "node_modules"} or ".venv" in rel.parts \
-                or rel.parts[:2] == (".claude", "worktrees") or path.name == "test_advisory_exemptions.py":
-            continue
-        if re.search(r"\bImageMath\b", path.read_text(encoding="utf-8", errors="ignore")):
-            offenders.append(str(rel))
+    # Files git tracks only: walking the tree would also crawl every venv,
+    # worktree and the WordPress export.
+    # git's hook variables (GIT_DIR, ...) would override cwd (CON-PROC-016).
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    tracked = subprocess.run(["git", "ls-files", "*.py"], cwd=REPO_ROOT, capture_output=True,
+                             text=True, check=True, env=env).stdout.split()
+    offenders = [f for f in tracked if not f.startswith("themes/") and not f.endswith("test_advisory_exemptions.py")
+                 and re.search(r"\bImageMath\b", (REPO_ROOT / f).read_text(encoding="utf-8", errors="ignore"))]
     assert not offenders, f"ImageMath is used, so CVE-2026-137940 is reachable: {offenders}"
 
 

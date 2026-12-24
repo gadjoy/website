@@ -16,15 +16,22 @@ def _wf(name):
     return yaml.safe_load((REPO_ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8"))
 
 
-def test_runs_queue_per_pr_and_otherwise_alone():
-    """A shared group keeps only its newest pending run. Outside a PR, a run
-    shares a group with nothing (run_id), so a push, a schedule or a manual
-    baseline capture is never displaced; superseded PR runs are cancelled."""
+def test_runs_queue_per_pr_and_never_in_the_pages_group():
+    """PR runs queue per PR and cancel when superseded; no CI run sits in the
+    pages queue, where it could displace a pending deploy."""
     for name in ("hugo.yml", "security.yml"):
         c = _wf(name)["concurrency"]
         assert "pages" not in c["group"], f"{name}: CI runs in the pages queue"
-        assert "pull_request.number" in c["group"] and "github.run_id" in c["group"], f"{name}: {c['group']}"
+        assert "pull_request.number" in c["group"], f"{name}: {c['group']}"
         assert "pull_request" in str(c["cancel-in-progress"]), f"{name}: superseded PR runs should cancel"
+
+
+def test_pushes_to_main_deploy_in_order_and_manual_runs_stand_alone():
+    """From review of #59: a group per run let two pushes deploy out of order.
+    Pushes share one serial queue keyed on the ref; manual runs get their own."""
+    g = _wf("hugo.yml")["concurrency"]["group"]
+    assert "github.event_name == 'push' && github.ref" in g, g
+    assert "github.run_id" in g, g
 
 
 def test_the_deploy_job_alone_holds_the_pages_queue_and_is_never_cancelled():
