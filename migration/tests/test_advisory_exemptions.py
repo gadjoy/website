@@ -49,12 +49,9 @@ def _imagemath_is_unused():
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     listing = subprocess.run(["git", "ls-files", "-z", "*.py"], cwd=REPO_ROOT, capture_output=True,
                              text=True, env=env)
-    if listing.returncode == 0:
-        tracked = [f for f in listing.stdout.split("\0") if f and (REPO_ROOT / f).is_file()]
-    else:   # no git here (an export, or a container refusing the checkout): walk instead
-        skip = {".git", ".venv", ".venv-e2e", "node_modules", "themes", "wordpress", ".claude"}
-        tracked = [str(p.relative_to(REPO_ROOT)) for p in REPO_ROOT.rglob("*.py")
-                   if not skip.intersection(p.relative_to(REPO_ROOT).parts)]
+    # Could not list is not the same as nothing found (CON-VER-005): say so.
+    assert listing.returncode == 0, f"could not list tracked files, so ImageMath use is unknown: {listing.stderr.strip()}"
+    tracked = [f for f in listing.stdout.split("\0") if f and (REPO_ROOT / f).is_file()]
     offenders = [f for f in tracked if not f.startswith("themes/") and not f.endswith("test_advisory_exemptions.py")
                  and re.search(r"\bImageMath\b", (REPO_ROOT / f).read_text(encoding="utf-8", errors="ignore"))]
     assert not offenders, f"ImageMath is used, so CVE-2026-137940 is reachable: {offenders}"
