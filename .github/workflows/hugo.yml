@@ -32,9 +32,18 @@ permissions:
   pages: write
   id-token: write
 
+# Pull requests: one queue per PR, superseded runs cancelled. Pushes to main: one
+# serial queue, so deploys land in commit order (a waiting push may be replaced
+# by a newer one, which then deploys the newer tree); a plain manual run on main
+# is a redeploy and joins it. A baseline capture or reviews fetch never deploys
+# (see build) and stands alone, so a push cannot displace it. It was one "pages"
+# group for every run, so PR runs and deploys queued behind each other and
+# GitHub dropped pending runs when a newer one arrived (runs 50135423140 and
+# 50137416486 were dropped with 0 jobs). Only the deploy job shares the "pages"
+# queue now, and it is never cancelled (CON-PROC-017).
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  group: hugo-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || (inputs.capture_baselines || inputs.fetch_reviews) && format('manual-{0}', github.run_id) || github.ref == 'refs/heads/main' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 defaults:
   run:
@@ -367,7 +376,9 @@ jobs:
     # GitHub's github-pages environment branch policy refused it and the live
     # site was untouched, but that is the platform catching it, not this file.
     # Guard by construction (CON-PROC-006).
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # A baseline capture or reviews fetch is a manual chore, not a release: it
+    # never deploys, so it can stand outside the serial main queue.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !inputs.capture_baselines && !inputs.fetch_reviews
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -413,6 +424,9 @@ jobs:
   deploy:
     timeout-minutes: 10
     name: Deploy
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -425,7 +439,7 @@ jobs:
     # GitHub's github-pages environment branch policy refused it and the live
     # site was untouched, but that is the platform catching it, not this file.
     # Guard by construction (CON-PROC-006).
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !inputs.capture_baselines && !inputs.fetch_reviews
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

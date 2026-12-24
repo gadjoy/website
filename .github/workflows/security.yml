@@ -37,8 +37,10 @@ defaults:
     shell: bash
 
 # A superseded PR push is cancelled; a scheduled or main run always finishes.
+# Outside PRs each run is its own group: a push to main must not displace a
+# pending nightly run, whose failure is the one that files an issue.
 concurrency:
-  group: security-${{ github.ref }}
+  group: security-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -64,10 +66,28 @@ jobs:
       - name: Install pip-audit
         run: python -m pip install --quiet pip-audit
 
+      # Exemptions live in security/advisory-exemptions.txt, each with a reason
+      # and a review-by date; a past date fails the gate again (CON-SEC-003).
+      # migration/tests/test_advisory_exemptions.py checks each reason still holds.
       - name: Audit the build tree
         run: |
+          today="$(date -u +%F)"
+          args=()
+          while read -r id until _reason; do
+            [[ -z "$id" || "$id" == \#* ]] && continue
+            if [[ ! "$until" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+              echo "::error::Exemption for $id has no valid review-by date (got '$until'); expected YYYY-MM-DD."
+              exit 1
+            fi
+            if [[ "$until" < "$today" ]]; then
+              echo "::error::Exemption for $id expired on $until. Re-check the advisory and renew or remove it in security/advisory-exemptions.txt."
+              exit 1
+            fi
+            echo "exempt until $until: $id"
+            args+=(--ignore-vuln "$id")
+          done < security/advisory-exemptions.txt
           set +e
-          python -m pip_audit -r migration/requirements.txt --progress-spinner off
+          python -m pip_audit -r migration/requirements.txt --progress-spinner off "${args[@]}"
           rc=$?
           echo "exit=$rc"
           exit $rc
@@ -82,6 +102,50 @@ jobs:
             echo "::error::Only $n requirement(s) found — pip-audit may have passed vacuously."
             exit 1
           fi
+
+      # A failed scheduled audit reaches a person (CON-OBS-002). It went red three
+      # nights running (2026-12-22..24) with nothing but a red row to show for it.
+      # One issue for this job: opened or commented on when a scheduled run fails
+      # or is cancelled (a timeout counts), closed by the next scheduled success.
+      - name: File or close the issue
+        if: always() && github.event_name == 'schedule'
+        uses: actions/github-script@v7
+        env:
+          OUTCOME: ${{ job.status }}
+        with:
+          script: |
+            const title = 'Dependency audit: new advisory in the build tree';
+            if (process.env.OUTCOME === 'success') {
+              const open = await github.rest.issues.listForRepo({ owner: context.repo.owner,
+                repo: context.repo.repo, state: 'open', labels: 'security' });
+              for (const i of open.data.filter(i => i.title === title)) {
+                await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo,
+                  issue_number: i.number, body: 'Passed again; closing.' });
+                await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo,
+                  issue_number: i.number, state: 'closed' });
+              }
+              return;
+            }
+            const existing = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo,
+              state: 'open', labels: 'security',
+            });
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const open = existing.data.find(i => i.title === title);
+            if (open) {
+              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: open.number, body: `Failed again: ${run}` });
+              return;
+            }
+            await github.rest.issues.create({
+              owner: context.repo.owner, repo: context.repo.repo,
+              title, labels: ['security'],
+              body: [
+                'The nightly dependency audit failed.', '', `Run: ${run}`, '',
+                'Either a new advisory affects migration/requirements.txt, or an exemption in',
+                'security/advisory-exemptions.txt has passed its review-by date. See SECURITY.md.',
+              ].join('\n'),
+            });
 
   # ----------------------------------------------------------------- secrets
   secrets-worktree:
