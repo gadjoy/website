@@ -1,0 +1,10 @@
+# Dependency advisories exempted from the pip-audit gate, each with a reason and a
+# review-by date. After that date the gate fails again until someone looks.
+# Format: <advisory id> <review-by YYYY-MM-DD> <reason>
+#
+# Added 2026-12-24 (owner approved fixing the red nightly scan). No fixed Pillow
+# release exists. The flaw crashes ImageMath's integer divide/modulo on a crafted
+# TIFF; this project never imports ImageMath (migration/tests/
+# test_advisory_exemptions.py fails if it ever does), and Pillow runs only in the
+# build and test tree, never on the published site.
+CVE-2026-137940 2027-01-31 Pillow ImageMath INT32_MIN/-1 crash; ImageMath unused; build tree only

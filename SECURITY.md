@@ -9,6 +9,33 @@ fiction, which is the failure CON-SEC-004 is about.
 
 ---
 
+## OWNER DECISION (2026-12-24) — the WordPress backup stays in the public repository
+
+**Found 2026-12-24** in a full-site review. `wordpress/backup/*.wpress_part_*` (18 tracked
+parts, about 1.7 GB) is the complete All-in-One WP Migration export the migration was built
+from. Its `database.sql` holds, counted without printing any value:
+
+| Table | Rows | What it contains |
+|---|---|---|
+| `users` | 1 | the WordPress admin account, with its password hash |
+| `usermeta` | 37 | that account's settings |
+| `comments` | 22 | visitor comments, with commenters' names and email addresses |
+| `options` | 442 | site settings |
+
+The database alone holds 26 distinct email-shaped strings and 2 password-hash-shaped
+strings; a count across every backup part found up to 99 email-shaped strings. The
+repository is public, so all of it is readable by anyone, and has been since the backup
+was committed. `.gitleaks.toml` excludes the folder after a check for `wp-config` keys only,
+which is why no scan reported it.
+
+**Decision, stated by the owner on 2026-12-24: keep the backup where it is.** It is the
+source of truth every migration test and the before/after tool read from (Principle II),
+and purging it would rewrite published history for every clone (CON-PROC-010). This is a
+decision, not a fix: the data above remains public. Recommended to the owner, not verified
+here: change the old WordPress admin password wherever it is still used.
+
+---
+
 ## RESOLVED BY OWNER DECISION — credentials in git history
 
 **Found 2026-10-03** while building the secret-scanning gate. **Closed 2026-10-16** by the
@@ -80,13 +107,13 @@ rather than left silent (CON-SEC-004 names silence as the failure, not the absen
 | Header | Served | Note |
 |---|---|---|
 | `Content-Security-Policy` | **no** | Not settable on Pages. A `<meta http-equiv>` CSP is possible but cannot carry `frame-ancestors` or `report-uri`, and would break the theme's inline scripts. Not adopted; reconsider if the site moves to a host that can set headers. |
-| `Strict-Transport-Security` | **yes** | Set by GitHub Pages itself for `*.github.io`; on the custom domain it depends on the Pages TLS setting ("Enforce HTTPS"). |
+| `Strict-Transport-Security` | **no** | Corrected 2026-12-24: this row said "yes". `curl -I https://gadjoy.in/` returns no HSTS header although "Enforce HTTPS" is on; GitHub Pages sends HSTS for `*.github.io`, not for custom domains. HTTP still redirects to HTTPS (301). |
 | `X-Content-Type-Options` | **no** | Not settable. |
 | `Referrer-Policy` | **meta** | Not settable as a header. Set on every page as `<meta name="referrer" content="strict-origin-when-cross-origin">` since 2026-11-14; `test_every_page_sets_a_referrer_policy` checks the built site. The map iframe on /contact/ keeps its own `referrerpolicy`. |
 | `X-Frame-Options` | **no** | Not settable. |
 
 **What the platform does allow, and what is therefore relied on:** HTTPS with an
-auto-provisioned certificate, HSTS when "Enforce HTTPS" is on, and the fact that the site is
+auto-provisioned certificate, an HTTP-to-HTTPS redirect (not HSTS, see above), and the fact that the site is
 wholly static — no server-side execution, no database, no session, no authentication. The
 attack surface a CSP would normally reduce is correspondingly small: the only third-party
 origins the pages talk to are the form endpoint and, when enabled, the analytics and
@@ -131,6 +158,13 @@ requirements downward, which would make CI worse to make a local number smaller.
 The gate runs on 3.13 because that is the interpreter that actually builds and deploys
 (CON-VER-004). A gate run against an environment nothing ships from would be measuring the
 wrong thing.
+
+**Exemptions (since 2026-12-24).** The nightly audit went red on 2026-12-22 on
+CVE-2026-137940 (Pillow; no fixed release) and stayed red three nights with no alert. It is
+exempted in `security/advisory-exemptions.txt` with a reason and a review-by date of
+2027-01-31; after that date the gate fails again. The reason, that nothing here uses
+Pillow's `ImageMath`, is tested by `migration/tests/test_advisory_exemptions.py`, not
+trusted. A failed scheduled audit now opens an issue.
 
 ## The 70 Dependabot alerts — stale, and my trace of them was wrong (CON-SEC-003)
 
