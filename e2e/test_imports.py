@@ -9,15 +9,14 @@ This asserts every third-party module the e2e suite imports is declared.
 import ast
 import pathlib
 import re
+import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 REQS = HERE.parent / "migration" / "requirements-e2e.txt"
 
-STDLIB_OK = {
-    "ast", "functools", "hashlib", "http", "json", "os", "pathlib", "platform",
-    "re", "socket", "subprocess", "sys", "threading", "tempfile", "dataclasses", "base64",
-    "shutil", "urllib", "io", "time", "contextlib",
-}
+# The interpreter's own list (Python 3.10+; CI runs 3.13). It was a hand-kept set,
+# which flagged `datetime` and `warnings` as undeclared third-party imports.
+STDLIB_OK = set(sys.stdlib_module_names)
 # Declared by name in requirements-e2e.txt -> importable module name.
 DISTRIBUTION_TO_MODULE = {
     "playwright": "playwright", "pytest": "pytest",

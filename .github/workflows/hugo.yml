@@ -34,14 +34,14 @@ permissions:
 
 # Pull requests: one queue per PR, superseded runs cancelled. Pushes to main: one
 # serial queue, so deploys land in commit order (a waiting push may be replaced
-# by a newer one, which then deploys the newer tree). Manual runs (baseline
-# capture, reviews fetch): each its own queue, never displaced by a push. It was one "pages"
+# by a newer one, which then deploys the newer tree). A manual run on main also
+# deploys, so it joins that queue; manual runs on other branches stand alone. It was one "pages"
 # group for every run, so PR runs and deploys queued behind each other and
 # GitHub dropped pending runs when a newer one arrived (runs 50135423140 and
 # 50137416486 were dropped with 0 jobs). Only the deploy job shares the "pages"
 # queue now, and it is never cancelled (CON-PROC-017).
 concurrency:
-  group: hugo-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.event_name == 'push' && github.ref || github.run_id }}
+  group: hugo-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref == 'refs/heads/main' && github.ref || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 defaults:

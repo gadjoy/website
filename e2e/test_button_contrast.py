@@ -56,7 +56,8 @@ CONTRAST = """() => {
     const fg = rgba(getComputedStyle(e).color), bgs = backdrops(e);
     const text = e.innerText.trim().slice(0, 40);
     if (!bgs) { out.push({text, ratio: null}); continue; }
-    const ratios = bgs.map(bg => { const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x); return (a + 0.05) / (b + 0.05); });
+    // Semi-transparent text is drawn over its backdrop too.
+    const ratios = bgs.map(bg => { const [a, b] = [lum(over(fg, bg)), lum(bg)].sort((x, y) => y - x); return (a + 0.05) / (b + 0.05); });
     out.push({text, ratio: Math.round(Math.min(...ratios) * 100) / 100});
   }
   return out;

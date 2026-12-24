@@ -29,8 +29,13 @@ def test_runs_queue_per_pr_and_never_in_the_pages_group():
 def test_pushes_to_main_deploy_in_order_and_manual_runs_stand_alone():
     """From review of #59: a group per run let two pushes deploy out of order.
     Pushes share one serial queue keyed on the ref; manual runs get their own."""
-    g = _wf("hugo.yml")["concurrency"]["group"]
-    assert "github.event_name == 'push' && github.ref" in g, g
+    wf = _wf("hugo.yml")
+    g = wf["concurrency"]["group"]
+    # Every run that can deploy (anything on main that is not a PR, per the
+    # build and deploy guards) must share the serial main queue.
+    assert "github.ref == 'refs/heads/main' && github.ref" in g, g
+    for job in ("build", "deploy"):
+        assert "github.ref == 'refs/heads/main'" in wf["jobs"][job]["if"], f"{job} deploys from outside main"
     assert "github.run_id" in g, g
 
 
