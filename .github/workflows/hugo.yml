@@ -439,7 +439,7 @@ jobs:
     # GitHub's github-pages environment branch policy refused it and the live
     # site was untouched, but that is the platform catching it, not this file.
     # Guard by construction (CON-PROC-006).
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !inputs.capture_baselines && !inputs.fetch_reviews
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

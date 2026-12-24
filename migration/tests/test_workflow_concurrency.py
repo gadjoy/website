@@ -35,10 +35,13 @@ def test_deploying_runs_queue_serially_and_chores_stand_alone():
     assert "github.ref == 'refs/heads/main' && github.ref" in g, g
     chore = "(inputs.capture_baselines || inputs.fetch_reviews) && format('manual-{0}', github.run_id)"
     assert chore in g and g.index(chore) < g.index("github.ref == 'refs/heads/main'"), g
-    build_if = wf["jobs"]["build"]["if"]
-    for clause in ("github.ref == 'refs/heads/main'", "!inputs.capture_baselines", "!inputs.fetch_reviews"):
-        assert clause in build_if, f"build guard lacks {clause}: {build_if}"
-    assert wf["jobs"]["deploy"]["needs"] == "build"
+    assert g.rstrip().endswith("|| github.run_id }}"), f"no per-run fallback for other runs: {g}"
+    # Both jobs carry the guard themselves (CON-PROC-006), so deploy does not
+    # depend on being skipped because build was.
+    for job in ("build", "deploy"):
+        guard = wf["jobs"][job]["if"]
+        for clause in ("github.ref == 'refs/heads/main'", "!inputs.capture_baselines", "!inputs.fetch_reviews"):
+            assert clause in guard, f"{job} guard lacks {clause}: {guard}"
 
 
 def test_the_deploy_job_alone_holds_the_pages_queue_and_is_never_cancelled():
