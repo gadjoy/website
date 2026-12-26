@@ -1,0 +1,5 @@
+{{/* True when the archive holds the figures every review claim states: the
+     average and the total (spec 015 FR-003). Quotes, the label, the reviews
+     page's lead and the homepage trust line all ask this one question.
+     Context: the reviews archive. */}}
+{{ return and . .rating .user_ratings_total }}

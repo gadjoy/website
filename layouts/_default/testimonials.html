@@ -27,7 +27,8 @@
       <div class="heading text-center"><h1>{{ .Title }}</h1></div>
 
       {{ with $a }}
-      {{ if and .rating .user_ratings_total }}
+      {{ $figures := partial "reviews/has-figures.html" . }}
+      {{ if $figures }}
       <p class="lead text-center">
         <strong>{{ lang.FormatNumber 1 .rating }}</strong> from
         {{ .user_ratings_total }} Google reviews.
@@ -36,8 +37,10 @@
 
       {{ $quoted := partial "reviews/selected.html" . }}
       {{ $all_url := default .reviews_url $.Site.Params.googleReviewsUrl }}
+      {{/* Quotes only beside the label that says they are a selection. */}}
+      {{ $show := and $quoted $figures }}
       <p class="text-center gj-archive-note">
-        {{ if $quoted }}
+        {{ if $show }}
         {{ partial "reviews/label.html" (dict "archive" . "url" $all_url) }}
         {{ else }}
         {{/* Nothing to quote: no "a few of our reviews" over an empty list. */}}
@@ -46,7 +49,7 @@
       </p>
 
       <div class="gj-review-list">
-        {{ range $quoted }}
+        {{ range (cond $show $quoted slice) }}
         <article class="gj-card gj-review-card">
           <div class="g-stars" role="img" aria-label="{{ .rating }} out of 5">
             {{- range seq .rating }}&#9733;{{ end -}}

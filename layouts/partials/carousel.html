@@ -33,7 +33,7 @@
              rating came from a live API call and CI has no key; it now reads
              from the committed archive, so it is available at build time. */}}
         <p class="gadjoy-trust">
-          {{ with .Site.Data.reviews }}<a href="/testimonials/"><strong>{{ lang.FormatNumber 1 .rating }}</strong> from {{ .user_ratings_total }} Google reviews</a>&nbsp;·{{ end }}
+          {{ with .Site.Data.reviews }}{{ if partial "reviews/has-figures.html" . }}<a href="/testimonials/"><strong>{{ lang.FormatNumber 1 .rating }}</strong> from {{ .user_ratings_total }} Google reviews</a>&nbsp;·{{ end }}{{ end }}
           {{/* Explicit &nbsp; before the separator: --minify collapses the
                newline that would otherwise be the space, rendering
                "Bangalore ·15,000+". */}}

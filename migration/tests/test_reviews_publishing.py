@@ -77,6 +77,26 @@ def site_with_no_quotable_review(tmp_path_factory):
     return _build_with(archive, tmp_path_factory)
 
 
+@pytest.fixture(scope="module")
+def site_with_only_a_wordless_five(tmp_path_factory):
+    """The only 4-star-plus review has no words: nothing for the carousel to quote,
+    but /testimonials/ still lists it."""
+    archive = dict(FIXTURE, reviews=[r for r in FIXTURE["reviews"] if r["rating"] < 4 or not r["text"]])
+    return _build_with(archive, tmp_path_factory)
+
+
+@pytest.fixture(scope="module")
+def site_without_figures(tmp_path_factory):
+    """Reviews but no average or total (a partial fetch): no claim can be labelled."""
+    archive = {k: v for k, v in FIXTURE.items() if k not in ("rating", "user_ratings_total")}
+    return _build_with(archive, tmp_path_factory)
+
+
+def _all_reviews_link():
+    cfg = yaml.safe_load((REPO_ROOT / "hugo.yaml").read_text(encoding="utf-8"))
+    return (cfg.get("params") or {}).get("googleReviewsUrl") or FIXTURE["reviews_url"]
+
+
 def _read(site, rel):
     return (site / rel).read_text(encoding="utf-8", errors="ignore")
 
@@ -165,6 +185,26 @@ def test_with_nothing_to_quote_the_homepage_falls_back(site_with_no_quotable_rev
     page = re.sub(r"\s+", " ", _read(site_with_no_quotable_review, "testimonials/index.html"))
     assert "Took three days longer than quoted." not in page
     assert "A few of our" not in page, "/testimonials/ labels a selection that is empty"
+    assert re.search(r'href="?' + re.escape(_all_reviews_link()) + r'"?[^>]*>Read our reviews on Google', page), \
+        "the empty page does not link to every review on Google"
+
+
+def test_a_wordless_five_star_is_listed_but_never_quoted(site_with_only_a_wordless_five):
+    home = _read(site_with_only_a_wordless_five, "index.html")
+    assert "gadjoy-scroll-item review" not in home and "A few of our" not in home
+    assert "gadjoy-proof" in home
+    page = re.sub(r"\s+", " ", _read(site_with_only_a_wordless_five, "testimonials/index.html"))
+    assert "Kiran" in page and "A few of our 549 Google reviews" in page
+
+
+def test_without_figures_no_review_is_shown_unlabelled(site_without_figures):
+    """FR-003: a selection always says it is one. With no average or total to
+    state, neither page quotes, and the trust line drops its figures."""
+    home = re.sub(r"\s+", " ", _read(site_without_figures, "index.html"))
+    assert "gadjoy-scroll-item review" not in home and "gadjoy-proof" in home
+    assert "Google reviews</a>" not in home, "the trust line prints figures it does not have"
+    page = re.sub(r"\s+", " ", _read(site_without_figures, "testimonials/index.html"))
+    assert "Fixed my dead Redmi in a day." not in page, "/testimonials/ quotes without a label"
     assert "Read our reviews on Google" in page
 
 
