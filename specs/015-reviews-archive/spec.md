@@ -48,10 +48,19 @@ smooth over (CON-DATA-001).
   The commit is the point: the archive then survives Google.
 - **FR-002** — The build reads reviews **from disk**, never from the network. A
   site build must not depend on a third-party API being up.
-- **FR-003** — **No rating filter.** Every archived review is published, including
-  criticism. If a review is in the archive it is on the page.
-- **FR-004** — A `/testimonials/` page listing every archived review with its
-  rating, author and date.
+- **FR-003** — **Changed by the owner on 2026-12-26.** The site quotes only 4- and
+  5-star reviews, on the homepage and on `/testimonials/`, and labels them as a
+  selection: "A few of our *N* Google reviews · *average* · Read them all on Google",
+  with the true total and average from the archive and a link to every review.
+  *Until then it read:* "No rating filter. Every archived review is published,
+  including criticism." That was a design choice made while building this spec, not
+  the owner's. With the API capped at five reviews, and two of the five being 1-star
+  from one customer about one job, it made half the homepage quotes negative against
+  a 4.7 average from 549. The owner judged that a worse misrepresentation than a
+  labelled selection; Google's own listing, linked from both pages, still shows every
+  review.
+- **FR-004** — A `/testimonials/` page listing the archived 4- and 5-star reviews
+  (FR-003) with rating, author and date, and the selection label.
 - **FR-005** — `LocalBusiness` + `AggregateRating` JSON-LD emitted from the same
   file, so the structured data and the visible page cannot disagree.
 - **FR-006** — The archive records **what was retrieved and what was not**: the
@@ -68,8 +77,9 @@ smooth over (CON-DATA-001).
 |---|---|---|
 | SC-001 | `data/reviews.json` exists and the build reads it | ✅ `data/reviews.json` committed; `test_the_build_makes_no_places_api_call` |
 | SC-002 | A build with no network still renders reviews | ✅ build runs with no key and no network call |
-| SC-003 | A 1★ review in the archive appears on `/testimonials/` | ✅ `test_a_one_star_review_is_published` — the real archive holds two 1★ |
-| SC-004 | `/testimonials/` lists every archived review | ✅ `test_every_archived_review_appears` |
+| SC-003 | No review under 4★ is quoted on either page (FR-003 as of 2026-12-26) | ✅ `test_reviews_below_four_stars_are_not_quoted` |
+| SC-004 | `/testimonials/` lists every archived 4★+ review | ✅ `test_every_four_and_five_star_review_appears` |
+| SC-004a | Both pages label the selection with the true total, average and a link to Google | ✅ `test_the_selection_is_labelled_with_the_true_figures` |
 | SC-005 | JSON-LD `AggregateRating` matches the archive's own numbers | ✅ `test_the_aggregate_rating_matches_the_archive` |
 | SC-006 | A fetch returning fewer reviews does not shrink the archive | ✅ `test_a_smaller_response_never_shrinks_the_archive` (mutation-proven) |
 | SC-007 | The archive states the retrieved-vs-total gap | ✅ `test_the_page_states_how_much_of_the_total_it_holds` |

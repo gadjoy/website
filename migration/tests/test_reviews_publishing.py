@@ -1,6 +1,10 @@
-"""Reviews reach the page, unfiltered, and the structured data agrees with it.
+"""Reviews reach the page as the owner decided, and the structured data agrees.
 
-Spec 015, FR-002..FR-005.
+Spec 015, FR-002..FR-005. FR-003 changed on 2026-12-26 by the owner's decision:
+the site quotes only 4- and 5-star reviews, labelled as a selection, with the
+true average and total and a link to every review on Google. Google's API gives
+the site 5 of 549 reviews; two were 1-star from one customer about one job, so
+"publish all five" made half the homepage quotes negative against a 4.7 average.
 
 These build the site with a FIXTURE archive rather than the committed one, so
 they assert behaviour (a 1-star review is published; the JSON-LD matches the
@@ -13,6 +17,7 @@ import re
 import subprocess
 
 import pytest
+import yaml
 
 from conftest import REPO_ROOT
 
@@ -78,33 +83,52 @@ def test_the_build_makes_no_places_api_call():
     assert "maps.googleapis.com" not in tmpl
 
 
-def test_a_one_star_review_is_published(site_with_reviews):
-    """SC-003. The old template filtered `rating >= 4`, invisibly."""
-    html = _read(site_with_reviews, "testimonials/index.html")
-    assert "Took three days longer than quoted." in html, (
-        "the 1-star review was dropped; criticism is part of the evidence")
+QUOTED = [r for r in FIXTURE["reviews"] if r["rating"] >= 4]
 
 
-def test_every_archived_review_appears(site_with_reviews):
-    """SC-004."""
+def test_reviews_below_four_stars_are_not_quoted(site_with_reviews):
+    """SC-003 (owner decision 2026-12-26). Neither page quotes a 1-3 star review."""
+    for page in ("index.html", "testimonials/index.html"):
+        html = _read(site_with_reviews, page)
+        assert "Took three days longer than quoted." not in html, f"{page} quotes a 1-star review"
+        assert "Ravi" not in html, f"{page} names the 1-star reviewer"
+
+
+def test_every_four_and_five_star_review_appears(site_with_reviews):
+    """SC-004. The selection drops by rating only; nothing else goes missing."""
     html = _read(site_with_reviews, "testimonials/index.html")
-    for r in FIXTURE["reviews"]:
+    for r in QUOTED:
         assert r["author_name"] in html, f"missing from /testimonials/: {r['author_name']!r}"
         assert r["text"] in html, f"missing from /testimonials/: {r['text']!r}"
+
+
+@pytest.mark.parametrize("page", ["index.html", "testimonials/index.html"])
+def test_the_selection_is_labelled_with_the_true_figures(site_with_reviews, page):
+    """Selecting is honest only while it says so: the label names the true total
+    and average and links to every review on Google."""
+    html = re.sub(r"\s+", " ", _read(site_with_reviews, page))
+    assert re.search(r"A few of our 549 Google reviews", html), f"{page}: no selection label"
+    assert "4.7" in html, f"{page}: the true average is not stated"
+    # The shop's own reviews link from hugo.yaml wins over the archive's, as in
+    # the templates (`default archive.reviews_url site.googleReviewsUrl`).
+    cfg = yaml.safe_load((REPO_ROOT / "hugo.yaml").read_text(encoding="utf-8"))
+    link = (cfg.get("params") or {}).get("googleReviewsUrl") or FIXTURE["reviews_url"]
+    assert re.search(r"A few of our 549 Google reviews.{0,200}" + re.escape(link.replace("&", "&amp;")) + "|"
+                     + r"A few of our 549 Google reviews.{0,200}" + re.escape(link), html), \
+        f"{page}: the label does not link to every review on Google ({link})"
 
 
 def test_the_homepage_carousel_quotes_only_reviews_with_words(site_with_reviews):
     """A text-less review rendered on the homepage as an empty quote card —
     stars, a name, and a blank where the testimonial should be. The carousel
     is quotes; the rating total already counts every review, and /testimonials/
-    still lists the text-less one. This filters on TEXT, never on rating
-    (spec 015 FR-003): the 1-star quote stays."""
+    still lists the text-less one. With the 4-star rule (FR-003 as of
+    2026-12-26): the 5- and 4-star quotes with words, nothing else."""
     html = _read(site_with_reviews, "index.html")
     cards = re.findall(r"gadjoy-scroll-item review", html)
-    assert len(cards) == 3, f"{len(cards)} carousel cards; want the 3 with text"
+    assert len(cards) == 2, f"{len(cards)} carousel cards; want the 2 rated 4+ with text"
     assert not re.search(r"<p class=[\"']?g-text[\"']?>\s*</p>", html), "an empty quote card is on the homepage"
     assert "Kiran" not in html
-    assert "Took three days longer than quoted." in html, "the 1-star quote was dropped"
 
 
 def test_the_page_states_how_much_of_the_total_it_holds(site_with_reviews):

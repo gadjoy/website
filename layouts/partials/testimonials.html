@@ -8,9 +8,11 @@
      The build now makes NO network call (FR-002): a site build must not depend
      on a third party being up, and CI has no key anyway.
 
-     The `where .reviews "rating" ">=" 4` filter is GONE (FR-003). A 4.7 shown
-     beside only four- and five-star quotes is less believable than the same
-     4.7 shown with its criticism, and the filter was invisible to a reader. */}}
+     FR-003, as the owner decided on 2026-12-26: only 4- and 5-star reviews are
+     quoted, and the selection SAYS so, with the true total and average and a
+     link to every review on Google. (From 2026-10-31 the site quoted all five
+     the API returns; two were 1-star from one customer about one job, which
+     made half the homepage quotes negative against a 4.7 average.) */}}
 {{ if and (isset .Site.Params "testimonials") .Site.Params.testimonials.enable }}
 
 {{ $archive := .Site.Data.reviews }}
@@ -53,7 +55,7 @@
           {{/* Quotes only: a star rating with no words rendered as an empty
                card. It still counts in the total above and is listed on
                /testimonials/. Filtered on TEXT, never on rating (FR-003). */}}
-          {{ range first 8 (where $all "text" "!=" "") }}
+          {{ range first 8 (where (where $all "text" "!=" "") "rating" ">=" 4) }}
           <div class="gadjoy-scroll-item review">
             <div class="gadjoy-review">
               {{/* Out of five, as /testimonials/ draws them: a one-star
@@ -75,8 +77,9 @@
           </div>
           {{ end }}
         </div>
-        <p class="text-center reviews-attribution"><small>Reviews from Google ·
-          <a href="{{ default $archive.reviews_url $reviewsUrl }}" target="_blank" rel="noopener">read more</a></small></p>
+        <p class="text-center reviews-attribution"><small>A few of our
+          {{ $archive.user_ratings_total }} Google reviews · {{ lang.FormatNumber 1 $archive.rating }} average ·
+          <a href="{{ default $archive.reviews_url $reviewsUrl }}" target="_blank" rel="noopener">Read them all on Google</a></small></p>
 
       {{ else }}
         {{/* ---- Fallback proof block (no API key / Place ID / reviews) ---- */}}

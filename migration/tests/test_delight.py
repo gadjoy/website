@@ -25,7 +25,8 @@ def _norm(s):
 
 def _archived_texts():
     data = json.loads(REVIEWS.read_text(encoding="utf-8"))
-    return [r for r in data["reviews"] if r.get("text")]
+    # Quoted reviews only: text, and 4 stars or more (spec 015 FR-003, 2026-12-26).
+    return [r for r in data["reviews"] if r.get("text") and r["rating"] >= 4]
 
 
 def test_homepage_review_cards_carry_the_whole_review(built_site):

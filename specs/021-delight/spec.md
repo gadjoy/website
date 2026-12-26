@@ -64,7 +64,8 @@ chosen from here.
 ### A3 · Reviews are shown whole
 
 - **FR-001** — Each homepage review card carries the review's full text as archived in
-  `data/reviews.json`. No truncation, no "…".
+  `data/reviews.json`. No truncation, no "…". Which reviews are quoted is spec 015
+  FR-003 (4★ and up, labelled, since the owner's decision of 2026-12-26).
 - **FR-002** — With scripts on, a long review is clamped to a fixed number of lines with
   a "Read the whole review" button (`aria-expanded`) that opens it in place. With scripts
   off, the text is simply whole (D-3).
