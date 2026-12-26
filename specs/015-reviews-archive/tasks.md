@@ -12,7 +12,7 @@
 ## Phase B — Build reads disk
 - [x] B-1 `testimonials.html` reads `data/reviews.json`, no network (FR-002, SC-002)
 - [x] B-2 Rating filter removed; criticism published (FR-003, SC-003). *Reversed 2026-12-26 by
-      the owner: 4★+ quoted, labelled; see FR-003 and the tests named under SC-003/004/007/008*
+      the owner: 4★+ quoted, labelled; see FR-003 and the tests named under SC-003/004/004a/007/009*
 - [x] B-3 Trust line shows archived rating and count (FR-008, SC-008)
 
 ## Phase C — Publish

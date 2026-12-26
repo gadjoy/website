@@ -34,7 +34,9 @@
            empty carousel under a "few of our reviews" label. */}}
       {{ $all := slice }}
       {{ with $archive }}{{ $all = where (partial "reviews/selected.html" .) "text" "!=" "" }}{{ end }}
-      {{ if and $archive (gt (len $all) 0) }}
+      {{/* Quotes appear only with the label that says they are a selection, and
+           the label needs the true total and average. */}}
+      {{ if and $archive (gt (len $all) 0) $archive.rating $archive.user_ratings_total }}
         {{ if $archive.rating }}
         <p class="text-center">
           <a class="gadjoy-google-badge" href="{{ default $archive.reviews_url $reviewsUrl }}" target="_blank" rel="noopener">

@@ -72,8 +72,8 @@ def site_with_reviews(tmp_path_factory):
 
 @pytest.fixture(scope="module")
 def site_with_no_quotable_review(tmp_path_factory):
-    """Every review with words is under 4 stars; the 5-star one has none."""
-    archive = dict(FIXTURE, reviews=[r for r in FIXTURE["reviews"] if r["rating"] < 4 or not r["text"]])
+    """Every review is under 4 stars, so neither page has anything to quote."""
+    archive = dict(FIXTURE, reviews=[r for r in FIXTURE["reviews"] if r["rating"] < 4])
     return _build_with(archive, tmp_path_factory)
 
 
@@ -148,8 +148,10 @@ def test_a_four_star_quote_is_drawn_out_of_five(site_with_reviews):
     """Spec 021 FR-003: the real archive's quotes are all 5-star, so the fixture's
     4-star review is the one place partial stars are drawn."""
     html = _read(site_with_reviews, "index.html")
-    card = re.search(r'aria-label="?4 out of 5"?>(.*?)</div>', html, re.S)
-    assert card, "the 4-star quote has no '4 out of 5' label"
+    # Meera's card in the carousel, not any '4 out of 5' anywhere on the page.
+    card = re.search(r'gadjoy-scroll-item review(?:(?!gadjoy-scroll-item).)*?aria-label="?4 out of 5"?>(.*?)</div>'
+                     r'(?:(?!gadjoy-scroll-item).)*?Fair price, honest diagnosis', html, re.S)
+    assert card, "Meera's 4-star card has no '4 out of 5' label"
     stars = html_lib.unescape(card.group(1))   # the template writes &#9733;
     assert stars.count("\u2605") == 5 and stars.count("g-dim") == 1, stars[:200]
 
@@ -160,8 +162,10 @@ def test_with_nothing_to_quote_the_homepage_falls_back(site_with_no_quotable_rev
     assert "gadjoy-scroll-item review" not in home
     assert "A few of our" not in home
     assert "gadjoy-proof" in home, "the fallback proof block did not render"
-    page = _read(site_with_no_quotable_review, "testimonials/index.html")
+    page = re.sub(r"\s+", " ", _read(site_with_no_quotable_review, "testimonials/index.html"))
     assert "Took three days longer than quoted." not in page
+    assert "A few of our" not in page, "/testimonials/ labels a selection that is empty"
+    assert "Read our reviews on Google" in page
 
 
 def test_the_structured_data_parses_as_an_object(site_with_reviews):

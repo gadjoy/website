@@ -84,7 +84,7 @@ smooth over (CON-DATA-001).
 | SC-005 | JSON-LD `AggregateRating` matches the archive's own numbers | ✅ `test_the_aggregate_rating_matches_the_archive` |
 | SC-006 | A fetch returning fewer reviews does not shrink the archive | ✅ `test_a_smaller_response_never_shrinks_the_archive` (mutation-proven) |
 | SC-007 | Both pages state the true total beside the selection | ✅ `test_the_selection_is_labelled_with_the_true_figures` (the old `\b4\b` check could not fail and was removed 2026-12-26) |
-| SC-008 | With no quotable review, the homepage shows its fallback, never an empty labelled carousel | ✅ `test_with_nothing_to_quote_the_homepage_falls_back` |
+| SC-009 | With no quotable review, neither page shows a "few of our reviews" label over nothing; the homepage shows its fallback | ✅ `test_with_nothing_to_quote_the_homepage_falls_back` |
 | SC-008 | The trust line shows the archived rating and count | ✅ trust line reads 4.7 from 549 from the archive |
 
 All were OWED when written; the spec preceded the work (CON-PROC-001).

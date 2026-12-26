@@ -27,15 +27,22 @@
       <div class="heading text-center"><h1>{{ .Title }}</h1></div>
 
       {{ with $a }}
+      {{ if and .rating .user_ratings_total }}
       <p class="lead text-center">
         <strong>{{ lang.FormatNumber 1 .rating }}</strong> from
         {{ .user_ratings_total }} Google reviews.
       </p>
+      {{ end }}
 
       {{ $quoted := partial "reviews/selected.html" . }}
+      {{ $all_url := default .reviews_url $.Site.Params.googleReviewsUrl }}
       <p class="text-center gj-archive-note">
-        {{ partial "reviews/label.html" (dict "archive" . "url" (default .reviews_url $.Site.Params.googleReviewsUrl)) }}
-        {{ if not $quoted }}<br>No reviews to quote here yet.{{ end }}
+        {{ if $quoted }}
+        {{ partial "reviews/label.html" (dict "archive" . "url" $all_url) }}
+        {{ else }}
+        {{/* Nothing to quote: no "a few of our reviews" over an empty list. */}}
+        <a href="{{ $all_url }}" target="_blank" rel="noopener">Read our reviews on Google</a>
+        {{ end }}
       </p>
 
       <div class="gj-review-list">
