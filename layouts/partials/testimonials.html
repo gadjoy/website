@@ -8,9 +8,11 @@
      The build now makes NO network call (FR-002): a site build must not depend
      on a third party being up, and CI has no key anyway.
 
-     The `where .reviews "rating" ">=" 4` filter is GONE (FR-003). A 4.7 shown
-     beside only four- and five-star quotes is less believable than the same
-     4.7 shown with its criticism, and the filter was invisible to a reader. */}}
+     FR-003, as the owner decided on 2026-12-26: only 4- and 5-star reviews are
+     quoted, and the selection SAYS so, with the true total and average and a
+     link to every review on Google. (From 2026-10-31 the site quoted all five
+     the API returns; two were 1-star from one customer about one job, which
+     made half the homepage quotes negative against a 4.7 average.) */}}
 {{ if and (isset .Site.Params "testimonials") .Site.Params.testimonials.enable }}
 
 {{ $archive := .Site.Data.reviews }}
@@ -26,9 +28,15 @@
       </div>
       <p class="lead">{{ .Site.Params.testimonials.subtitle | markdownify }}</p>
 
-      {{ $all := false }}
-      {{ with $archive }}{{ $all = .reviews }}{{ end }}
-      {{ if and $archive $all }}
+      {{/* Quotes: rated 4+ (the shared rule) AND with words. A star rating with
+           no words rendered as an empty card; it still counts in the total.
+           If nothing qualifies, the fallback proof block shows instead of an
+           empty carousel under a "few of our reviews" label. */}}
+      {{ $all := slice }}
+      {{ with $archive }}{{ $all = where (partial "reviews/selected.html" .) "text" "!=" "" }}{{ end }}
+      {{/* Quotes appear only with the label that says they are a selection, and
+           the label needs the true total and average. */}}
+      {{ if and (gt (len $all) 0) (partial "reviews/has-figures.html" $archive) }}
         {{ if $archive.rating }}
         <p class="text-center">
           <a class="gadjoy-google-badge" href="{{ default $archive.reviews_url $reviewsUrl }}" target="_blank" rel="noopener">
@@ -50,14 +58,20 @@
         {{ end }}
 
         <div class="gadjoy-scroller gadjoy-reviews">
-          {{/* Quotes only: a star rating with no words rendered as an empty
-               card. It still counts in the total above and is listed on
-               /testimonials/. Filtered on TEXT, never on rating (FR-003). */}}
-          {{ range first 8 (where $all "text" "!=" "") }}
+          {{ range first 8 $all }}
           <div class="gadjoy-scroll-item review">
             <div class="gadjoy-review">
-              <div class="g-stars">{{ range seq .rating }}&#9733;{{ end }}</div>
-              <p class="g-text">{{ .text | truncate 240 }}</p>
+              {{/* Out of five, as /testimonials/ draws them: a one-star
+                   review drawn as one lone star read as a rendering fault.
+                   The text is whole (spec 021, FR-001); it was cut at 240
+                   characters with no way to read the rest on the page. A
+                   script clamps long ones and adds a button; without it the
+                   card simply shows everything. */}}
+              <div class="g-stars" role="img" aria-label="{{ .rating }} out of 5">
+                {{- range seq .rating }}&#9733;{{ end -}}
+                {{- range seq (sub 5 .rating) }}<span class="g-dim">&#9733;</span>{{ end -}}
+              </div>
+              <p class="g-text">{{ .text }}</p>
               <div class="g-author">
                 {{ with .profile_photo_url }}<img src="{{ . }}" alt="" loading="lazy">{{ end }}
                 <span><strong>{{ .author_name }}</strong><br><small>{{ .relative_time_description }}</small></span>
@@ -66,8 +80,7 @@
           </div>
           {{ end }}
         </div>
-        <p class="text-center reviews-attribution"><small>Reviews from Google ·
-          <a href="{{ default $archive.reviews_url $reviewsUrl }}" target="_blank" rel="noopener">read more</a></small></p>
+        <p class="text-center reviews-attribution"><small>{{ partial "reviews/label.html" (dict "archive" $archive "url" (default $archive.reviews_url $reviewsUrl)) }}</small></p>
 
       {{ else }}
         {{/* ---- Fallback proof block (no API key / Place ID / reviews) ---- */}}

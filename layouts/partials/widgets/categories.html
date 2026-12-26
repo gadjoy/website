@@ -4,13 +4,18 @@
 {{ if .Site.Params.widgets.categories }}
 {{ if isset .Site.Taxonomies "categories" }}
 {{ if not (eq (len .Site.Taxonomies.categories) 0) }}
-<div class="panel panel-default sidebar-menu">
-
+{{/* A disclosure (spec 021, FR-004): on a phone about twenty links sat
+     between the end of a repair story and the footer. The markup is the full
+     list under a real heading, which is what a reader without scripts gets.
+     The inline script below, run before paint, turns the heading's text into a
+     button (aria-expanded) and folds the list below 768 px. The heading stays
+     a heading, so it is still found by heading navigation. */}}
+<div class="panel panel-default sidebar-menu gj-cats">
     <div class="panel-heading">
-        <h3 class="panel-title">{{ i18n "categoriesTitle" }}</h3>
+        <h3 class="panel-title gj-cats-title">{{ i18n "categoriesTitle" }} <span class="gj-cats-n">({{ len .Site.Taxonomies.categories }})</span></h3>
     </div>
 
-    <div class="panel-body">
+    <div class="panel-body gj-cats-list">
         <ul class="nav nav-pills nav-stacked">
             {{ $current := . }}
             {{ range $name, $items := .Site.Taxonomies.categories }}
@@ -23,7 +28,25 @@
             {{ end }}
         </ul>
     </div>
-
+<script>(function () {
+  /* Finds its OWN widget (the script sits inside it), so two widgets on one
+     page would each fold their own list. */
+  var w = document.currentScript.parentNode;
+  var h = w.querySelector('.gj-cats-title'), list = w.querySelector('.gj-cats-list');
+  if (!h || !list) return;
+  window.gjCatsN = (window.gjCatsN || 0) + 1;
+  if (!list.id) list.id = 'gj-cats-list-' + window.gjCatsN;
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'gj-cats-toggle';
+  b.setAttribute('aria-controls', list.id);
+  while (h.firstChild) b.appendChild(h.firstChild);
+  h.appendChild(b);
+  function set(open) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); list.hidden = !open; }
+  set(!(window.matchMedia && matchMedia('(max-width: 767px)').matches));
+  b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+  /* iOS applies :active (the press feedback) only where a touch listener exists. */
+  b.addEventListener('touchstart', function () {}, { passive: true });
+})();</script>
 </div>
 {{ end }}
 {{ end }}

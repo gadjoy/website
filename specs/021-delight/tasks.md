@@ -1,0 +1,29 @@
+# Tasks: Delight
+
+> **Status: foundations in review.** T-7 waits on the CI baseline capture; T-8 on the owner
+> looking on a phone. B1 and later items get their own section when their change opens.
+
+## Foundations
+
+- [x] T-1 Tests written and seen red against the unchanged site (SC-001..SC-003, SC-004, SC-005, SC-006, SC-007):
+      3 of 4 build-output tests and 6 of 14 browser tests failed. `test_categories_widget_lists_every_term`
+      and the reduced-motion button test passed on arrival: they guard what must NOT change.
+- [x] T-2 SC-008 red on arrival on `/` (counters at 0 under reduced motion). Strengthened to record every
+      animation that starts; removing the reduced-motion rule then failed 4 pages with `gadjoyUp`
+- [x] T-3 A3: whole reviews, clamp and button, stars out of five
+- [x] T-4 A4: categories disclosure
+- [x] T-5 D1, D3: pressed state, focus ring
+- [x] T-6 Mutants applied (`git diff --stat` non-empty each time) and failed: `truncate 240` restored;
+      dimmed stars removed; desktop-open script removed; reduced-motion `*` rule removed
+- [x] T-7 Baselines recaptured on CI (run 50127346154) and inspected; only the intended regions
+      moved. gallery-mobile differed 0.014% in a thumbnail, outside this change; kept
+- [x] T-7a Review round 1 (8 findings, all valid) fixed; each new guard mutated and seen red,
+      except one survivor stated plainly: removing the after-fonts re-measure of reviews fails
+      no test, because with today's four archived reviews no line count crosses the clamp in
+      either typeface. The re-measure is kept as defence, unproven
+- [x] T-7b Review rounds 2–4 (delta reviews of the fix commits) fixed. Round 4 still found count-up
+      timing defects, so the count-up was removed rather than patched a fifth time; its guard is
+      `test_the_figures_never_change_on_screen`, seen red with a 0 put back in the markup.
+      Declined with reasons on the PR: vendoring Bootstrap (its own change); a focus ring the
+      width of the categories bar (the ring marks the control; the wider target is for thumbs)
+- [ ] T-8 Owner looks on a phone; yes/no recorded on the PR

@@ -33,7 +33,8 @@ evidence is gone — which is the exact failure this spec exists to prevent.
 
 ## Publishing
 
-`/testimonials/` lists everything held, **unfiltered**. The current
+*(Superseded 2026-12-26 by the owner's decision, spec FR-003: 4- and 5-star reviews
+only, labelled.)* `/testimonials/` lists everything held, **unfiltered**. The current
 `where .reviews "rating" ">=" 4` goes. A 4.7 shown with its criticism is more
 persuasive than a wall of five-star quotes, and the filter was invisible to a
 reader, which makes it the worse kind of omission.

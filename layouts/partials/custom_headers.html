@@ -53,34 +53,66 @@
       '<a class="call" href="tel:{{ replace .Site.Params.phone " " "" }}" aria-label="Call Gadjoy"><i class="fas fa-phone"></i></a>';
     document.body.appendChild(fab);
 
-    /* Animated count-up for the stats band */
-    var nums = [].slice.call(document.querySelectorAll('.num[data-count]'));
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function fmt(n){ return n.toLocaleString('en-IN'); }
-    function run(el){
-      var target = parseInt(el.getAttribute('data-count'), 10) || 0;
-      var suffix = el.getAttribute('data-suffix') || '';
-      if (reduce) { el.textContent = fmt(target) + suffix; return; }
-      var start = null, dur = 1400;
-      function step(ts){
-        if (!start) start = ts;
-        var p = Math.min((ts - start) / dur, 1);
-        var eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = fmt(Math.round(target * eased)) + suffix;
-        if (p < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
+    /* Long homepage reviews: clamp, and open in place (spec 021, FR-002).
+       Only a review that actually overflows gets a working button, so it is
+       measured again once the web fonts have arrived and whenever the width
+       changes: a measurement taken in the fallback face is wrong. */
+    var reviews = [].map.call(document.querySelectorAll('.gadjoy-review .g-text'), function (p) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'g-more'; b.hidden = true;
+      b.setAttribute('aria-expanded', 'false');
+      b.textContent = 'Read the whole review';
+      var r = { p: p, b: b };
+      b.addEventListener('click', function () {
+        var open = b.getAttribute('aria-expanded') === 'true';
+        b.setAttribute('aria-expanded', open ? 'false' : 'true');
+        b.textContent = open ? 'Read the whole review' : 'Show less';
+        if (open) {
+          measure(r);
+          /* If the text now fits (the width changed while it was open), the
+             button goes; keyboard focus goes to the review, not to the page top. */
+          if (b.hidden) {
+            p.tabIndex = -1; p.focus({ preventScroll: true });
+            if (document.activeElement === p)
+              p.addEventListener('blur', function () { p.removeAttribute('tabindex'); }, { once: true });
+            else p.removeAttribute('tabindex');
+          }
+        } else p.classList.remove('g-clamp');
+      });
+      p.parentNode.insertBefore(b, p.nextSibling);
+      return r;
+    });
+    function measure(r) {
+      if (r.b.getAttribute('aria-expanded') === 'true') return;     /* the reader opened it */
+      r.p.classList.add('g-clamp');
+      var over = r.p.scrollHeight > r.p.clientHeight + 2;
+      r.p.classList.toggle('g-clamp', over);
+      r.b.hidden = !over;
     }
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { run(e.target); io.unobserve(e.target); }
-        });
-      }, { threshold: 0.4 });
-      nums.forEach(function (n) { io.observe(n); });
-    } else {
-      nums.forEach(run);
+    function measureReviews(after) {
+      reviews.forEach(measure);
+      if (after) document.documentElement.setAttribute('data-reviews-measured', after);
     }
+    measureReviews();
+    /* fonts.ready can resolve before the review face has even been requested,
+       so the face itself is asked for. */
+    if (document.fonts && document.fonts.load) {
+      /* The review text's own computed font, not a name written here. */
+      /* (The computed shorthand can be empty, so named faces are asked for too.) */
+      var faces = ['400 1em Inter', '600 1em Inter'];
+      var own = reviews.length ? getComputedStyle(reviews[0].p).font : '';
+      if (own) faces.push(own);
+      Promise.all(faces.map(function (f) { return document.fonts.load(f).catch(function () {}); })
+                  .concat([document.fonts.ready]))
+        .then(function () { measureReviews('fonts'); }, function () { measureReviews('fonts'); });
+    } else measureReviews('fonts');
+    /* Width only: phones fire resize when the address bar shows or hides. */
+    var rt, lastW = window.innerWidth;
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === lastW) return;
+      lastW = window.innerWidth;
+      clearTimeout(rt); rt = setTimeout(measureReviews, 150);
+    });
 
     /* Contact form → WhatsApp composer + mailto fallback */
     var cform = document.getElementById('gj-contact-form');

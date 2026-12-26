@@ -1,0 +1,4 @@
+{{/* The reviews the site quotes: rated 4 or 5 stars (spec 015 FR-003, the
+     owner's decision of 2026-12-26). The one place the rule lives; the
+     homepage and /testimonials/ both call it. Context: the reviews archive. */}}
+{{ return where (.reviews | default slice) "rating" ">=" 4 }}
