@@ -32,19 +32,14 @@
         {{ .user_ratings_total }} Google reviews.
       </p>
 
+      {{ $quoted := partial "reviews/selected.html" . }}
       <p class="text-center gj-archive-note">
-        A few of our {{ .user_ratings_total }} Google reviews · {{ lang.FormatNumber 1 .rating }} average ·
-        <a href="{{ default .reviews_url $.Site.Params.googleReviewsUrl }}"
-           target="_blank" rel="noopener">Read them all on Google</a>
-        <br>
-        {{/* Which reviews, stated plainly: Google's public API gives this site
-             at most five per business, and of those the page shows the ones
-             rated 4 or 5 stars. */}}
-        <small>Chosen from the {{ .reviews_retrieved }} that Google lets this site show: those rated 4 or 5 stars.</small>
+        {{ partial "reviews/label.html" (dict "archive" . "url" (default .reviews_url $.Site.Params.googleReviewsUrl)) }}
+        {{ if not $quoted }}<br>No reviews to quote here yet.{{ end }}
       </p>
 
       <div class="gj-review-list">
-        {{ range where .reviews "rating" ">=" 4 }}
+        {{ range $quoted }}
         <article class="gj-card gj-review-card">
           <div class="g-stars" role="img" aria-label="{{ .rating }} out of 5">
             {{- range seq .rating }}&#9733;{{ end -}}

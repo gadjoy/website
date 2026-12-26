@@ -22,7 +22,7 @@ enforces that each `specs/NNN-*/` directory below is real, complete, and listed 
 | [012](012-e2e-and-security-gates/) | End-to-end verification & security gates | shipped | 2026-10-13 | #35, #36 | spec, plan, tasks |
 | [013](013-progressive-web-app/) | Installable, offline-capable site | shipped | 2026-10-13 | #37 | spec, plan, tasks |
 | [014](014-truthful-claims/) | Truthful, traceable public claims | shipped | 2026-10-31 | #40 | spec, plan, tasks |
-| [015](015-reviews-archive/) | Reviews archive, criticism included | shipped | 2026-10-31 | #43 | spec, plan, tasks |
+| [015](015-reviews-archive/) | Reviews archive; 4★+ quoted, labelled (owner, 2026-12-26) | shipped | 2026-10-31 | #43 | spec, plan, tasks |
 | [016](016-one-contact-system/) | One contact affordance per region | shipped | 2026-10-31 | #42 | spec, plan, tasks |
 | [017](017-design-system/) | Design tokens, two dead pages, social cards | shipped | 2026-10-31 | #44 | spec, plan, tasks |
 | [018](018-before-after/) | Before/after measurement of phases 2–5 | shipped | 2026-10-31 | #45 | spec *(backfilled)* |

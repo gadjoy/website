@@ -7,10 +7,11 @@ the site 5 of 549 reviews; two were 1-star from one customer about one job, so
 "publish all five" made half the homepage quotes negative against a 4.7 average.
 
 These build the site with a FIXTURE archive rather than the committed one, so
-they assert behaviour (a 1-star review is published; the JSON-LD matches the
-page) instead of today's numbers, which change whenever the shop earns another
-review.
+they assert behaviour (a 1-star review is not quoted; the label states the true
+figures; the JSON-LD matches the page) instead of today's numbers, which change
+whenever the shop earns another review.
 """
+import html as html_lib
 import json
 import os
 import re
@@ -42,13 +43,12 @@ FIXTURE = {
 }
 
 
-@pytest.fixture(scope="module")
-def site_with_reviews(tmp_path_factory):
-    """Build the real site with the fixture archive swapped in, then restore."""
+def _build_with(archive, tmp_path_factory):
+    """Build the real site with `archive` swapped in for data/reviews.json."""
     data = REPO_ROOT / "data" / "reviews.json"
     backup = data.read_text(encoding="utf-8") if data.is_file() else None
     data.parent.mkdir(parents=True, exist_ok=True)
-    data.write_text(json.dumps(FIXTURE), encoding="utf-8")
+    data.write_text(json.dumps(archive), encoding="utf-8")
 
     out = tmp_path_factory.mktemp("reviewsite")
     try:
@@ -57,12 +57,24 @@ def site_with_reviews(tmp_path_factory):
             ["hugo", "--minify", "--destination", str(out), "--logLevel", "warn"],
             cwd=REPO_ROOT, capture_output=True, text=True, timeout=900, env=env)
         assert proc.returncode == 0, proc.stderr[-1500:]
-        yield out
+        return out
     finally:
         if backup is not None:
             data.write_text(backup, encoding="utf-8")
         else:
             data.unlink()
+
+
+@pytest.fixture(scope="module")
+def site_with_reviews(tmp_path_factory):
+    return _build_with(FIXTURE, tmp_path_factory)
+
+
+@pytest.fixture(scope="module")
+def site_with_no_quotable_review(tmp_path_factory):
+    """Every review with words is under 4 stars; the 5-star one has none."""
+    archive = dict(FIXTURE, reviews=[r for r in FIXTURE["reviews"] if r["rating"] < 4 or not r["text"]])
+    return _build_with(archive, tmp_path_factory)
 
 
 def _read(site, rel):
@@ -107,8 +119,9 @@ def test_the_selection_is_labelled_with_the_true_figures(site_with_reviews, page
     """Selecting is honest only while it says so: the label names the true total
     and average and links to every review on Google."""
     html = re.sub(r"\s+", " ", _read(site_with_reviews, page))
-    assert re.search(r"A few of our 549 Google reviews", html), f"{page}: no selection label"
-    assert "4.7" in html, f"{page}: the true average is not stated"
+    # The average and the rule must be IN the label: the badge also prints 4.7.
+    assert re.search(r"A few of our 549 Google reviews, rated 4 or 5 stars · 4\.7 average", html), \
+        f"{page}: the label does not state the rule, total and average"
     # The shop's own reviews link from hugo.yaml wins over the archive's, as in
     # the templates (`default archive.reviews_url site.googleReviewsUrl`).
     cfg = yaml.safe_load((REPO_ROOT / "hugo.yaml").read_text(encoding="utf-8"))
@@ -131,11 +144,24 @@ def test_the_homepage_carousel_quotes_only_reviews_with_words(site_with_reviews)
     assert "Kiran" not in html
 
 
-def test_the_page_states_how_much_of_the_total_it_holds(site_with_reviews):
-    """SC-007. 'We hold 3 of 549' is a different claim from 'there are 3'."""
-    html = _read(site_with_reviews, "testimonials/index.html")
-    assert "549" in html
-    assert re.search(r"\b4\b", html), "the retrieved count is not stated"
+def test_a_four_star_quote_is_drawn_out_of_five(site_with_reviews):
+    """Spec 021 FR-003: the real archive's quotes are all 5-star, so the fixture's
+    4-star review is the one place partial stars are drawn."""
+    html = _read(site_with_reviews, "index.html")
+    card = re.search(r'aria-label="?4 out of 5"?>(.*?)</div>', html, re.S)
+    assert card, "the 4-star quote has no '4 out of 5' label"
+    stars = html_lib.unescape(card.group(1))   # the template writes &#9733;
+    assert stars.count("\u2605") == 5 and stars.count("g-dim") == 1, stars[:200]
+
+
+def test_with_nothing_to_quote_the_homepage_falls_back(site_with_no_quotable_review):
+    """No empty carousel under a 'few of our reviews' label."""
+    home = re.sub(r"\s+", " ", _read(site_with_no_quotable_review, "index.html"))
+    assert "gadjoy-scroll-item review" not in home
+    assert "A few of our" not in home
+    assert "gadjoy-proof" in home, "the fallback proof block did not render"
+    page = _read(site_with_no_quotable_review, "testimonials/index.html")
+    assert "Took three days longer than quoted." not in page
 
 
 def test_the_structured_data_parses_as_an_object(site_with_reviews):

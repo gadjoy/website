@@ -1,0 +1,9 @@
+{{/* The selection label (spec 015 FR-003). Says what was chosen and how, with
+     the true total and average and a link to every review, so a selection is
+     never read as the whole. Renders nothing if the archive lacks the figures
+     it would state. Context: dict "archive" <reviews data> "url" <link>. */}}
+{{ with .archive }}{{ if and .rating .user_ratings_total }}
+A few of our {{ .user_ratings_total }} Google reviews, rated 4 or 5 stars ·
+{{ lang.FormatNumber 1 .rating }} average ·
+<a href="{{ $.url }}" target="_blank" rel="noopener">Read them all on Google</a>
+{{ end }}{{ end }}

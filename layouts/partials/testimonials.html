@@ -28,9 +28,13 @@
       </div>
       <p class="lead">{{ .Site.Params.testimonials.subtitle | markdownify }}</p>
 
-      {{ $all := false }}
-      {{ with $archive }}{{ $all = .reviews }}{{ end }}
-      {{ if and $archive $all }}
+      {{/* Quotes: rated 4+ (the shared rule) AND with words. A star rating with
+           no words rendered as an empty card; it still counts in the total.
+           If nothing qualifies, the fallback proof block shows instead of an
+           empty carousel under a "few of our reviews" label. */}}
+      {{ $all := slice }}
+      {{ with $archive }}{{ $all = where (partial "reviews/selected.html" .) "text" "!=" "" }}{{ end }}
+      {{ if and $archive (gt (len $all) 0) }}
         {{ if $archive.rating }}
         <p class="text-center">
           <a class="gadjoy-google-badge" href="{{ default $archive.reviews_url $reviewsUrl }}" target="_blank" rel="noopener">
@@ -52,10 +56,7 @@
         {{ end }}
 
         <div class="gadjoy-scroller gadjoy-reviews">
-          {{/* Quotes only: a star rating with no words rendered as an empty
-               card. It still counts in the total above and is listed on
-               /testimonials/. Filtered on TEXT, never on rating (FR-003). */}}
-          {{ range first 8 (where (where $all "text" "!=" "") "rating" ">=" 4) }}
+          {{ range first 8 $all }}
           <div class="gadjoy-scroll-item review">
             <div class="gadjoy-review">
               {{/* Out of five, as /testimonials/ draws them: a one-star
@@ -77,9 +78,7 @@
           </div>
           {{ end }}
         </div>
-        <p class="text-center reviews-attribution"><small>A few of our
-          {{ $archive.user_ratings_total }} Google reviews · {{ lang.FormatNumber 1 $archive.rating }} average ·
-          <a href="{{ default $archive.reviews_url $reviewsUrl }}" target="_blank" rel="noopener">Read them all on Google</a></small></p>
+        <p class="text-center reviews-attribution"><small>{{ partial "reviews/label.html" (dict "archive" $archive "url" (default $archive.reviews_url $reviewsUrl)) }}</small></p>
 
       {{ else }}
         {{/* ---- Fallback proof block (no API key / Place ID / reviews) ---- */}}

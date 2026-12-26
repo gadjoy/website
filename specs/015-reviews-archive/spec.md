@@ -1,5 +1,5 @@
 ---
-description: "Own the reviews: fetch to disk, publish all of them including criticism, and emit structured data"
+description: "Own the reviews: fetch to disk, quote the 4- and 5-star ones as a labelled selection, and emit structured data"
 status: shipped
 shipped: 2026-10-31
 prs: [43]
@@ -17,7 +17,8 @@ Three separate failures, one subject.
    Places API *at build time*. No review text exists anywhere in this repository.
    If Google removes the listing, or the key lapses, the social proof is gone and
    there is no copy of it.
-2. **Criticism is silently dropped.** `testimonials.html` filters
+2. **Criticism is silently dropped.** *(Superseded 2026-12-26: the owner chose a
+   rating filter, now labelled on the page; see FR-003.)* `testimonials.html` filters
    `where .reviews "rating" ">=" 4`. A 4.7 average shown beside only four- and
    five-star quotes is less believable than the same average shown with its 1★
    and 2★ entries, and the filter is invisible to a reader.
@@ -82,7 +83,8 @@ smooth over (CON-DATA-001).
 | SC-004a | Both pages label the selection with the true total, average and a link to Google | ✅ `test_the_selection_is_labelled_with_the_true_figures` |
 | SC-005 | JSON-LD `AggregateRating` matches the archive's own numbers | ✅ `test_the_aggregate_rating_matches_the_archive` |
 | SC-006 | A fetch returning fewer reviews does not shrink the archive | ✅ `test_a_smaller_response_never_shrinks_the_archive` (mutation-proven) |
-| SC-007 | The archive states the retrieved-vs-total gap | ✅ `test_the_page_states_how_much_of_the_total_it_holds` |
+| SC-007 | Both pages state the true total beside the selection | ✅ `test_the_selection_is_labelled_with_the_true_figures` (the old `\b4\b` check could not fail and was removed 2026-12-26) |
+| SC-008 | With no quotable review, the homepage shows its fallback, never an empty labelled carousel | ✅ `test_with_nothing_to_quote_the_homepage_falls_back` |
 | SC-008 | The trust line shows the archived rating and count | ✅ trust line reads 4.7 from 549 from the archive |
 
 All were OWED when written; the spec preceded the work (CON-PROC-001).
@@ -95,8 +97,10 @@ That turned up an honesty problem in the opposite direction. Five reviews of
 which two are 1★ reads as "40% unhappy", while the true average across 549 is
 4.7. Google returns what it judges most relevant, which skews to the extremes,
 so the sample is not representative — and publishing it without saying so would
-misrepresent the shop as surely as the filter did. `/testimonials/` states this
-beside the reviews.
+misrepresent the shop as surely as the filter did. *(From 2026-10-31 to
+2026-12-26 `/testimonials/` said so beside all five. Since 2026-12-26, FR-003: both
+pages quote only 4- and 5-star reviews under a label giving the true total and
+average and linking to every review on Google.)*
 
 ## Out of Scope
 
