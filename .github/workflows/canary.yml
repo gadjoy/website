@@ -17,15 +17,10 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 defaults:
   run:
     shell: bash
-
-env:
-  ISSUE_LABEL: canary
-  ISSUE_TITLE: "Canary: main is failing"
 
 # A nightly job: a second run waits rather than racing the first.
 concurrency:
@@ -89,47 +84,41 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python tools/deploy_freshness.py --repo "${{ github.repository }}"
 
-      - name: Report
-        env:
-          GH_TOKEN: ${{ github.token }}
+      # The job's result is what the report job files, so any failed check turns it red. The
+      # public issue only links here; the names of the failed checks stay in this run.
+      - name: Verdict
         run: |
           failed=""
-          [ "${{ steps.suite.outcome }}"     != "success" ] && failed="${failed}- acceptance suite (\`pytest\`)"$'\n'
+          [ "${{ steps.suite.outcome }}"     != "success" ] && failed="${failed}- acceptance suite (pytest)"$'\n'
           [ "${{ steps.smoke.outcome }}"     != "success" ] && failed="${failed}- live-site smoke test"$'\n'
           [ "${{ steps.freshness.outcome }}" != "success" ] && failed="${failed}- deploy freshness (main is ahead of the last successful deploy)"$'\n'
-
-          gh label create "$ISSUE_LABEL" --force --color B60205 \
-            --description "Opened automatically when the nightly canary fails" >/dev/null 2>&1 || true
-
-          existing="$(gh issue list --state open --label "$ISSUE_LABEL" \
-                       --json number --jq '.[0].number // empty')"
-
           if [ -z "$failed" ]; then
             echo "Canary green."
-            # Close the standing issue so the list reflects current state, not history.
-            if [ -n "$existing" ]; then
-              gh issue comment "$existing" --body "Canary is green again as of \`${GITHUB_SHA:0:8}\`. Closing."
-              gh issue close "$existing"
-            fi
             exit 0
           fi
-
-          body="The nightly canary failed on \`${GITHUB_SHA:0:8}\`.
-
-          **Failing:**
-          ${failed}
-          [Run log](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})
-
-          Deploys are gated on the suite, so the live site is *not* serving broken content —
-          it has most likely stopped updating instead. That is the failure this canary exists
-          to surface."
-
-          # Reuse the open issue rather than filing a new one every night: a cron that files
-          # 90 identical issues trains everyone to ignore it.
-          if [ -n "$existing" ]; then
-            gh issue comment "$existing" --body "$body"
-            echo "commented on existing issue #$existing"
-          else
-            gh issue create --title "$ISSUE_TITLE" --label "$ISSUE_LABEL" --body "$body"
-          fi
+          # Deploys are gated on the suite, so the site has most likely stopped updating
+          # rather than broken.
+          printf 'Failing:\n%s' "$failed" | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
+          echo "::error::The nightly canary failed; the failing checks are listed above."
           exit 1
+
+  # -------------------------------------------------------------- reporting
+  # One issue per job (CON-OBS-002). Add a job above and it must be added here too;
+  # migration/tests/test_report_failure.py fails otherwise.
+  report:
+    name: Report
+    needs: [canary]
+    if: always() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: read
+      issues: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - title: "Scheduled job did not succeed: Canary / Nightly check"
+            result: ${{ needs.canary.result }}
+    uses: ./.github/workflows/report-failure.yml
+    with:
+      title: ${{ matrix.title }}
+      result: ${{ matrix.result }}
