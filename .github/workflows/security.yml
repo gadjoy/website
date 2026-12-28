@@ -10,7 +10,8 @@
 #   secrets-history    nightly. 6m59s measured on this repo's 2.99 GiB pack (a
 #                      .wpress backup plus 15,554 wp-export files). Blocking every
 #                      PR on a seven-minute scan is how a gate gets bypassed, so
-#                      it runs on a schedule and opens an issue instead.
+#                      it runs on a schedule and opens an issue instead
+#                      (the report job, which covers every job here).
 #
 # Scan reports contain the secret VALUES they find. They are never uploaded as
 # artifacts and never echoed — only counts and rule IDs reach the log.
@@ -30,7 +31,6 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 defaults:
   run:
@@ -102,50 +102,6 @@ jobs:
             echo "::error::Only $n requirement(s) found — pip-audit may have passed vacuously."
             exit 1
           fi
-
-      # A failed scheduled audit reaches a person (CON-OBS-002). It went red three
-      # nights running (2026-12-22..24) with nothing but a red row to show for it.
-      # One issue for this job: opened or commented on when a scheduled run fails
-      # or is cancelled (a timeout counts), closed by the next scheduled success.
-      - name: File or close the issue
-        if: always() && github.event_name == 'schedule'
-        uses: actions/github-script@v7
-        env:
-          OUTCOME: ${{ job.status }}
-        with:
-          script: |
-            const title = 'Dependency audit: new advisory in the build tree';
-            if (process.env.OUTCOME === 'success') {
-              const open = await github.rest.issues.listForRepo({ owner: context.repo.owner,
-                repo: context.repo.repo, state: 'open', labels: 'security' });
-              for (const i of open.data.filter(i => i.title === title)) {
-                await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo,
-                  issue_number: i.number, body: 'Passed again; closing.' });
-                await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo,
-                  issue_number: i.number, state: 'closed' });
-              }
-              return;
-            }
-            const existing = await github.rest.issues.listForRepo({
-              owner: context.repo.owner, repo: context.repo.repo,
-              state: 'open', labels: 'security',
-            });
-            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
-            const open = existing.data.find(i => i.title === title);
-            if (open) {
-              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo,
-                issue_number: open.number, body: `Failed again: ${run}` });
-              return;
-            }
-            await github.rest.issues.create({
-              owner: context.repo.owner, repo: context.repo.repo,
-              title, labels: ['security'],
-              body: [
-                'The nightly dependency audit failed.', '', `Run: ${run}`, '',
-                'Either a new advisory affects migration/requirements.txt, or an exemption in',
-                'security/advisory-exemptions.txt has passed its review-by date. See SECURITY.md.',
-              ].join('\n'),
-            });
 
   # ----------------------------------------------------------------- secrets
   secrets-worktree:
@@ -220,32 +176,27 @@ jobs:
           echo "rc=$rc" >> "$GITHUB_OUTPUT"
           exit $rc
 
-      - name: File an issue
-        if: failure()
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const title = 'Secret scanning: findings in git history';
-            const existing = await github.rest.issues.listForRepo({
-              owner: context.repo.owner, repo: context.repo.repo,
-              state: 'open', labels: 'security',
-            });
-            if (existing.data.some(i => i.title === title)) return;   // no duplicate spam
-            await github.rest.issues.create({
-              owner: context.repo.owner, repo: context.repo.repo,
-              title, labels: ['security'],
-              body: [
-                'The nightly full-history secret scan failed.',
-                '',
-                `Run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
-                '',
-                'Values are redacted in the log by design. Reproduce locally:',
-                '',
-                '```',
-                'gitleaks detect --source . --log-opts="--all" --config .gitleaks.toml',
-                '```',
-                '',
-                'See SECURITY.md. **Rotate first** — untracking or rewriting history does',
-                'not undo disclosure.',
-              ].join('\n'),
-            });
+  # -------------------------------------------------------------- reporting
+  # One issue per job (CON-OBS-002). Add a job above and it must be added here too;
+  # migration/tests/test_report_failure.py fails otherwise.
+  report:
+    name: Report
+    needs: [dependencies, secrets-worktree, secrets-history]
+    if: always() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: read
+      issues: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - title: "Scheduled job did not succeed: Security / Dependency advisories"
+            result: ${{ needs.dependencies.result }}
+          - title: "Scheduled job did not succeed: Security / Secrets (working tree)"
+            result: ${{ needs.secrets-worktree.result }}
+          - title: "Scheduled job did not succeed: Security / Secrets (full history)"
+            result: ${{ needs.secrets-history.result }}
+    uses: ./.github/workflows/report-failure.yml
+    with:
+      title: ${{ matrix.title }}
+      result: ${{ matrix.result }}

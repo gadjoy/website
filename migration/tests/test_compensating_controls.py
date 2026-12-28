@@ -8,6 +8,7 @@ The interesting logic deliberately lives in pure functions rather than in workfl
 bash, because a scheduled workflow is the least testable code in a repo: you would otherwise
 wait a day to find out it was wrong. Written before the modules exist (Constitution I).
 """
+import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 
@@ -152,26 +153,36 @@ def test_canary_runs_the_suite_and_the_smoke_test():
     assert "deploy_freshness" in text, "canary must check the deploy is not stalled"
 
 
-def test_canary_files_an_issue_on_failure():
-    """Console-only failure is not detection — nobody reads a green-by-default runs list.
+def test_canary_goes_red_naming_every_failed_check():
+    """The job must end red when any check failed, because its result is what
+    report-failure.yml files (tested in test_report_failure.py, with one issue per job
+    and no duplicates).
 
-    Deliberately not asserting `if: failure()`. Each check runs with `continue-on-error` and a
-    final report step evaluates every outcome, so the issue can name ALL of them; an
-    `if: failure()` design stops at the first failure and hides the rest. What matters is that
-    an issue is created and that the decision is driven by the checks' outcomes.
+    Each check runs with `continue-on-error` and a final step evaluates every outcome, so
+    the run names ALL of them; stopping at the first failure would hide the rest. The step
+    is executed here, with the outcomes GitHub would substitute.
     """
-    text = CANARY.read_text(encoding="utf-8")
-    assert "gh issue create" in text
-    assert "continue-on-error" in text, "each check must be allowed to fail so all are reported"
-    for step in ("steps.suite.outcome", "steps.smoke.outcome", "steps.freshness.outcome"):
-        assert step in text, f"the report must consider {step}"
-    assert "exit 1" in text, "the run itself must go red, not just file an issue"
+    steps = yaml.safe_load(CANARY.read_text(encoding="utf-8"))["jobs"]["canary"]["steps"]
+    checks = [s["id"] for s in steps if s.get("continue-on-error")]
+    assert checks == ["suite", "smoke", "freshness"]
+    verdict = steps[-1]["run"]
 
+    def run(outcomes):
+        script = verdict
+        for name, outcome in outcomes.items():
+            assert "${{ steps.%s.outcome }}" % name in script, f"{name} is not considered"
+            script = script.replace("${{ steps.%s.outcome }}" % name, outcome)
+        return subprocess.run(["bash", "-eo", "pipefail", "-c", script],
+                              capture_output=True, text=True, timeout=30)
 
-def test_canary_does_not_spam_duplicate_issues():
-    """A daily cron filing 90 identical issues trains people to ignore it (FR-004)."""
-    text = CANARY.read_text(encoding="utf-8")
-    assert "gh issue list" in text, "must look for an existing open issue before creating one"
+    green = {name: "success" for name in checks}
+    assert run(green).returncode == 0
+    named = {"suite": "acceptance suite", "smoke": "smoke test", "freshness": "freshness"}
+    for name in checks:
+        out = run({**green, name: "failure"})
+        assert out.returncode == 1 and named[name] in out.stdout
+    out = run({name: "failure" for name in checks})
+    assert out.returncode == 1 and all(n in out.stdout for n in named.values())
 
 
 # --- local branch guard (SC-006) ----------------------------------------------

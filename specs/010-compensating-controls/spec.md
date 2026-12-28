@@ -59,6 +59,10 @@ without the feature.
   without a deploy (DNS, certificate, Pages outage) is caught.
 - **FR-003** On failure it MUST open a GitHub issue naming what failed and the commit it failed
   on. Console-only failure is not detection — nobody reads a green-by-default runs list.
+  *Amended 2026-12-28:* the issue holds only the workflow name, the run link and the time,
+  because issues here are public; the run it links to names the failing checks and the commit.
+  This applies to every job of every scheduled workflow, and a cancelled or timed-out job
+  counts as failed (CON-OBS-002): Security failed three nights running from 2026-12-22 unseen.
 - **FR-004** It MUST NOT open a duplicate issue when one is already open for the same failure.
   A daily cron filing 90 identical issues trains people to ignore it.
 - **FR-005** It MUST close the issue automatically when the canary next passes, so the issue
@@ -82,7 +86,7 @@ without the feature.
 | SC-002 | Merge guard refuses on pending, failing, and no-checks; allows only all-green | ✅ `test_all_green_is_allowed`, `test_pending_checks_are_refused`, `test_every_bad_state_is_refused`, `test_no_checks_at_all_is_refused` |
 | SC-003 | Freshness passes when deployed == HEAD, and when behind but inside the grace period | ✅ `test_deployed_head_is_fresh`, `test_recent_commit_not_yet_deployed_is_in_flight` |
 | SC-004 | Freshness fails when `main` has been ahead beyond the grace period | ✅ `test_commit_undeployed_beyond_the_grace_period_is_stale`, `test_grace_boundary_is_not_off_by_one` |
-| SC-005 | Issue filing is idempotent — an existing open canary issue is reused, not duplicated | ✅ `test_canary_does_not_spam_duplicate_issues` |
+| SC-005 | Issue filing is idempotent — an existing open canary issue is reused, not duplicated | ✅ `test_a_later_failure_comments_instead_of_opening_another`, `test_every_scheduled_job_reports_under_its_own_title` |
 | SC-006 | `protected_branches` is `["main"]`, and a commit on `main` is blocked | ✅ `test_house_gates_protects_main`, `test_hygiene_check_actually_refuses_a_commit_on_main` |
 | SC-007 | Every guard fails when its bug is reintroduced (mutation-tested) | ✅ mutation-tested — 6 of 6 guards fail when neutered (see plan.md → Validation) |
 

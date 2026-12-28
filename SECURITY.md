@@ -164,7 +164,13 @@ CVE-2026-137940 (Pillow; no fixed release) and stayed red three nights with no a
 exempted in `security/advisory-exemptions.txt` with a reason and a review-by date of
 2027-01-31; after that date the gate fails again. The reason, that nothing here uses
 Pillow's `ImageMath`, is tested by `migration/tests/test_advisory_exemptions.py`, not
-trusted. A failed scheduled audit now opens an issue.
+trusted.
+
+**Alerts (since 2026-12-28).** Every scheduled job reports through
+`.github/workflows/report-failure.yml`: one issue per job, commented on while it keeps
+failing or being cancelled, closed by its next success. Issues here are public, so they
+hold only the workflow name, the run link and the time. For a finding in the history scan,
+**rotate first**: untracking a file or rewriting history does not undo disclosure.
 
 ## The 70 Dependabot alerts — stale, and my trace of them was wrong (CON-SEC-003)
 
@@ -196,7 +202,8 @@ so CI installs no npm packages, and nothing the site ships carries a Node depend
 |---|---|---|
 | `pip-audit` over `migration/requirements.txt` | every PR and push | yes, on any known advisory |
 | `gitleaks` over the working tree | every PR and push | yes |
-| `gitleaks` over **full history** | nightly | yes, and opens an issue |
+| `gitleaks` over **full history** | nightly | yes |
+| Scheduled-job reporter | after every nightly Security and Canary run | no; opens or closes one issue per job |
 | GitHub secret scanning | continuous, platform-side | alerts; independent of CI |
 | GitHub push protection | on every push | yes — blocks the push |
 | Coverage floor (95%) | every PR and push | yes |

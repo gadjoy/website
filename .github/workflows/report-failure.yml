@@ -1,0 +1,50 @@
+# Called by every scheduled workflow, once per job, after the work (spec 010, CON-OBS-002):
+# a job that failed or was cancelled opens or comments on one issue; its next success closes
+# it. A separate job, so it still runs when the work job dies in setup or times out, and so
+# the work jobs need no issues-write token.
+name: Report a scheduled job's outcome
+
+on:
+  workflow_call:
+    inputs:
+      title:
+        description: The issue title; matched exactly.
+        required: true
+        type: string
+      result:
+        description: The work job's result (needs.<job>.result).
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    name: Report
+    # The default, success(), is false once a run is cancelled, whatever the caller says.
+    if: always()
+    # One writer per title, so two quick failures cannot both open an issue. Job-level: a
+    # top-level group in a called workflow would share the caller's.
+    concurrency:
+      group: report-failure-${{ inputs.title }}
+      cancel-in-progress: false
+    timeout-minutes: 5
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '"ubuntu-latest"') }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # The repository is about 3 GB; one script is all this needs.
+          sparse-checkout: scripts/report-failure.sh
+          sparse-checkout-cone-mode: false
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          WORKFLOW: ${{ github.workflow }}
+          # Through env, never spliced into the script text.
+          TITLE: ${{ inputs.title }}
+          RESULT: ${{ inputs.result }}
+        run: bash scripts/report-failure.sh "$TITLE" "$RESULT"
